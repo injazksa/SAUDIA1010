@@ -1,9 +1,8 @@
 // ⚡ Leaflet Map - Replace Google Maps with OpenStreetMap
 // خريطة Leaflet - استبدال جوجل ماب بـ OpenStreetMap
 // Initialize Leaflet map when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
- initializeMap();
-});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeMap);
+else initializeMap();
 
 function initializeMap() {
  // Check if map container exists
@@ -96,24 +95,6 @@ function initializeMap() {
  className: 'saudi-visa-popup'
  }).openPopup();
  
- // Add additional markers for nearby landmarks
- const landmarks = [
- {
- lat: 31.9518,
- lng: 35.9225,
- name: 'الدوار الأول',
- icon: '🔄'
- }
- ];
- 
- landmarks.forEach(landmark => {
- const landmarkMarker = L.marker([landmark.lat, landmark.lng], {
- title: landmark.name,
- opacity: 0.6
- }).addTo(map);
- 
- landmarkMarker.bindPopup(`<div style="text-align: center; font-family: Arial;">${landmark.icon} ${landmark.name}</div>`);
- });
  
  // Responsive map
  window.addEventListener('resize', () => {

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مسار أوراقي | أوراق تأشيرة العمل السعودية وأختامها حسب المهنة</title>
 <meta name="description" content="اختر مهنتك واعرف أوراق تأشيرة العمل السعودية المطلوبة، ونوع كل ورقة، وترتيب الأختام، وتابع ما جهّزته وما بقي، ثم انسخ القائمة أو اطبعها أو أرسلها للمكتب.">
-<!-- PREVIEW: keep noindex and out of sitemap.xml until the owner approves the page (see PROJECT_HANDOVER.md) -->
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://saudia-visa.com/saudi-visa-documents-tracker.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_JO">
@@ -14,7 +13,12 @@
 <meta property="og:title" content="مسار أوراقي: أوراق تأشيرة العمل حسب مهنتك">
 <meta property="og:description" content="أوراق مهنتك وترتيب أختامها، مع متابعة ما جهّزته ونسخ القائمة وطباعتها.">
 <meta property="og:url" content="https://saudia-visa.com/saudi-visa-documents-tracker.html">
-<meta property="og:image" content="https://saudia-visa.com/images/og-cover.png">
+<meta property="og:image" content="https://saudia-visa.com/images/og/og-tracker.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://saudia-visa.com/images/og/og-tracker.jpg">
 <link rel="icon" href="/icons/logo-192.png">
 <link rel="preload" href="/professions.json" as="fetch" crossorigin>
 <script type="application/ld+json">
@@ -43,16 +47,17 @@
 }
 </script>
 <link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notokufiarabic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=20261029">
-<link rel="stylesheet" href="/css/saudia-ds.css?v=20261029">
+<link rel="stylesheet" href="/css/saudia-ds.css?v=20261224b">
   <!-- PWA (2026-10-31) -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1B2A41">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/pwa-apple-180.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="إنجاز السعودية">
+  <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
 </head>
 <body class="sd">
 <a class="sd-skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -65,7 +70,7 @@
       <a href="professions.html" data-testid="nav-professions" aria-current="page">المهن والأوراق</a>
       <a href="saudi-work-visa-eligibility.html" data-testid="nav-eligibility">الأهلية</a>
       <a href="calculator.html">حاسبة الرسوم</a>
-      <a href="corporate.html" data-testid="nav-corporate">للشركات وB2B</a>
+      <a href="corporate.html" data-testid="nav-corporate">للشركات و<bdi>B2B</bdi></a>
       <a href="about.html" data-testid="nav-about">من نحن</a>
     </nav>
     <a class="sd-btn sd-btn-primary sd-btn-sm sd-header-cta" href="/#contact" data-testid="nav-contact-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>تواصل معنا</a>
@@ -86,7 +91,7 @@
     <a href="saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a>
     <a href="certificates.html">تصديق الشهادات</a>
     <a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a>
-    <a href="calculator.html">حاسبة الرسوم</a>
+    <a href="/saudi-svp-exam-practice/">امتحان SVP التجريبي</a><a href="calculator.html">حاسبة الرسوم</a>
     <a href="saudi-work-visa-eligibility.html">تحقق من الأهلية</a>
     <a href="saudi-visa-inquiry-print.html">الاستعلام والطباعة</a>
     <a href="en/index.html" lang="en" dir="ltr">English Services</a>
@@ -116,7 +121,7 @@
   <div class="sd-wrap">
     <nav aria-label="مسار التنقل" class="sd-noprint"><ol class="sd-crumbs"><li><a href="/">الرئيسية</a></li><li><a href="/professions.html">المهن والأوراق</a></li><li aria-current="page">مسار أوراقي</li></ol></nav>
     <h1>مسار أوراقي</h1><p class="sd-h1-en" lang="en" dir="ltr">Saudi Work Visa Document Checklist</p>
-    <p class="m-sub">اختر مهنتك كما في التأشيرة، وتابع أوراقك وأختامها ورقةً ورقة حتى يكتمل الملف.</p>
+    <p class="m-sub">اختر المهنة، وعلّم الأوراق الجاهزة، ثم أرسل القائمة للمكتب. للموظف وللشركة.</p>
 
     <div class="m-combo sd-noprint">
       <label for="m-q" class="sd-sr">ابحث عن مهنتك بالاسم أو الرمز</label>
@@ -128,7 +133,7 @@
     <div class="m-chips sd-noprint" aria-label="مهن يكثر السؤال عنها">
       <span>يكثر السؤال عنها:</span>
       <button type="button" data-m-code="241101">محاسب</button>
-      <button type="button" data-m-code="832201">سائق خاص</button>
+      <button type="button" data-m-code="832201">سائق سيارة</button>
       <button type="button" data-m-code="741101">كهربائي تمديدات</button>
       <button type="button" data-m-code="221201">طبيب أخصائي</button>
     </div>
@@ -136,20 +141,20 @@
     <div class="m-ctx sd-noprint">
       <div class="m-field"><label for="m-nat">الجنسية</label>
         <select id="m-nat"><option value="الأردن" selected>الأردن</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="مصر">مصر</option><option value="ليبيا">ليبيا</option><option value="اليمن">اليمن</option><option value="الجزائر">الجزائر</option><option value="الهند">الهند</option><option value="الولايات المتحدة الأمريكية">الولايات المتحدة الأمريكية</option><option value="كندا">كندا</option><option value="other">جنسية أخرى</option></select></div>
-      <div class="m-field m-check" id="m-dual-wrap"><label><input type="checkbox" id="m-dual"> أحمل جوازًا أجنبيًا أيضًا</label></div>
       <div class="m-field" id="m-other-wrap" hidden><label for="m-other">اكتب الجنسية</label><input id="m-other" type="text" autocomplete="off"></div>
       <div class="m-field" hidden><label for="m-res">الإقامة في الأردن</label>
         <select id="m-res"><option value="unknown" selected>اختر حالة الإقامة</option><option value="resident">مقيم بإقامة سارية</option><option value="not-resident">غير مقيم</option></select></div>
       <div class="m-field"><label for="m-gender">المتقدم</label>
         <select id="m-gender"><option value="male" selected>ذكر</option><option value="female">أنثى</option></select></div>
-      <div class="m-field" id="m-marital-wrap" hidden><label for="m-marital">الحالة الاجتماعية</label>
-        <select id="m-marital"><option value="unknown" selected>اختاري الحالة</option><option value="married">متزوجة</option><option value="single">عزباء</option></select></div>
       <div class="m-field" id="m-consent-wrap" hidden><label for="m-consent">مصدر عدم الممانعة</label>
         <select id="m-consent"><option value="unknown" selected>اختاري المصدر</option><option value="security">مركز أمني</option><option value="court">المحكمة</option><option value="abroad">من خارج الأردن</option></select></div>
+    </div>
+    <details class="m-more sd-noprint" id="m-more"><summary>شهادتي من بلد ثانٍ أو معي جواز أجنبي</summary>
+    <div class="m-ctx">
+      <div class="m-field m-check" id="m-dual-wrap"><label><input type="checkbox" id="m-dual"> أحمل جوازًا أجنبيًا أيضًا</label></div>
       <div class="m-field" id="m-degree-wrap" hidden><label for="m-degree">بلد إصدار الشهادة الجامعية</label>
         <select id="m-degree"><option value="auto" selected>نفس بلد الجنسية</option><option value="الأردن">الأردن</option><option value="سوريا">سوريا</option><option value="العراق">العراق</option><option value="السعودية">السعودية</option><option value="مصر">مصر</option><option value="اليمن">اليمن</option><option value="ليبيا">ليبيا</option><option value="الجزائر">الجزائر</option><option value="الهند">الهند</option><option value="الولايات المتحدة الأمريكية">الولايات المتحدة الأمريكية</option><option value="كندا">كندا</option><option value="other">بلد آخر</option></select></div>
-    </div>
-    <p class="m-hint sd-noprint">تتغير بعض الأوراق والأختام حسب الجنسية والإقامة وبلد إصدار الوثيقة.</p>
+    </div></details>
   </div>
 </section>
 
@@ -161,8 +166,8 @@
     <div id="m-empty" class="m-empty">
       <h2>ثلاث خطوات</h2>
       <ol class="m-how">
-        <li><b>اختر مهنتك</b><span>من بين <span class="sd-num" id="m-count">1102</span> مهنة، بالاسم أو الرمز. إذا لم تجد مسماك، نعرض نتيجة تقديرية حسب فئة المهنة.</span></li>
-        <li><b>جهّز كل ورقة</b><span>اختر حالة كل ورقة (عندي، ليست عندي، أحتاج لاستخراجها…)، ثم اضغط كل ختم بعد الحصول عليه بالترتيب. الفحص الطبي والفحص المهني لهما أسئلة عن الموعد والإنجاز.</span></li>
+        <li><b>اختر مهنتك</b><span>من بين <span class="sd-num" id="m-count">2544</span> مهنة، بالاسم أو الرمز. إذا لم تجد مسماك، نعرض نتيجة تقديرية حسب فئة المهنة.</span></li>
+        <li><b>جهّز كل ورقة</b><span>اضغط «موجودة عندي» أو «ليست عندي» على كل ورقة. إذا كانت تحتاج ختمًا، تظهر لك الأختام بالترتيب.</span></li>
         <li><b>أرسل ملفك للمكتب</b><span>اطبع القائمة أو احفظها PDF، أو أرسل ما جهّزته وما ينقصك عبر واتساب.</span></li>
       </ol>
       <p class="m-hint">القائمة مأخوذة من بيانات المهن نفسها التي تعرضها صفحة «المهن والأوراق»، ويراجعها المكتب معك قبل التقديم.</p>
@@ -184,7 +189,7 @@
       <aside class="m-side" aria-label="ملخص الملف">
         <div class="m-tally"><b class="sd-num" id="m-done">0</b> <span>من <b class="sd-num" id="m-all">0</b> جاهزة</span></div>
         <div class="m-bar" id="m-bar" role="progressbar" aria-label="تقدم تجهيز الملف" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0"><i></i></div>
-        <h3>ما زال ناقصًا</h3>
+        <h3 id="m-miss-h">ما زال ناقصًا</h3>
         <ul class="m-missing" id="m-missing"></ul>
         <a class="sd-btn sd-btn-gold m-wa sd-noprint" id="m-wa" href="#" target="_blank" rel="noopener" data-keep-msg data-wa-keep>أرسل قائمتي للمكتب عبر واتساب</a>
         <div class="m-tools sd-noprint">
@@ -208,7 +213,7 @@
   <div class="sd-wrap">
     <div class="sd-foot-grid">
       <div>
-        <h3><span>إنجاز</span> السعودية</h3>
+        <h3><span>Saudia Visa</span> – السعودية فيزا</h3>
         <p>مكتب معتمد في الأردن لإنجاز معاملات التأشيرات والتصديقات والاعتماد المهني بدقة واحترافية.</p>
         
         <div class="sd-social" data-social-icons>
@@ -228,6 +233,8 @@
           <li><a href="professions.html">المهن والأوراق</a></li>
           <li><a href="calculator.html">حاسبة الرسوم</a></li>
           <li><a href="saudi-work-visa-eligibility.html">التحقق من الأهلية</a></li>
+          <li><a href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a></li>
+          <li><a href="/saudi-svp-exam-practice/">امتحان الفحص المهني SVP التجريبي</a></li>
           <li><a href="saudi-visa-inquiry-print.html">الاستعلام والطباعة</a></li>
           <li><a href="en/index.html" lang="en" dir="ltr">English Services</a></li>
           <li><a href="en/about.html" lang="en" dir="ltr">About Us</a></li>
@@ -284,12 +291,12 @@
 </footer>
 
 
-<script src="/professions.js?v=20261029"></script>
-<script src="/js/masar.js?v=20261029" defer></script>
-<script src="/core.js?v=20261029" defer></script>
-<script src="/js/sd-cert-preview.js?v=20261029" defer></script>
+<script src="/professions.js?v=20261224b"></script>
+<script src="/js/masar.js?v=20261224b" defer></script>
+<script src="/core.js?v=20261224y" defer></script>
+<script src="/js/sd-cert-preview.js?v=20261221b" defer></script>
 <script src="/js/sd-nationality.js?v=20261029" defer></script>
-<script src="/js/saudia-ui.js?v=20261029" defer></script>
+<script src="/js/saudia-ui.js?v=20261223m" defer></script>
 
 </body>
 </html>

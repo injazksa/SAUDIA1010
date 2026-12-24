@@ -11,7 +11,7 @@
  * هذا الملف هو SW الوحيد — تم حذف advanced-service-worker.js
  */
 
-const VERSION = 'v2.6.1-2026-11-07'; // 2026-11-07: mobile menu / layout fixes in core.js, saudia-ui.js and the CSS — new name clears saved copies
+const VERSION = 'v2.9.9-2026-12-22c'; // 2026-12-22b: 565 official professions from the PACC file (7-digit codes), household professions without a code, classification page with official SVP status // 2026-12-22: 6 new SVP banks, classification page, share images, font fallback (no title jump) // 2026-12-21: car driver 832201 page, private driver 914105, guard 541403, Mumaris+ FAQ // assistant v14 (no notice, title مساعد Saudia Visa) // assistant v13 (بكالوريا = secondary) // office/production supervisor = 1 year // assistant v12 (no CVs from individuals) // /api/ (live pacc.sa status) is never cached // 2026-12-16: print numbers, short notes, unlisted titles, watermark — new name clears saved copies
 // a page that has a saved copy is shown from it when the network has not answered within this time (weak networks);
 // the network copy still arrives and replaces the saved one for the next visit
 const HTML_TIMEOUT_MS = 3500;
@@ -78,6 +78,8 @@ self.addEventListener('fetch', (event) => {
  if (url.pathname.startsWith('/admin')) return;
  // server functions and anything with a query that carries a form / personal data: never cached
  if (url.pathname.startsWith('/.netlify/')) return;
+ // live answers (2026-12-21: /api/pacc-live — the status asked from pacc.sa now): never kept by the service worker
+ if (url.pathname.startsWith('/api/')) return; // (kept for any future /api/ route)
 
  // استراتيجية حسب نوع المورد
  const accept = request.headers.get('accept') || '';

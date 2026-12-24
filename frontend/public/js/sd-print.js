@@ -22,7 +22,7 @@
   }
   // 2026-10-30: the watermark is no longer a tile over the whole sheet. The document is laid out on A4 pages and every
   // page gets 3–5 marks in its empty areas — js/sd-watermark.js (SD_WM), the one system for every output of the site.
-  var WM_SRC = '/js/sd-watermark.js?v=20261107';
+  var WM_SRC = '/js/sd-watermark.js?v=20261224c';
   var FOOT = EN ? '<div class="sdp-foot" dir="ltr" style="direction:ltr">A guidance sheet from ' + OFFICE.name + '. The final requirements are set by the official authorities; this sheet does not mean the application is accepted or that a visa will be issued.</div>' : '<div class="sdp-foot">هذه ورقة إرشادية من ' + OFFICE.name + '. المتطلبات النهائية تحددها الجهات الرسمية، ولا تعني هذه الورقة قبول المعاملة أو ضمان صدور التأشيرة.</div>';
   // the sheet's own look applies on screen too (the sheet is measured off-screen before printing, so the measured pages
   // are the printed pages); it is hidden on screen except while it is being measured
@@ -43,7 +43,15 @@
     // printed empty): no animation inside the printed sheet
     '#sdp-sheet,#sdp-sheet *{animation:none!important;transition:none!important}' +
     '#sdp-sheet .sd-has-ph,#sdp-sheet .sd-has-ph *{background:#fff!important;color:#1B2A41!important}#sdp-sheet .sd-ph{display:none!important}' +
+    // 2026-12-20 (owner): the dark top sections (title, code, English name, lead) printed almost invisible — light text on white
+    '#sdp-sheet .sd-dark,#sdp-sheet .sd-dark *{background:#fff!important;color:#1B2A41!important;text-shadow:none!important}#sdp-sheet .sd-dark .sd-h1-en{color:#8A6A2B!important}#sdp-sheet .sd-dark .sd-lead,#sdp-sheet .sd-dark .sd-fact small{color:#334155!important}#sdp-sheet .sd-dark .sd-chip,#sdp-sheet .sd-dark .sd-fact{border-color:#C9A35E!important}' +
+    // 2026-12-20 (owner): printed documents are plain numbered items — no boxes, no backgrounds, no chips
+    '#sdp-sheet .sd-doc,#sdp-sheet ul.space-y-4>li{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:0 0 4px!important;align-items:flex-start;break-inside:avoid}#sdp-sheet ul.sd-docs,#sdp-sheet ul.space-y-4{display:block!important;margin:0 0 10px!important}#sdp-sheet ul.space-y-4>li>span:first-child,#sdp-sheet .sd-doc-num{width:auto!important;height:auto!important;min-width:1.6em;background:none!important;border:0!important;border-radius:0!important;color:#8A6A2B!important;font-weight:700;justify-content:flex-start!important;line-height:inherit!important}#sdp-sheet ul.space-y-4>li>span:first-child::after,#sdp-sheet .sd-doc-num::after{content:"."}#sdp-sheet .sd-doc-meta{display:none!important}#sdp-sheet .sd-doc{display:flex!important;gap:6px}#sdp-sheet .sd-doc .sd-doc-num{position:static!important;flex:0 0 auto;white-space:nowrap;font-size:inherit!important;box-shadow:none!important;display:block!important}#sdp-sheet .sd-doc .flex-1{font-size:inherit!important;line-height:1.8!important}' +
+    '#sdp-fhead,#sdp-ffoot{display:none}' +
     '@media print{' +
+    'body.sd main .sd-doc,body.sd main ul.space-y-4>li{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:0 0 4px!important;align-items:flex-start;break-inside:avoid}body.sd main ul.sd-docs,body.sd main ul.space-y-4{display:block!important;margin:0 0 10px!important}body.sd main ul.space-y-4>li>span:first-child,body.sd main .sd-doc-num{width:auto!important;height:auto!important;min-width:1.6em;background:none!important;border:0!important;border-radius:0!important;color:#8A6A2B!important;font-weight:700;justify-content:flex-start!important;line-height:inherit!important}body.sd main ul.space-y-4>li>span:first-child::after,body.sd main .sd-doc-num::after{content:"."}body.sd main .sd-doc-meta{display:none!important}body.sd main .sd-doc{display:flex!important;gap:6px}body.sd main .sd-doc .sd-doc-num{position:static!important;flex:0 0 auto;white-space:nowrap;font-size:inherit!important;box-shadow:none!important;display:block!important}body.sd main .sd-doc .flex-1{font-size:inherit!important;line-height:1.8!important}body main.max-w-4xl .sd-doc,body main.max-w-4xl ul.space-y-4>li{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:0 0 4px!important;align-items:flex-start;break-inside:avoid}body main.max-w-4xl ul.sd-docs,body main.max-w-4xl ul.space-y-4{display:block!important;margin:0 0 10px!important}body main.max-w-4xl ul.space-y-4>li>span:first-child,body main.max-w-4xl .sd-doc-num{width:auto!important;height:auto!important;min-width:1.6em;background:none!important;border:0!important;border-radius:0!important;color:#8A6A2B!important;font-weight:700;justify-content:flex-start!important;line-height:inherit!important}body main.max-w-4xl ul.space-y-4>li>span:first-child::after,body main.max-w-4xl .sd-doc-num::after{content:"."}body main.max-w-4xl .sd-doc-meta{display:none!important}body main.max-w-4xl .sd-doc{display:flex!important;gap:6px}body main.max-w-4xl .sd-doc .sd-doc-num{position:static!important;flex:0 0 auto;white-space:nowrap;font-size:inherit!important;box-shadow:none!important;display:block!important}body main.max-w-4xl .sd-doc .flex-1{font-size:inherit!important;line-height:1.8!important}' +
+    'body.sd main .sd-dark,body.sd main .sd-dark *{background:#fff!important;color:#1B2A41!important;text-shadow:none!important}body.sd main .sd-dark .sd-h1-en{color:#8A6A2B!important}body.sd main .sd-dark .sd-lead,body.sd main .sd-dark .sd-fact small{color:#334155!important}body.sd main .sd-dark .sd-chip,body.sd main .sd-dark .sd-fact{border-color:#C9A35E!important}body.sd main .sd-ph{display:none!important}' +
+    'body:not(.sdp-mode) #sdp-fhead.on,body:not(.sdp-mode) #sdp-ffoot.on{display:block!important}body:not(.sdp-mode) #sdp-fhead.on{margin:0 0 12px}' +
     'html,body{background:#fff!important}' +
     'body:not(.sdp-mode) #sdp-fallback.on{display:block!important;position:fixed;inset:0;pointer-events:none;z-index:2147483000;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
     'body.sdp-mode>*:not(#sdp-sheet){display:none!important}' +
@@ -51,7 +59,8 @@
     // 2026-10-31: a page whose scrolling is locked (an open window or menu: body fixed, html/body overflow hidden) would
     // clip the printed sheet to one screen — blank, half or mid-document pages. While printing the sheet, the lock is off.
     'html:has(body.sdp-mode){overflow:visible!important;height:auto!important}' +
-    'body.sdp-mode{position:static!important;overflow:visible!important;height:auto!important;top:auto!important;transform:none!important}' +
+    // 2026-12-24: the room kept for the phone's bottom bar printed as an empty last page
+    'body.sdp-mode{padding:0!important;margin:0!important;min-height:0!important;position:static!important;overflow:visible!important;height:auto!important;top:auto!important;transform:none!important}' +
     'body:not(.sd)>section.bg-navy,body:not(.sd)>section.bg-navy *{background:#fff!important;color:#1B2A41!important}body:not(.sd)>section.bg-navy{padding:0 0 8px!important}main h1,body:not(.sd)>section.bg-navy h1{font-size:20pt!important;line-height:1.4!important}' +
     '#sv-floating-contact,#scroll-to-top-btn,#page-share-fab,#page-share-menu,#global-back-btn,.sd-fab,.m-dock,.sd-toast{display:none!important}' +
     '}';
@@ -117,8 +126,14 @@
             if (f) f.style.marginTop = ((parseFloat(w.getComputedStyle(f).marginTop) || 0) + fh).toFixed(1) + 'px';
           } else w.SD_WM.layout(sh);
         }
-        var sheet = sheetEl(); sheet.setAttribute('dir', EN ? 'ltr' : 'rtl'); sheet.innerHTML = d.getElementById('sdp-sheet').innerHTML;
-        ifr.remove(); document.body.classList.add('sdp-mode'); done();
+        // 2026-12-24 (owner): short sheets (papers, results: up to 4 pages) are printed as one picture per page with the
+        // marks painted in; long guides stay text
+        var out = function () {
+          var sheet = sheetEl(); sheet.setAttribute('dir', EN ? 'ltr' : 'rtl'); sheet.innerHTML = d.getElementById('sdp-sheet').innerHTML;
+          ifr.remove(); document.body.classList.add('sdp-mode');
+          Promise.all([].map.call(sheet.querySelectorAll('img[data-sdp-flat]'), function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(done, done);
+        };
+        if (window.__SDP_KEEP_TEXT || sh.querySelectorAll('.sdp-page').length > 4) out(); else w.SD_WM.flatten(sh).then(function (n) { window.__sdpFlat = n + (n ? '' : ' ' + w.__sdpFlatWhy); out(); }, out);
       };
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(run); else run();
     };
@@ -176,10 +191,12 @@
     for (var i = 0; i < document.styleSheets.length; i++) { var s = document.styleSheets[i]; if (s.ownerNode && s.ownerNode.id === 'sdp-print-as-screen') continue; try { walk(s.cssRules, /\bprint\b/.test(s.media && s.media.mediaText || '')); } catch (e) { /* cross-origin sheet */ } }
     return out.join('\n');
   }
-  function cleanup() { if (window.__SDP_KEEP) return; /* tests: keep the sheet between two prints */ document.body.classList.remove('sdp-mode'); var s = document.getElementById('sdp-sheet'); if (s) s.innerHTML = ''; var f = document.getElementById('sdp-fallback'); if (f) f.className = ''; }
+  function cleanup() { if (window.__SDP_KEEP) return; /* tests: keep the sheet between two prints */ document.body.classList.remove('sdp-mode'); ['sdp-fhead', 'sdp-ffoot'].forEach(function (id) { var x = document.getElementById(id); if (x) x.className = ''; }); var s = document.getElementById('sdp-sheet'); if (s) s.innerHTML = ''; var f = document.getElementById('sdp-fallback'); if (f) f.className = ''; }
   var printing = false;
   // el = a tool result (its own title / context) · no el = the whole page (print button, Ctrl+P)
   window.SD_print = function (el, title, context) {
+    // 2026-12-24: on a profession page the page print is the owner-approved documents sheet (script.js), same as in the list
+    if (!el && typeof window.SD_profSheet === 'function' && window.SD_profSheet()) return;
     setup();
     if (printing) return;
     loadWM(function () {
@@ -208,6 +225,11 @@
   window.addEventListener('beforeprint', function () {
     if (printing || document.body.classList.contains('sdp-mode')) return;
     fallbackMarks(); var f = document.getElementById('sdp-fallback'); if (f) f.className = 'on';
+    var h1 = document.querySelector('main h1');
+    var hd = document.getElementById('sdp-fhead'); if (!hd) { hd = document.createElement('div'); hd.id = 'sdp-fhead'; document.body.insertBefore(hd, document.body.firstChild); }
+    hd.innerHTML = headHtml(h1 ? h1.textContent.trim() : '', ''); hd.className = 'on';
+    var ft = document.getElementById('sdp-ffoot'); if (!ft) { ft = document.createElement('div'); ft.id = 'sdp-ffoot'; document.body.appendChild(ft); }
+    ft.innerHTML = FOOT; ft.className = 'on';
   });
   window.addEventListener('afterprint', function () { if (!printing) cleanup(); });
   window.SD_printToday = today;

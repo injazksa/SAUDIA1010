@@ -481,13 +481,13 @@ button.calc-share-btn {
  text-decoration: none;
 }
 .calc-btn-whatsapp {
- background: linear-gradient(135deg, #25D366, #128C7E);
+ background: #1B2A41;
  color: #fff;
- box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+ box-shadow: 0 4px 12px rgba(27, 42, 65, 0.3);
 }
 .calc-btn-whatsapp:hover {
  transform: translateY(-2px);
- box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45);
+ box-shadow: 0 8px 20px rgba(27, 42, 65, 0.45);
 }
 .calc-btn-secondary {
  background: rgba(255, 255, 255, 0.1);
@@ -610,7 +610,7 @@ button.calc-share-btn {
  color: #fff;
  font-size: 1.05rem;
 }
-.share-item-icon.whatsapp { background: #25D366; }
+.share-item-icon.whatsapp { background: #1B2A41; }
 .share-item-icon.telegram { background: #229ED9; }
 .share-item-icon.sms { background: #1B2A41; }
 .share-item-icon.email { background: #C9A35E; }

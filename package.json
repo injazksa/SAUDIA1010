@@ -4,11 +4,15 @@
   "private": true,
   "description": "إنجاز السعودية — موقع مكتب تأشيرات السعودية في الأردن (موقع ثابت على Netlify)",
   "scripts": {
-    "build": "node scripts/ai-files.mjs && node scripts/sitemap.mjs && node scripts/seo-check.mjs",
+    "build": "(node scripts/pacc-sync.mjs || echo \"pacc-sync: pacc.sa not reachable — the committed state is used\") && node scripts/pacc-apply.mjs && node scripts/pacc-add.mjs && node scripts/pacc-rules.mjs && node scripts/svp-school.mjs && node scripts/prof-index.mjs && node scripts/p-birth.mjs && node scripts/brand-names.mjs && node scripts/p-related.mjs && node scripts/p-next.mjs && node scripts/p-classes.mjs && node scripts/ai-files.mjs && node scripts/assistant-kb.mjs && node scripts/assistant-docs.mjs && node scripts/docs-consistency.mjs && node scripts/sitemap.mjs && node scripts/seo-check.mjs && node scripts/protect.mjs",
     "ai-files": "node scripts/ai-files.mjs",
     "sitemap": "node scripts/sitemap.mjs",
-    "check": "node scripts/ai-files.mjs --check && node scripts/sitemap.mjs --check && node scripts/seo-check.mjs",
-    "start": "node scripts/serve.mjs 8080"
+    "check": "node scripts/pacc-apply.mjs --check && node scripts/pacc-add.mjs --check && node scripts/pacc-rules.mjs --check && node scripts/svp-school.mjs --check && node scripts/prof-index.mjs --check && node scripts/p-birth.mjs --check && node scripts/brand-names.mjs --check && node scripts/p-related.mjs --check && node scripts/p-next.mjs --check && node scripts/p-classes.mjs --check && node scripts/ai-files.mjs --check && node scripts/assistant-kb.mjs --check && node scripts/assistant-docs.mjs --check && node scripts/docs-consistency.mjs && node scripts/sitemap.mjs --check && node scripts/seo-check.mjs",
+    "start": "node scripts/serve.mjs 8080",
+    "pacc": "node scripts/pacc-sync.mjs"
+  },
+  "dependencies": {
+    "terser": "5.44.1"
   },
   "engines": {
     "node": ">=18"

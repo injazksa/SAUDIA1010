@@ -214,7 +214,8 @@
     const raw = String(value || '').trim();
     if (!isEnglish()) return raw;
     if (!raw || !/[\u0600-\u06FF]/.test(raw)) return raw;
-    if (profile?.name_en && String(profile.name_en).trim()) return String(profile.name_en).trim();
+    if (profile?.name_en_verified) return String(profile.name_en_verified).trim();
+    if (profile?.name_en && !profile.en_review && String(profile.name_en).trim()) return String(profile.name_en).trim();
     return 'the selected profession';
   }
 
@@ -255,7 +256,7 @@
     const expLine = reqs.find((t) => /^خبرة|خبرة لا تقل|خبرة لمدة|^الخبرة/.test(t)) || '';
     const experienceYears = !expLine ? 0 : yearsFromText(expLine);
     return {
-      name_ar: rec.name_ar, name_en: rec.name_en || '', code: rec.code, category: rec.category || '', gender: rec.gender || 'ذكر',
+      name_ar: rec.name_ar, name_en: rec.name_en_verified || (rec.en_review ? '' : rec.name_en || ''), code: rec.code, category: rec.category || '', gender: rec.gender || 'ذكر',
       education, experience_years: experienceYears, hasExperience: Boolean(expLine),
       musadaqa: /مصادقة/.test(all), // the degree's Musadaqa is in THIS profession's requirements
       qvp: /\(QVP\)/.test(all), svp: /\(SVP\)/.test(all), professional: /\(QVP\)|\(SVP\)/.test(all),
@@ -689,8 +690,8 @@
     const requiredEducation = profileRequiredEducation(profile);
     if (!profile || requiredEducation !== 'university' || (educationRank[data.qualificationLevel] ?? -1) >= educationRank.university) return [];
     const preferred = data.qualificationLevel === 'none'
-      ? ['عامل إنتاج ومصنع', 'عامل تعبئة رفوف', 'بائع', 'مساعد إداري']
-      : ['مساعد إداري', 'مراقب الجودة', 'بائع', 'عامل إنتاج ومصنع'];
+      ? ['عامل تعبئة وتغليف', 'عامل تعبئة رفوف', 'بائع', 'مساعد إداري']
+      : ['مساعد إداري', 'مراقب الجودة', 'بائع', 'عامل تعبئة وتغليف'];
     const candidates = [];
     preferred.forEach((name) => {
       const found = professionRules?.find((record) => titlesMatch(record.name_ar, name));
@@ -1061,7 +1062,7 @@
       }
       active = hits.length ? 0 : -1;
       list.innerHTML = hits.length ? hits.map((p, k) => {
-        const sub = p.__query ? 'اعرض المهن المطابقة' : p.__dict ? 'مسمى رسمي غير مدرج في قائمة المكتب' : p.isEstimate ? 'نتيجة تقديرية · فئة ' + esc(p.estimateLabel) : esc(p.category || '');
+        const sub = p.__query ? 'اعرض المهن المطابقة' : p.__dict ? 'مسمى رسمي غير مدرج في قائمة المكتب' : p.isEstimate ? 'راجع أوراقها مع المكتب' : esc(p.category || '');
         return `<li id="rd-opt${k}" role="option" aria-selected="${k === 0}" data-k="${k}"${p.__dict || p.isEstimate ? ' class="m-est"' : ''}><span>${esc(p.name_ar)} <small>${sub}</small></span><span class="sd-num">${esc(p.officialCode || (!p.no_official_code && /^\d{6}$/.test(String(p.code)) ? p.code : '—'))}</span></li>`;
       }).join('') + (r && r.kind === 'choose' ? `<li class="m-none m-msg" role="presentation">${esc(r.question)}</li>` : '') : `<li class="m-none" role="option" aria-disabled="true">${esc(r && r.message ? r.message : 'لم نجد هذا المسمى. اختر أقرب فئة في السؤال التالي، ويؤكد المكتب المسمى الصحيح.')}</li>`;
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
@@ -1075,7 +1076,7 @@
         if (r && r.record) p = r.record; else { input.value = p.__dict.name; pickedRecord = null; picked.textContent = r && r.message ? r.message : ''; close(); updateVisibility(); return; }
       }
       pickedRecord = p; input.value = p.name_ar; close();
-      picked.textContent = p.isEstimate ? `نتيجة تقديرية لفئة «${p.estimateLabel}»${p.officialCode ? ` · الرمز الرسمي ${p.officialCode}` : ''}. يؤكدها المكتب.` : `اخترت: ${p.name_ar}${!p.no_official_code && /^\d{6}$/.test(String(p.code)) ? ` (${p.code})` : p.no_official_code ? ' (بدون رمز رسمي مؤكد)' : ''}.`;
+      picked.textContent = p.isEstimate ? `اخترت: ${p.name_ar}${p.officialCode ? ` (${p.officialCode})` : ''}. يرجى مراجعة أوراقها مع المكتب للتأكد.` : `اخترت: ${p.name_ar}${!p.no_official_code && /^\d{6}$/.test(String(p.code)) ? ` (${p.code})` : p.no_official_code ? ' (بدون رمز رسمي مؤكد)' : ''}.`;
       updateVisibility();
     }
     input.addEventListener('input', () => { pickedRecord = null; picked.textContent = ''; showList(); });

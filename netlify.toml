@@ -6,8 +6,11 @@
 [build]
  publish = "frontend/public"
  # موقع ثابت: لا بناء للصفحات. الأمر يحدّث ملفات الذكاء الاصطناعي (llms.txt …) وخرائط الموقع (Sitemap)، ثم يفحص أخطاء SEO الجسيمة قبل النشر.
- # scripts/ai-files.mjs و scripts/sitemap.mjs و scripts/seo-check.mjs — بلا حزم إضافية. للنشر رغم خطأ في فحص SEO: متغير البيئة SEO_CHECK=warn
- command = "node scripts/ai-files.mjs && node scripts/sitemap.mjs && node scripts/seo-check.mjs"
+  # scripts/p-birth.mjs (شهادة الميلاد في صفحات المهن الثابتة p/ إن نقصت) و scripts/brand-names.mjs (اسم المكتب الحالي بدل «إنجاز السعودية» في الأماكن الظاهرة) و scripts/p-related.mjs (روابط «مهن ذات صلة» من نفس مجموعة المهنة) و scripts/p-next.mjs (بلوك «الخطوة التالية»: مسار أوراقي والحاسبة بفئة المهنة والتفويض) و scripts/ai-files.mjs و scripts/sitemap.mjs و scripts/seo-check.mjs — بلا حزم إضافية. للنشر رغم خطأ في فحص SEO: متغير البيئة SEO_CHECK=warn
+  # scripts/assistant-kb.mjs (2026-12-19): ملف معرفة «مساعد السعودية فيزا» من أسئلة الصفحات وقائمة المهن والأسعار (data/assistant-kb.json)
+  # scripts/assistant-docs.mjs (2026-12-19): أوراق كل مهنة للمساعد (أردني / سوري / جنسية أخرى مقيم) من محرك الموقع نفسه، عربي وإنجليزي (data/assistant-docs.json)
+  # scripts/pacc-sync.mjs + scripts/pacc-apply.mjs (2026-12-20): حالة المهن من منصة الاعتماد المهني pacc.sa؛ إذا فُعّل الفحص المهني (SVP) لمهنة في الأردن يُضاف بندها تلقائيًا (البيانات وصفحة المهنة والطباعة). لا يُحذف بند تلقائيًا. إن تعذّر الوصول إلى pacc.sa تُستخدم الحالة المحفوظة ويكمل البناء.
+ command = "npm run build"
 
 [build.environment]
  NODE_VERSION = "20"

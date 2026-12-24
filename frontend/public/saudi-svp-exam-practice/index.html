@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان الفحص المهني SVP تجريبي: أسئلة متوقعة حسب مهنتك | السعودية فيزا</title>
+<meta name="description" content="امتحان تجريبي مجاني للفحص المهني السعودي SVP: أسئلة متوقعة حسب مهنتك (طاهي، كهربائي، سباك، ميكانيكي، سائق، بائع، حلاق) بمؤقت مثل الامتحان، والإجابات الصحيحة مع الشرح.">
+<!-- 2026-12-20 (V4 copy): SVP practice simulator (local, not pushed) -->
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saudia-visa.com/saudi-svp-exam-practice/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_JO">
+<meta property="og:site_name" content="Saudia Visa">
+<meta property="og:title" content="امتحان الفحص المهني SVP تجريبي – أسئلة متوقعة حسب مهنتك">
+<meta property="og:description" content="أسئلة تدريبية متوقعة للفحص المهني السعودي حسب مهنتك، مع مؤقت ومراجعة وشرح. تدريب تقريبي وليس الامتحان الرسمي.">
+<meta property="og:url" content="https://saudia-visa.com/saudi-svp-exam-practice/">
+<meta property="og:image" content="https://saudia-visa.com/images/og/og-svp-exam.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://saudia-visa.com/images/og/og-svp-exam.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icons/logo-192.png">
+<style>
+.svp-warn{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--sd-gold-300,#EEDDB8);border-inline-start:4px solid var(--sd-gold-500,#C9A35E);border-radius:14px;padding:14px 16px}
+.svp-warn svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:var(--sd-gold-700,#8A5A0A);stroke-width:1.8;stroke-linecap:round;margin-top:2px}
+.svp-warn p{margin:0;font-size:15px;color:var(--sd-text,#24324A)}
+.svp-app{background:#fff;border:1px solid var(--sd-rule-cool,#DDE3EC);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(27,42,65,.08);min-height:260px}
+.svp-app [lang=en],.svp-app small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.svp-lbl{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--sd-navy-900,#1B2A41)}
+.svp-input{width:100%;height:48px;border:1px solid #CBD3DF;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;color:#1B2A41;background:#fff}
+.svp-input:focus{outline:2px solid #C9A35E;outline-offset:1px;border-color:#C9A35E}
+.svp-hint{margin:14px 0 10px;font-size:14px;color:var(--sd-muted,#475569)}
+.svp-small{margin:12px 0 0;font-size:13.5px;color:var(--sd-muted,#475569)}
+.svp-note{margin-top:10px;padding:12px 14px;border:1px solid var(--sd-navy-100,#E7EBF1);background:var(--sd-navy-50,#F4F6F9);border-radius:12px;font-size:14.5px;line-height:1.8}
+.svp-pick .svp-input:focus,.svp-pick .svp-input:focus-visible{outline:none!important;border-color:var(--sd-navy-700,#34496E)!important;box-shadow:0 0 0 1px var(--sd-navy-700,#34496E)!important}
+.svp-more{display:block;width:100%;margin-top:12px}
+#svp-qout .svp-note{margin-top:8px}
+.svp-all{margin-top:12px;font-size:14px}
+.svp-all summary{cursor:pointer;font-weight:700;padding:8px 0}
+.svp-all p{line-height:2}
+#svp-list[hidden]{display:none}
+.svp-pick .svp-grp{margin:14px 0 8px!important;font-size:15.5px!important;line-height:1.5!important;font-weight:700}
+.svp-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.svp-job{display:grid;gap:3px;text-align:start;background:#fff;border:1px solid var(--sd-rule-cool,#DDE3EC);border-radius:14px;padding:14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .14s,box-shadow .14s,transform .14s}
+.svp-job:hover,.svp-job:focus-visible{border-color:var(--sd-gold-500,#C9A35E);box-shadow:0 8px 20px -12px rgba(15,27,45,.35);transform:translateY(-1px)}
+.svp-job b{font-size:16.5px;color:var(--sd-navy-900,#1B2A41)}
+.svp-job span{font-size:13px;color:var(--sd-navy-500,#5B6B85)}
+.svp-job i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--sd-gold-700,#8A5A0A)}
+.svp-link{background:none;border:0;padding:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--sd-navy-700,#34496E);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.svp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.svp-eyebrow{display:block;font-size:12.5px;font-weight:700;color:var(--sd-gold-700,#8A5A0A)}
+.svp-jobhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--sd-navy-100,#E7EBF1);margin-bottom:16px}
+.svp-app .svp-jobhead h2{margin:2px 0 0;font-size:21px;color:var(--sd-navy-900,#1B2A41)}
+.svp-jobhead small{display:block;font-size:13px;font-weight:400;color:var(--sd-navy-500,#5B6B85);margin-top:2px}
+.svp-resume{display:grid;gap:10px;background:var(--sd-navy-50,#F4F6F9);border:1px solid var(--sd-navy-200,#CDD5E1);border-radius:14px;padding:14px;margin-bottom:16px}
+.svp-resume span{display:block;font-size:14px;color:var(--sd-muted,#475569)}
+.svp-fs{border:0;margin:0 0 14px;padding:0}
+.svp-fs legend{font-size:14px;font-weight:700;color:var(--sd-navy-900,#1B2A41);margin-bottom:8px}
+.svp-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.svp-opt{position:relative;cursor:pointer}
+.svp-opt input{position:absolute;opacity:0;inset:0}
+.svp-opt span{display:grid;gap:3px;height:100%;border:1px solid #CBD3DF;border-radius:14px;padding:12px 14px;transition:border-color .14s,background .14s}
+.svp-opt b{font-size:15.5px;color:var(--sd-navy-900,#1B2A41)}
+.svp-opt i{font-style:normal;font-size:13px;color:var(--sd-muted,#475569)}
+.svp-opt input:checked+span{border-color:var(--sd-navy-900,#1B2A41);background:var(--sd-navy-50,#F4F6F9);box-shadow:inset 0 0 0 1px var(--sd-navy-900,#1B2A41)}
+.svp-opt input:focus-visible+span{outline:2px solid #C9A35E;outline-offset:2px}
+.svp-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.svp-check{display:flex;gap:8px;align-items:center;font-size:14.5px;margin:4px 0 16px;cursor:pointer}
+.svp-check input{width:18px;height:18px;accent-color:#1B2A41}
+.svp-start{width:100%;justify-content:center;min-height:50px;font-size:16.5px}
+.svp-hist{margin-top:18px;border-top:1px solid var(--sd-navy-100,#E7EBF1);padding-top:12px;font-size:14px}
+.svp-hist ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.svp-hist li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;color:var(--sd-muted,#475569)}
+.svp-hist li b{color:var(--sd-navy-900,#1B2A41)}
+.svp-bar{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;background:var(--sd-navy-900,#1B2A41);color:#fff;border-radius:14px;padding:12px 16px}
+.svp-bar b{display:block;font-size:15.5px}
+.svp-bar span{font-size:12.5px;color:var(--sd-gold-300,#EEDDB8)}
+.svp-tally{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0;font-size:14px;font-weight:700}
+.svp-count{font-size:14px;font-weight:700}
+.svp-timer{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:6px 10px;font-size:17px;font-weight:700;letter-spacing:.5px;min-width:96px;justify-content:center}
+.svp-timer.is-off{font-size:12.5px;font-weight:400;letter-spacing:0}
+.svp-timer svg{width:18px;height:18px;fill:none;stroke:var(--sd-gold-300,#EEDDB8);stroke-width:1.8;stroke-linecap:round}
+.svp-timer.is-low{background:var(--sd-err,#8A5A0A);border-color:var(--sd-err,#8A5A0A)}
+.svp-timer.is-low svg{stroke:#fff}
+.svp-prog{height:5px;background:var(--sd-navy-100,#E7EBF1);border-radius:9px;margin:10px 2px 16px;overflow:hidden}
+.svp-prog i{display:block;height:100%;background:var(--sd-gold-500,#C9A35E);border-radius:9px;transition:width .25s}
+.svp-qcard{border:1px solid var(--sd-rule-cool,#DDE3EC);border-radius:16px;padding:18px;animation:svpIn .22s ease-out both}
+@keyframes svpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.svp-qcard,.svp-job,.svp-prog i{animation:none;transition:none}}
+.svp-qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.svp-qmeta>span{font-size:12.5px;font-weight:700;color:var(--sd-gold-700,#8A5A0A);background:var(--sd-gold-50,#FCF9F2);border-radius:999px;padding:3px 10px;margin-inline-end:auto}
+.svp-flag{display:inline-flex;gap:5px;align-items:center;background:#fff;border:1px solid #CBD3DF;border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;color:var(--sd-navy-700,#34496E);cursor:pointer}
+.svp-flag svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.svp-flag.on{background:var(--sd-gold-50,#FCF9F2);border-color:var(--sd-gold-500,#C9A35E);color:var(--sd-gold-700,#8A5A0A)}
+.svp-flag.on svg{fill:var(--sd-gold-500,#C9A35E)}
+.svp-qtext{margin:0 0 14px;font-size:18px;line-height:1.75;color:var(--sd-navy-900,#1B2A41)}
+.svp-choices{display:grid;gap:10px;margin-top:12px}
+.svp-ch{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:#fff;border:1px solid #CBD3DF;border-radius:13px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.6;color:var(--sd-text,#24324A);cursor:pointer;min-height:54px;transition:border-color .14s,background .14s}
+.svp-ch b{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sd-navy-50,#F4F6F9);color:var(--sd-navy-900,#1B2A41);font-size:14px}
+.svp-ch:hover:not(:disabled){border-color:var(--sd-navy-500,#5B6B85)}
+.svp-ch.sel{border-color:var(--sd-navy-900,#1B2A41);background:var(--sd-navy-50,#F4F6F9);box-shadow:inset 0 0 0 1px var(--sd-navy-900,#1B2A41)}
+.svp-ch.sel b{background:var(--sd-navy-900,#1B2A41);color:#fff}
+.svp-ch:disabled{cursor:default;opacity:1}
+.svp-ch.ok{border-color:#1B2A41;background:#EEF1F6;box-shadow:inset 0 0 0 1px #1B2A41;font-weight:700}
+.svp-ch.ok b{background:#1B2A41;color:#fff}
+.svp-ch.ok::after,.svp-ch.bad::after{margin-inline-start:auto;flex:none;font:700 18px/1 Arial,sans-serif}
+.svp-ch.ok::after{content:"\2713";color:#1B2A41}
+.svp-ch.bad{border:1px dashed #8A5A0A;background:#fff;box-shadow:none}
+.svp-ch.bad b{background:#fff;border:1.5px solid #8A5A0A;color:#8A5A0A}
+.svp-ch.bad::after{content:"\2715";color:#8A5A0A}
+.svp-exp{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.svp-exp p{margin:4px 0 0}
+.svp-exp.is-ok{background:var(--sd-navy-50,#F4F6F9);border-inline-start:4px solid #1B2A41}
+.svp-exp.is-bad{background:var(--sd-err-50,#F6F7FA);border-inline-start:4px solid var(--sd-err,#8A5A0A)}
+.svp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.svp-nav .sd-btn{min-width:130px;justify-content:center}
+.svp-nav .sd-btn:disabled{opacity:.45;cursor:default}
+.svp-map{margin-top:14px;border:1px solid var(--sd-navy-100,#E7EBF1);border-radius:13px;padding:10px 14px}
+.svp-map summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--sd-navy-700,#34496E)}
+.svp-dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:12px 0}
+.svp-dots button{height:38px;border:1px solid #CBD3DF;background:#fff;border-radius:9px;font:inherit;font-size:14px;cursor:pointer;color:var(--sd-navy-900,#1B2A41);position:relative}
+.svp-dots .done{background:var(--sd-navy-900,#1B2A41);color:#fff;border-color:var(--sd-navy-900,#1B2A41)}
+.svp-dots .flag::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:7px;height:7px;border-radius:50%;background:var(--sd-gold-500,#C9A35E)}
+.svp-dots .cur{outline:2px solid var(--sd-gold-500,#C9A35E);outline-offset:1px}
+.svp-confirm{margin-top:14px;border:1px solid var(--sd-navy-900,#1B2A41);border-radius:14px;padding:14px;background:var(--sd-navy-50,#F4F6F9)}
+.svp-confirm p{margin:6px 0 12px;font-size:15px}
+.svp-score{display:flex;gap:18px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--sd-navy-100,#E7EBF1)}
+.svp-app .svp-score h2{margin:2px 0 4px;font-size:21px;color:var(--sd-navy-900,#1B2A41)}
+.svp-score p{margin:0;font-size:14px;color:var(--sd-muted,#475569)}
+.svp-ring{flex:0 0 104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--sd-gold-500,#C9A35E) calc(var(--p)*1%),var(--sd-navy-100,#E7EBF1) 0)}
+.svp-ring b{width:80px;height:80px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;color:var(--sd-navy-900,#1B2A41)}
+.svp-skills{display:grid;gap:8px;padding:14px 0;font-size:14px}
+.svp-sk{display:grid;grid-template-columns:minmax(120px,1.2fr) 2fr auto;gap:10px;align-items:center}
+.svp-sk i{height:8px;background:var(--sd-navy-100,#E7EBF1);border-radius:9px;overflow:hidden}
+.svp-sk em{display:block;height:100%;background:var(--sd-navy-700,#34496E);border-radius:9px}
+.svp-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:6px 0 18px}
+.svp-actions .sd-btn{justify-content:center}
+.svp-rhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.svp-seg{display:inline-flex;border:1px solid #CBD3DF;border-radius:10px;overflow:hidden}
+.svp-seg button{border:0;background:#fff;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--sd-navy-700,#34496E)}
+.svp-seg button.on{background:var(--sd-navy-900,#1B2A41);color:#fff}
+.svp-review ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.svp-review li{border:1px solid var(--sd-navy-100,#E7EBF1);border-inline-start:4px solid var(--sd-navy-700,#34496E);border-radius:12px;padding:12px 14px;break-inside:avoid}
+.svp-review li.r-bad{border-inline-start-color:var(--sd-err,#8A5A0A)}
+.svp-rq{margin:0 0 6px;font-weight:700;color:var(--sd-navy-900,#1B2A41)}
+.svp-ra{margin:0 0 4px;font-size:15px}
+.svp-rx{margin:0;font-size:14px;color:var(--sd-muted,#475569)}
+.t-ok{font-weight:700;color:var(--sd-navy-900,#1B2A41)}
+.t-bad{font-weight:700;color:var(--sd-err,#8A5A0A)}
+.svp-disc{margin:16px 0 12px;font-size:13px;color:var(--sd-muted,#475569);border-top:1px solid var(--sd-navy-100,#E7EBF1);padding-top:12px}
+.svp-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.svp-steps li{counter-increment:s;background:#fff;border:1px solid var(--sd-rule-cool,#DDE3EC);border-radius:14px;padding:14px;display:grid;gap:4px}
+.svp-steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sd-navy-900,#1B2A41);color:var(--sd-gold-300,#EEDDB8);font-weight:700;font-family:system-ui,sans-serif;margin-bottom:4px}
+.svp-steps b{color:var(--sd-navy-900,#1B2A41)}
+.svp-steps span{font-size:14px;color:var(--sd-muted,#475569)}
+@media (max-width:860px){.svp-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+.svp-job .svp-en{display:none}
+.svp-app .svp-jobs,.svp-jobs{grid-template-columns:1fr 1fr;gap:8px}
+.svp-jobs .svp-job{padding:9px 10px;gap:0;border-radius:12px;align-content:start}
+.svp-jobs .svp-job b{font-size:14.5px!important;line-height:1.5}
+.svp-jobs .svp-job span{font-size:11.5px!important;line-height:1.5}
+.svp-jobs .svp-job i{font-size:12px!important;line-height:1.5}
+
+ .svp-app{padding:14px;border-radius:16px}
+ .svp-opts,.svp-grid2{grid-template-columns:1fr}
+ .svp-bar{grid-template-columns:1fr auto;padding:10px 12px}
+ .svp-count{grid-column:1/-1;order:3;font-size:13px;color:var(--sd-navy-200,#CDD5E1)}
+ .svp-qcard{padding:14px}
+ .svp-qtext{font-size:17px}
+ .svp-nav .sd-btn{min-width:0;flex:1}
+ .svp-score{flex-direction:column;align-items:flex-start;gap:12px}
+ .svp-sk{grid-template-columns:1fr auto}.svp-sk i{grid-column:1/-1;order:3}
+ .svp-steps{grid-template-columns:1fr}
+}
+#sdp-sheet .svp-actions,#sdp-sheet .svp-seg,#sdp-sheet .svp-row,#sdp-sheet .sd-btn{display:none!important}
+#sdp-sheet .svp-review li{display:block!important}
+#sdp-sheet .svp-ring{background:none;border:3px solid #1B2A41}
+@media print{.svp-warn{break-inside:avoid}}
+.svp-app .svp-review li,.svp-app .svp-hist li,.svp-app .svp-steps li{max-width:none}
+.svp-actions .sd-btn{white-space:normal;text-align:center;line-height:1.4}
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://saudia-visa.com/saudi-svp-exam-practice/#webpage",
+   "url": "https://saudia-visa.com/saudi-svp-exam-practice/",
+   "name": "امتحان الفحص المهني SVP تجريبي",
+   "description": "امتحان تجريبي مجاني للفحص المهني السعودي SVP: أسئلة متوقعة حسب مهنتك (طاهي، كهربائي، سباك، ميكانيكي، سائق، بائع، حلاق) بمؤقت مثل الامتحان، والإجابات الصحيحة مع الشرح.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://saudia-visa.com/#website"
+   },
+   "publisher": {
+    "@id": "https://saudia-visa.com/#organization"
+   },
+   "breadcrumb": {
+    "@id": "https://saudia-visa.com/saudi-svp-exam-practice/#breadcrumb"
+   },
+   "dateModified": "2026-12-20"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://saudia-visa.com/saudi-svp-exam-practice/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://saudia-visa.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "الاعتماد المهني",
+     "item": "https://saudia-visa.com/saudi-qvp-professional-accreditation/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "امتحان الفحص المهني SVP التجريبي",
+     "item": "https://saudia-visa.com/saudi-svp-exam-practice/"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "امتحان الفحص المهني SVP التجريبي",
+   "url": "https://saudia-visa.com/saudi-svp-exam-practice/",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "ar",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JOD"
+   },
+   "provider": {
+    "@id": "https://saudia-visa.com/#organization"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://saudia-visa.com/saudi-svp-exam-practice/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ما هو امتحان الفحص المهني SVP؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "برنامج سعودي للتحقق من مهارات العمالة في المهن الحرفية والمهارية قبل قدومها للعمل في السعودية. يشمل اختبارًا حسب المهنة (نظريًا، وعمليًا عند انطباقه) في مراكز معتمدة، واجتيازه شرط لإصدار التأشيرة في المهن المفعّل لها الفحص في دولة إقامتك."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أين يُعقد الامتحان الرسمي وكيف أحجز موعده؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "يُعقد في مراكز اختبار معتمدة، ويُحجز الموعد عبر منصة البرنامج الرسمية. نساعدك في التقديم والحجز من الأردن، والتفاصيل في صفحة الفحص المهني وحجز موعده على موقعنا."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ما هو امتحان SVP التجريبي على موقعكم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "امتحان تدريبي مجاني من مكتب تأشيرات السعودية في الأردن (السعودية فيزا) يعرض أسئلة متوقعة حسب مهنتك، مع مؤقت ومراجعة وشرح لكل إجابة، لتتعرف على طبيعة الأسئلة المهارية قبل الامتحان."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل هذه أسئلة الامتحان الرسمي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا. الأسئلة تدريبية متوقعة أعدّها المكتب من أساسيات كل مهنة والسلامة المهنية، وليست أسئلة الفحص المهني الرسمي ولا يُعتمد عليها في النتيجة. الامتحان الرسمي ومواعيده عبر برنامج الفحص المهني السعودي فقط."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "لأي المهن يتوفر التدريب الآن؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "يتوفر حاليًا لمهن: طاهي، حلاق، مصفف شعر، سباك، ميكانيكي سيارات، كهربائي مباني، كهربائي سيارات، سائق سيارة، بائع، مساعد إداري، عامل إنشاءات، عامل مخزن، عامل تعبئة وتغليف، عامل مطبخ. ونضيف مهنًا أخرى تباعًا. إن لم تجد مهنتك فابحث عنها في الصفحة لتعرف حالتها في الاعتماد المهني."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "كم عدد الأسئلة ومدة التدريب؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ثلاثة أنواع: تدريب سريع (5 أسئلة مع الشرح بعد كل سؤال)، ومحاكاة قصيرة (25 سؤالًا في 25 دقيقة)، ومحاكاة كاملة (30 سؤالًا في 30 دقيقة). يمكنك إيقاف المؤقت إن أردت."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل تتغير الأسئلة إذا أعدت التدريب؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. كل الأسئلة خاصة بالمهنة التي تختارها (من 50 إلى 65 سؤالًا لكل مهنة حاليًا)، ويبدأ المحاكي في كل جولة بالأسئلة التي لم تظهر لك من قبل، ويرتّب الخيارات بشكل مختلف، ولا يتكرر سؤال داخل الجولة نفسها."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "متى أعرف الإجابة الصحيحة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تختار ذلك قبل البدء: بعد كل سؤال مباشرة، أو في النهاية مثل الامتحان. وفي صفحة النتيجة تجد مراجعة كاملة لكل سؤال مع إجابتك والإجابة الصحيحة وشرح مختصر."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل تُحفظ نتيجتي؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تُحفظ الجولة ونتائجك على جهازك فقط (في المتصفح)، فتكمل من حيث توقفت إذا أُغلقت الصفحة. لا نرسل إجاباتك إلى أي جهة، ولا نطلب اسمًا أو رقمًا."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل أستطيع طباعة النتيجة أو مشاركتها؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. زر الطباعة يطبع النتيجة ومراجعة الأسئلة على ورق المكتب الرسمي، وزر المشاركة يرسل رابط التدريب لمهنتك لأي شخص."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل أستطيع دعوة صديق ليجرّب الامتحان؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. زر «مشاركة» يرسل رابط الامتحان التجريبي لمهنتك، وزر «شارك نتيجتك» يرسل نسبتك مع الرابط ليجرّب صديقك نفس المهنة ويقارن نتيجته. لا نشارك أي بيانات شخصية."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "كيف أعرف إن كانت مهنتي تحتاج الفحص المهني؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "افحص مهنتك في أداة الاعتماد المهني على موقعنا باسمها أو رمزها ودولة إقامتك، فتعرف هل تحتاج الفحص المهني SVP أو التحقق المهني QVP أو الهيئة السعودية للتخصصات الصحية. التفعيل قد يتغير، لذلك نحدّث القوائم باستمرار."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل يحتاج الفحص المهني إلى شهادة جامعية؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا. الفحص المهني SVP للمهن المهارية والحرفية ويقيس المهارة العملية والمعرفة الأساسية بالمهنة والسلامة، بخلاف التحقق المهني QVP الذي يتطلب شهادة وخبرة."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل التدريب على المحاكي يضمن النجاح؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا يضمن ذلك. هو يساعدك على فهم نوع الأسئلة ومراجعة الأساسيات، أما النجاح فيعتمد على مهارتك الفعلية في المهنة وعلى الامتحان الرسمي."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل يساعدني المكتب في إجراءات تأشيرة العمل بعد الفحص؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نعم. نتابع معك أوراق تأشيرة العمل للسعودية حسب مهنتك وتصديقها وإنجاز المعاملة. تواصل معنا عبر واتساب أو الهاتف."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notokufiarabic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/fonts.css?v=20261029">
+<link rel="stylesheet" href="/css/saudia-ds.css?v=20261224b">
+  <!-- PWA (2026-10-31) -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1B2A41">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/pwa-apple-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
+</head>
+<body class="sd">
+<a class="sd-skip" href="#main">تخطَّ إلى المحتوى</a>
+<header id="uh-header" class="sd-header" data-testid="unified-header">
+  <div class="sd-wrap">
+    <a class="sd-brand" href="/"><img src="/icons/logo-192.png" alt="مكتب تأشيرات السعودية" width="42" height="42"><b>مكتب تأشيرات السعودية في الأردن</b></a>
+    <nav class="sd-nav" aria-label="روابط الموقع الأساسية">
+      <a href="/" data-testid="nav-home">الرئيسية</a>
+      <a href="/start-here.html">ابدأ من هنا</a>
+      <a href="/professions.html" data-testid="nav-professions">المهن والأوراق</a>
+      <a href="/saudi-work-visa-eligibility.html" data-testid="nav-eligibility">الأهلية</a>
+      <a href="/calculator.html">حاسبة الرسوم</a>
+      <a href="/corporate.html" data-testid="nav-corporate">للشركات و<bdi>B2B</bdi></a>
+      <a href="/about.html" data-testid="nav-about">من نحن</a>
+    </nav>
+    <a class="sd-btn sd-btn-primary sd-btn-sm sd-header-cta" href="#start" data-testid="nav-contact-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>تواصل معنا</a>
+    <button class="sd-menu-btn" type="button" id="sd-menu-btn" data-testid="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sd-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="sd-backdrop" id="sd-backdrop"></div>
+<aside class="sd-drawer" id="sd-drawer" aria-label="القائمة" aria-hidden="true">
+  <header><b class="sd-kufi">القائمة</b><button class="sd-menu-btn" type="button" data-sd-close aria-label="إغلاق القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <nav>
+    <a href="/">الرئيسية</a>
+    <a href="/start-here.html">ابدأ من هنا</a>
+    <a href="/about.html">من نحن</a>
+    <a href="/#services">خدماتنا</a>
+    <a href="/corporate.html">خدمات الشركات</a>
+    <a href="/professions.html">المهن والأوراق</a>
+    <a href="/saudi-visa-documents-tracker.html">مسار أوراقي</a>
+    <a href="/saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a>
+    <a href="/certificates.html">تصديق الشهادات</a>
+    <a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a>
+    <a href="/saudi-svp-exam-practice/">امتحان SVP التجريبي</a><a href="/calculator.html">حاسبة الرسوم</a>
+    <a href="/saudi-work-visa-eligibility.html">تحقق من الأهلية</a>
+    <a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a>
+    <a href="/en/index.html" lang="en" dir="ltr">English Services</a>
+    <a href="/en/saudi-visa-processing-partner-jordan.html" lang="en" dir="ltr">For employers (English)</a>
+    <a href="/blog.html">المدونة</a>
+    <a href="/faq.html">الأسئلة الشائعة</a>
+  </nav>
+  <div class="sd-drawer-foot">
+    <a class="sd-btn sd-btn-primary" href="#start">تواصل معنا</a>
+    <a class="sd-btn sd-btn-outline" href="tel:+962789881009" data-config="phone_href"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="sd-num" data-config="phone_display">+962 78 988 1009</span></a>
+  </div>
+</aside>
+
+
+<main id="main" tabindex="-1" data-sd-copy-src>
+
+<section class="sd-has-ph sd-dark sd-auth-hero">
+  <div class="sd-ph" aria-hidden="true" style="--sd-ph-pos:60% 45%"><img src="/images/pages/eligibility-1280.webp" srcset="/images/pages/eligibility-640.webp 640w, /images/pages/eligibility-1280.webp 1280w, /images/pages/eligibility-1920.webp 1920w" sizes="100vw" alt="" width="1280" height="640" fetchpriority="high" decoding="async"></div>
+  <div class="sd-wrap">
+    <nav aria-label="مسار التنقل"><ol class="sd-crumbs"><li><a href="/">الرئيسية</a></li><li><a href="/saudi-qvp-professional-accreditation/">الاعتماد المهني</a></li><li aria-current="page">امتحان SVP تجريبي</li></ol></nav>
+    <div class="sd-stack" style="--sd-gap:14px;max-width:760px;margin-top:18px">
+      <h1>امتحان الفحص المهني SVP التجريبي</h1><p class="sd-h1-en" lang="en" dir="ltr">Saudi SVP Practice Exam</p>
+      <p class="sd-lead">تدرّب على <strong>أسئلة متوقعة حسب مهنتك</strong> قبل الفحص المهني السعودي: مؤقت مثل الامتحان، ومراجعة لكل إجابة مع الشرح، وأسئلة مختلفة في كل جولة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sd-section sd-paper" style="padding-top:26px">
+  <div class="sd-wrap">
+    <div class="sd-stack" style="--sd-gap:34px;max-width:980px;margin-inline:auto">
+
+      <div class="svp-warn" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><p><b>تدريب تقريبي وليس الامتحان الرسمي.</b> الأسئلة متوقعة أعدّها المكتب من أساسيات كل مهنة والسلامة المهنية، ولا يُعتمد عليها في النتيجة. الامتحان الرسمي عبر برنامج الفحص المهني السعودي فقط.</p></div>
+
+      <div class="svp-app" id="svp-app" aria-label="محاكي الفحص المهني">
+        <div id="svp-view"><noscript><p>يحتاج المحاكي إلى تفعيل JavaScript في المتصفح.</p></noscript><p class="svp-hint">جارٍ تحميل المحاكي…</p></div>
+        <div id="svp-live" class="sr-only" aria-live="assertive"></div>
+      </div>
+
+      <section aria-labelledby="svp-how">
+        <h2 id="svp-how" class="sd-auth-h2">كيف يعمل التدريب؟</h2>
+        <ol class="svp-steps">
+          <li><b>اختر مهنتك</b><span>من القائمة أو بالبحث باسمها أو رمزها.</span></li>
+          <li><b>اختر نوع التدريب</b><span>سريع 5 أسئلة، أو محاكاة 25 أو 30 سؤالًا بمؤقت.</span></li>
+          <li><b>أجب وراجع</b><span>تعرف الإجابة الصحيحة فورًا أو في النهاية، مع الشرح.</span></li>
+          <li><b>أعد الأخطاء</b><span>أو ابدأ جولة جديدة بأسئلة مختلفة، ونتيجتك محفوظة على جهازك.</span></li>
+        </ol>
+        <details class="svp-all"><summary>كل المهن المتوفرة للتدريب</summary><p class="sd-small sd-muted">مهن متوفرة: <a href="/saudi-svp-exam-practice/?job=933301">عامل تحميل وتنزيل</a> · <a href="/saudi-svp-exam-practice/?job=911203">عامل تنظيف مكاتب ومنشآت</a> · <a href="/saudi-svp-exam-practice/?job=933402">عامل مخزن</a> · <a href="/saudi-svp-exam-practice/?job=931301">عامل بناء</a> · <a href="/saudi-svp-exam-practice/?job=931201">عامل إنشاءات</a> · <a href="/saudi-svp-exam-practice/?job=912902">عامل تنظيف خزانات مياه</a> · <a href="/saudi-svp-exam-practice/?job=932101">عامل تعبئة وتغليف</a> · <a href="/saudi-svp-exam-practice/?job=932102">عامل وضع ملصقات</a> · <a href="/saudi-svp-exam-practice/?job=512001">طاهي</a> · <a href="/saudi-svp-exam-practice/?job=514101">حلاق</a> · <a href="/saudi-svp-exam-practice/?job=712601">سباك</a> · <a href="/saudi-svp-exam-practice/?job=723101">ميكانيكي سيارات</a> · <a href="/saudi-svp-exam-practice/?job=741101">كهربائي مباني</a> · <a href="/saudi-svp-exam-practice/?job=941202">عامل مطبخ</a> · <a href="/saudi-svp-exam-practice/?job=741201">كهربائي سيارات</a> · <a href="/saudi-svp-exam-practice/?job=514102">مصفف شعر</a> · <a href="/saudi-svp-exam-practice/?job=832201">سائق سيارة</a> · <a href="/saudi-svp-exam-practice/?job=522301">بائع</a> · <a href="/saudi-svp-exam-practice/?job=412001">مساعد إداري</a> · <a href="/saudi-svp-exam-practice/?job=751201">خباز</a> · <a href="/saudi-svp-exam-practice/?job=722101">حداد</a> · <a href="/saudi-svp-exam-practice/?job=753301">خياط</a> · <a href="/saudi-svp-exam-practice/?job=751101">جزار</a> · <a href="/saudi-svp-exam-practice/?job=833201">سائق شاحنة ثقيلة</a> · <a href="/saudi-svp-exam-practice/?job=834401">سائق رافعة شوكية</a> · <a href="/saudi-svp-exam-practice/?job=513202">معد قهوة</a> · <a href="/saudi-svp-exam-practice/?job=513101">مضيف مطعم</a> · <a href="/saudi-svp-exam-practice/?job=833101">سائق حافلة</a> · <a href="/saudi-svp-exam-practice/?job=832205">سائق شاحنة صغيرة</a> · <a href="/saudi-svp-exam-practice/?job=723302">ميكانيكي معدات ثقيلة</a> · <a href="/saudi-svp-exam-practice/?job=711401">عامل خرسانة</a> · <a href="/saudi-svp-exam-practice/?job=751203">صانع حلويات</a> · <a href="/saudi-svp-exam-practice/?job=941101">معد وجبات سريعة</a> · <a href="/saudi-svp-exam-practice/?job=933401">عامل تعبئة رفوف</a> · <a href="/saudi-svp-exam-practice/?job=912101">عامل غسيل ملابس</a> · <a href="/saudi-svp-exam-practice/?job=522304">بائع ملابس جاهزة</a> · <a href="/saudi-svp-exam-practice/?job=522307">بائع عطور</a> · <a href="/saudi-svp-exam-practice/?job=522302">بائع مأكولات ومشروبات</a> · <a href="/saudi-svp-exam-practice/?job=522102">بقال</a> · <a href="/saudi-svp-exam-practice/?job=522312">بائع أدوات وأجهزة منزلية</a> · <a href="/saudi-svp-exam-practice/?job=522318">بائع مواد إنشائية</a> · <a href="/saudi-svp-exam-practice/?job=522320">بائع قطع غيار مركبات</a> · <a href="/saudi-svp-exam-practice/?job=911204">عامل تنظيف مستشفيات</a> · <a href="/saudi-svp-exam-practice/?job=911202">عامل تدبير فندقي</a> · <a href="/saudi-svp-exam-practice/?job=912201">عامل تنظيف مركبات</a> · <a href="/saudi-svp-exam-practice/?job=912301">منظف نوافذ</a> · <a href="/saudi-svp-exam-practice/?job=912103">عامل غسيل سجاد وموكيت</a> · <a href="/saudi-svp-exam-practice/?job=832101">سائق دراجة نارية</a> · <a href="/saudi-svp-exam-practice/?job=833203">سائق شاحنة بمقطورة</a> · <a href="/saudi-svp-exam-practice/?job=833202">سائق شاحنة خزان سوائل وغاز</a> · <a href="/saudi-svp-exam-practice/?job=921101">عامل زراعي</a> · <a href="/saudi-svp-exam-practice/?job=751103">قصاب</a> · <a href="/saudi-svp-exam-practice/?job=711901">ناصب سقالات</a> · <a href="/saudi-svp-exam-practice/?job=931206">عامل حفر</a> · <a href="/saudi-svp-exam-practice/?job=941201">عامل تنظيف أدوات مطبخ</a> · <a href="/saudi-svp-exam-practice/?job=753102">خياط ملابس رجالية</a> · <a href="/saudi-svp-exam-practice/?job=833204">سائق خلاط إسمنت</a> · <a href="/saudi-svp-exam-practice/?job=821901">عامل تجميع أثاث</a> · <a href="/saudi-svp-exam-practice/?job=713301">منظف واجهات مباني</a> · <a href="/saudi-svp-exam-practice/?job=912102">عامل كي</a> · <a href="/saudi-svp-exam-practice/?job=921401">عامل مسطحات خضراء</a> · <a href="/saudi-svp-exam-practice/?job=921402">عامل مشتل</a> · <a href="/saudi-svp-exam-practice/?job=912903">عامل صرف صحي</a> · <a href="/saudi-svp-exam-practice/?job=912202">عامل تنظيف طائرات</a> · <a href="/saudi-svp-exam-practice/?job=941102">معد وجبات عربة طعام</a> · <a href="/saudi-svp-exam-practice/?job=522306">بائع احذية وحقائب</a> · <a href="/saudi-svp-exam-practice/?job=834301">مشغل رافعة</a> · <a href="/saudi-svp-exam-practice/?job=712602">مركب أنابيب</a> · <a href="/saudi-svp-exam-practice/?job=713203">عامل طلاء مركبات</a> · <a href="/saudi-svp-exam-practice/?job=741207">عامل صيانة أجهزة كهربائية</a> · <a href="/saudi-svp-exam-practice/?job=834203">مشغل جرافة</a> · <a href="/saudi-svp-exam-practice/?job=932901">عامل تصنيع</a> · <a href="/saudi-svp-exam-practice/?job=522310">بائع اثاث</a> · <a href="/saudi-svp-exam-practice/?job=753101">خياط ملابس نسائية</a> · <a href="/saudi-svp-exam-practice/?job=962102">حمال</a> · <a href="/saudi-svp-exam-practice/?job=962901">عامل مواقف سيارات</a> · <a href="/saudi-svp-exam-practice/?job=522101">أمين متجر</a> · <a href="/saudi-svp-exam-practice/?job=524601">عامل كاونتر مأكولات ومشروبات</a> · <a href="/saudi-svp-exam-practice/?job=754301">مراقب الجودة</a> · <a href="/saudi-svp-exam-practice/?job=932902">عامل فرز منتجات</a> · <a href="/saudi-svp-exam-practice/?job=932903">عامل ورشة</a> · <a href="/saudi-svp-exam-practice/?job=821902">عامل تجميع منتجات بلاستيكية ومعدنية</a> · <a href="/saudi-svp-exam-practice/?job=834201">مشغل مجرفة تحميل</a> · <a href="/saudi-svp-exam-practice/?job=834202">مشغل مدحلة طرق</a> · <a href="/saudi-svp-exam-practice/?job=834205">مشغل معدات سفلتة</a> · <a href="/saudi-svp-exam-practice/?job=721502">عامل رافعات</a> · <a href="/saudi-svp-exam-practice/?job=834303">منسق حركة رافعات</a> · <a href="/saudi-svp-exam-practice/?job=713303">عامل تنظيف أسطح مباني</a> · <a href="/saudi-svp-exam-practice/?job=713302">جلاء بلاط</a> · <a href="/saudi-svp-exam-practice/?job=712403">عامل عزل حراري</a> · <a href="/saudi-svp-exam-practice/?job=522308">بائع مستحضرات وادوات تجميل</a> · <a href="/saudi-svp-exam-practice/?job=522317">بائع لوازم زراعية</a> · <a href="/saudi-svp-exam-practice/?job=522321">بائع لوازم مركبات</a> · <a href="/saudi-svp-exam-practice/?job=524502">عامل مرفأ</a> · <a href="/saudi-svp-exam-practice/?job=815301">مشغل آلة خياطة</a> · <a href="/saudi-svp-exam-practice/?job=815701">مشغل آلة غسيل ملابس وبياضات</a> · <a href="/saudi-svp-exam-practice/?job=815703">مشغل آلة كي</a> · <a href="/saudi-svp-exam-practice/?job=834207">سائق معدات ثقيلة</a> · <a href="/saudi-svp-exam-practice/?job=951003">عامل غسيل مركبات متنقل</a> · <a href="/saudi-svp-exam-practice/?job=524904">بائع خضار وفاكهة متجول</a> · <a href="/saudi-svp-exam-practice/?job=961302">عامل نظافة حدائق</a> · <a href="/saudi-svp-exam-practice/?job=522303">عطار</a> · <a href="/saudi-svp-exam-practice/?job=9214024">كهربائي سيارات</a> · <a href="/saudi-svp-exam-practice/?job=9214013">كهربائي سيارات عام</a> · <a href="/saudi-svp-exam-practice/?job=9214035">مساعد كهربائي سيارات</a> · <a href="/saudi-svp-exam-practice/?job=832207">سائق زراعي</a> · <a href="/saudi-svp-exam-practice/?job=834101">سائق جرار زراعي</a> · <a href="/saudi-svp-exam-practice/?job=832204">سائق سيارة إسعاف</a> · <a href="/saudi-svp-exam-practice/?job=833205">سائق شاحنة رفع قمامة</a> · <a href="/saudi-svp-exam-practice/?job=832206">سائق خدمة صف سيارات</a> · <a href="/saudi-svp-exam-practice/?job=9141055">سائق سيارة خاص - مساند</a> · <a href="/saudi-svp-exam-practice/?job=834206">مشغل آلة تمهيد أراضي</a> · <a href="/saudi-svp-exam-practice/?job=933201">عامل قيادة عربة جر بالحيوان</a> · <a href="/saudi-svp-exam-practice/?job=933101">عامل جر عربة يدوية</a> · <a href="/saudi-svp-exam-practice/?job=933102">عامل دراجة نقل</a> · <a href="/saudi-svp-exam-practice/?job=753104">مفصل عقال</a> · <a href="/saudi-svp-exam-practice/?job=753302">عامل تطريز</a> · <a href="/saudi-svp-exam-practice/?job=815307">مشغل آلة تطريز</a> · <a href="/saudi-svp-exam-practice/?job=753103">خياط ملابس فرائية ومشالح</a> · <a href="/saudi-svp-exam-practice/?job=753201">صانع نماذج ملابس</a> · <a href="/saudi-svp-exam-practice/?job=753105">خياط ملابس عسكرية</a> · <a href="/saudi-svp-exam-practice/?job=815305">مشغل آلة مكبس كي</a> · <a href="/saudi-svp-exam-practice/?job=522309">بائع لوازم خياطة وحياكة</a> · <a href="/saudi-svp-exam-practice/?job=522311">بائع منسوجات</a> · <a href="/saudi-svp-exam-practice/?job=522305">بائعة ملابس داخلية نسائية</a> · <a href="/saudi-svp-exam-practice/?job=524905">بائع أسواق</a> · <a href="/saudi-svp-exam-practice/?job=522313">بائع مجوهرات</a> · <a href="/saudi-svp-exam-practice/?job=522314">بائع ساعات</a> · <a href="/saudi-svp-exam-practice/?job=522315">بائع ادوات موسيقية</a> · <a href="/saudi-svp-exam-practice/?job=522316">بائع زهور ونباتات</a> · <a href="/saudi-svp-exam-practice/?job=522319">بائع مركبات</a> · <a href="/saudi-svp-exam-practice/?job=524903">بائع فحم وخشب وقود</a> · <a href="/saudi-svp-exam-practice/?job=521201">بائع طعام متجول</a> · <a href="/saudi-svp-exam-practice/?job=521101">بائع كشك</a> · <a href="/saudi-svp-exam-practice/?job=952002">بائع صحف</a> · <a href="/saudi-svp-exam-practice/?job=952001">بائع متجول</a> · <a href="/saudi-svp-exam-practice/?job=731301">صائغ</a> · <a href="/saudi-svp-exam-practice/?job=514202">مختص عناية أظافر</a> · <a href="/saudi-svp-exam-practice/?job=532103">مساعد رعاية ذوي إعاقة</a> · <a href="/saudi-svp-exam-practice/?job=512003">طاهي وسائل نقل</a> · <a href="/saudi-svp-exam-practice/?job=512004">طاهي مأكولات منزلية</a> · <a href="/saudi-svp-exam-practice/?job=512002">محضر أطعمة باردة</a> · <a href="/saudi-svp-exam-practice/?job=751502">مصنف أطعمة ومشروبات</a> · <a href="/saudi-svp-exam-practice/?job=962303">موزع فواتير</a> · <a href="/saudi-svp-exam-practice/?job=962401">جامع حطب</a> · <a href="/saudi-svp-exam-practice/?job=962402">جامع مياه</a> · <a href="/saudi-svp-exam-practice/?job=962201">عامل مهن فريدة</a> · <a href="/saudi-svp-exam-practice/?job=811302">مشغل آلات إنتاج نفط وغاز</a> · <a href="/saudi-svp-exam-practice/?job=811305">مشغل آلات حفر آبار مياه</a> · <a href="/saudi-svp-exam-practice/?job=811308">مشغل مضخة آبار</a> · <a href="/saudi-svp-exam-practice/?job=811306">عامل تبطين آبار نفط وغاز</a> · <a href="/saudi-svp-exam-practice/?job=811307">عامل تبطين آبار مياه</a> · <a href="/saudi-svp-exam-practice/?job=931302">عامل خلطة خرسانية</a> · <a href="/saudi-svp-exam-practice/?job=712401">عامل عزل أنابيب ومراجل</a> · <a href="/saudi-svp-exam-practice/?job=741302">عامل خطوط طاقة كهربائية</a> · <a href="/saudi-svp-exam-practice/?job=713304">عامل تنظيف مداخن</a> · <a href="/saudi-svp-exam-practice/?job=912104">عامل غسيل ستائر</a> · <a href="/saudi-svp-exam-practice/?job=912203">عامل تنظيف سفن</a> · <a href="/saudi-svp-exam-practice/?job=912204">عامل تنظيف قطارات</a> · <a href="/saudi-svp-exam-practice/?job=921202">عامل مزرعة دواجن وطيور</a></p></details>
+      </section>
+
+      <section aria-labelledby="svp-rel" class="sd-card">
+        <h2 id="svp-rel" class="sd-auth-h2">قبل الفحص المهني</h2>
+        <p>تأكد أولًا أن مهنتك تحتاج الفحص المهني في دولة إقامتك، ثم جهّز أوراق تأشيرة العمل.</p>
+        <div class="sd-row" style="margin-top:12px">
+          <a class="sd-btn sd-btn-primary" href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a>
+          <a class="sd-btn sd-btn-outline" href="/professions.html">أوراق المهن</a>
+          <a class="sd-btn sd-btn-outline" href="/saudi-qvp-professional-accreditation/">دليل الاعتماد المهني</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq" id="faq-wrap">
+        <h2 id="faq" class="sd-auth-h2">أسئلة شائعة عن امتحان الفحص المهني SVP</h2>
+        <div class="sd-faq">
+<details><summary><span>ما هو امتحان الفحص المهني SVP؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>برنامج سعودي للتحقق من مهارات العمالة في المهن الحرفية والمهارية قبل قدومها للعمل في السعودية. يشمل اختبارًا حسب المهنة (نظريًا، وعمليًا عند انطباقه) في مراكز معتمدة، واجتيازه شرط لإصدار التأشيرة في المهن المفعّل لها الفحص في دولة إقامتك.</p></details>
+<details><summary><span>أين يُعقد الامتحان الرسمي وكيف أحجز موعده؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يُعقد في مراكز اختبار معتمدة، ويُحجز الموعد عبر منصة البرنامج الرسمية. نساعدك في التقديم والحجز من الأردن، والتفاصيل في صفحة الفحص المهني وحجز موعده على موقعنا.</p></details>
+<details><summary><span>ما هو امتحان SVP التجريبي على موقعكم؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>امتحان تدريبي مجاني من مكتب تأشيرات السعودية في الأردن (السعودية فيزا) يعرض أسئلة متوقعة حسب مهنتك، مع مؤقت ومراجعة وشرح لكل إجابة، لتتعرف على طبيعة الأسئلة المهارية قبل الامتحان.</p></details>
+<details><summary><span>هل هذه أسئلة الامتحان الرسمي؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا. الأسئلة تدريبية متوقعة أعدّها المكتب من أساسيات كل مهنة والسلامة المهنية، وليست أسئلة الفحص المهني الرسمي ولا يُعتمد عليها في النتيجة. الامتحان الرسمي ومواعيده عبر برنامج الفحص المهني السعودي فقط.</p></details>
+<details><summary><span>لأي المهن يتوفر التدريب الآن؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يتوفر حاليًا لمهن: طاهي، حلاق، مصفف شعر، سباك، ميكانيكي سيارات، كهربائي مباني، كهربائي سيارات، سائق سيارة، بائع، مساعد إداري، عامل إنشاءات، عامل مخزن، عامل تعبئة وتغليف، عامل مطبخ. ونضيف مهنًا أخرى تباعًا. إن لم تجد مهنتك فابحث عنها في الصفحة لتعرف حالتها في الاعتماد المهني.</p></details>
+<details><summary><span>كم عدد الأسئلة ومدة التدريب؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>ثلاثة أنواع: تدريب سريع (5 أسئلة مع الشرح بعد كل سؤال)، ومحاكاة قصيرة (25 سؤالًا في 25 دقيقة)، ومحاكاة كاملة (30 سؤالًا في 30 دقيقة). يمكنك إيقاف المؤقت إن أردت.</p></details>
+<details><summary><span>هل تتغير الأسئلة إذا أعدت التدريب؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. كل الأسئلة خاصة بالمهنة التي تختارها (من 50 إلى 65 سؤالًا لكل مهنة حاليًا)، ويبدأ المحاكي في كل جولة بالأسئلة التي لم تظهر لك من قبل، ويرتّب الخيارات بشكل مختلف، ولا يتكرر سؤال داخل الجولة نفسها.</p></details>
+<details><summary><span>متى أعرف الإجابة الصحيحة؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تختار ذلك قبل البدء: بعد كل سؤال مباشرة، أو في النهاية مثل الامتحان. وفي صفحة النتيجة تجد مراجعة كاملة لكل سؤال مع إجابتك والإجابة الصحيحة وشرح مختصر.</p></details>
+<details><summary><span>هل تُحفظ نتيجتي؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تُحفظ الجولة ونتائجك على جهازك فقط (في المتصفح)، فتكمل من حيث توقفت إذا أُغلقت الصفحة. لا نرسل إجاباتك إلى أي جهة، ولا نطلب اسمًا أو رقمًا.</p></details>
+<details><summary><span>هل أستطيع طباعة النتيجة أو مشاركتها؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. زر الطباعة يطبع النتيجة ومراجعة الأسئلة على ورق المكتب الرسمي، وزر المشاركة يرسل رابط التدريب لمهنتك لأي شخص.</p></details>
+<details><summary><span>هل أستطيع دعوة صديق ليجرّب الامتحان؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. زر «مشاركة» يرسل رابط الامتحان التجريبي لمهنتك، وزر «شارك نتيجتك» يرسل نسبتك مع الرابط ليجرّب صديقك نفس المهنة ويقارن نتيجته. لا نشارك أي بيانات شخصية.</p></details>
+<details><summary><span>كيف أعرف إن كانت مهنتي تحتاج الفحص المهني؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>افحص مهنتك في أداة الاعتماد المهني على موقعنا باسمها أو رمزها ودولة إقامتك، فتعرف هل تحتاج الفحص المهني SVP أو التحقق المهني QVP أو الهيئة السعودية للتخصصات الصحية. التفعيل قد يتغير، لذلك نحدّث القوائم باستمرار.</p></details>
+<details><summary><span>هل يحتاج الفحص المهني إلى شهادة جامعية؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا. الفحص المهني SVP للمهن المهارية والحرفية ويقيس المهارة العملية والمعرفة الأساسية بالمهنة والسلامة، بخلاف التحقق المهني QVP الذي يتطلب شهادة وخبرة.</p></details>
+<details><summary><span>هل التدريب على المحاكي يضمن النجاح؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا يضمن ذلك. هو يساعدك على فهم نوع الأسئلة ومراجعة الأساسيات، أما النجاح فيعتمد على مهارتك الفعلية في المهنة وعلى الامتحان الرسمي.</p></details>
+<details><summary><span>هل يساعدني المكتب في إجراءات تأشيرة العمل بعد الفحص؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. نتابع معك أوراق تأشيرة العمل للسعودية حسب مهنتك وتصديقها وإنجاز المعاملة. تواصل معنا عبر واتساب أو الهاتف.</p></details>
+        </div>
+      </section>
+
+      <section id="start" class="sd-card sd-dark sd-stack sd-auth-cta" style="--sd-gap:14px" aria-labelledby="cta">
+        <h2 id="cta" class="sd-auth-h2" style="margin:0">تحتاج مساعدة في تأشيرة العمل؟</h2>
+        <p class="sd-lead">اكتب لنا مسمى المهنة كما في التأشيرة، ونرسل لك الأوراق المطلوبة وخطوات الفحص المهني والتأشيرة.</p>
+        <div class="sd-row">
+          <a class="sd-btn sd-btn-gold" href="https://wa.me/962789881009?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D8%A3%D9%83%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A%20%D9%84%D9%85%D9%87%D9%86%D8%AA%D9%8A.%0A%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%A9%3A%20%0A%D8%AF%D9%88%D9%84%D8%A9%20%D8%A7%D9%84%D8%A5%D9%82%D8%A7%D9%85%D8%A9%3A%20%0ASOURCE%3A%20PACC_CHECK" target="_blank" rel="noopener" data-keep-msg data-track="pacc-check-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/></svg>اسألنا على واتساب</a>
+          <a class="sd-btn sd-btn-outline" href="tel:+962789881009"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span class="sd-num">+962 78 988 1009</span></a>
+        </div>
+        <p class="sd-small" style="color:var(--sd-navy-200)">الدوار الأول - جبل عمّان · من الأحد إلى الخميس <span class="sd-num">09:00 – 16:00</span>.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sd-footer">
+  <div class="sd-wrap">
+    <div class="sd-foot-grid">
+      <div>
+        <h3><span>Saudia Visa</span> – السعودية فيزا</h3>
+        <p>مكتب معتمد في الأردن لإنجاز معاملات التأشيرات والتصديقات والاعتماد المهني بدقة واحترافية.</p>
+        
+        <div class="sd-social" data-social-icons>
+          <a href="https://www.facebook.com/Saudiavisajo" data-social="facebook" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+          <a href="#" data-social="instagram" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+          <a href="#" data-social="twitter" target="_blank" rel="noopener noreferrer" aria-label="إكس / تويتر" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+          <a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer" aria-label="لينكدإن" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+          <a href="https://wa.me/962789881009" data-config="whatsapp_url" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M8.5 9.5c.5 2 2 3.6 4 4.4l1.2-1.1 1.8.8c-.2 1-1 1.7-2 1.7-3.3-.4-5.9-3-6.3-6.3 0-1 .7-1.8 1.7-2l.8 1.8z"/></svg></a>
+          <a href="mailto:Visa@saudia-visa.com" data-config="email_url" aria-label="البريد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/#services">خدماتنا</a></li>
+          <li><a href="/professions.html">المهن والأوراق</a></li>
+          <li><a href="/calculator.html">حاسبة الرسوم</a></li>
+          <li><a href="/saudi-work-visa-eligibility.html">التحقق من الأهلية</a></li>
+          <li><a href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a></li>
+          <li><a href="/saudi-svp-exam-practice/">امتحان الفحص المهني SVP التجريبي</a></li>
+          <li><a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a></li>
+          <li><a href="/en/index.html" lang="en" dir="ltr">English Services</a></li>
+          <li><a href="/en/about.html" lang="en" dir="ltr">About Us</a></li>
+          <li><a href="/en/saudi-visa-processing-partner-jordan.html" lang="en" dir="ltr">For employers (English)</a></li>
+          <li><a href="/corporate.html">خدمات الشركات</a></li>
+          <li><a href="/blog.html">المدونة</a></li>
+          <li><a href="/about.html" data-testid="footer-link-office-info">من نحن - معتمدون للسفارة السعودية</a></li>
+          <li><a href="/pillar-dataflow.html" data-testid="footer-link-dataflow">دليل DataFlow الشامل 2026</a></li>
+          <li><a href="/pillar-mumaris-plus.html" data-testid="footer-link-mumaris">دليل ممارس بلس Mumaris+</a></li>
+          <li><a href="/faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="/saudi-document-attestation-jordan.html">دليل تصديق الأوراق</a></li>
+          <li><a href="#start">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>خدماتنا</h3>
+        <ul>
+          <li><a href="/work-visa.html" data-no-instant>تأشيرات العمل</a></li>
+          <li><a href="/saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a></li>
+          <li><a href="/saudi-visa-documents-tracker.html">مسار أوراقي</a></li>
+          <li><a href="/certificates.html">تصديق الشهادات</a></li>
+<li><a href="/saudi-university-certificate-attestation/">تصديق الشهادات الجامعية</a></li>
+<li><a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a></li>
+          <li><a href="/saudi-document-attestation-jordan.html">دليل تصديق الأوراق</a></li>
+          <li><a href="/saudi-qvp-professional-accreditation/">الاعتماد المهني</a></li>
+          <li><a href="/saudi-labor-exam-jordan.html">اختبار الهيئة السعودية</a></li>
+          <li><a href="/remote-document-services-jordan/">إنجاز المعاملات والوثائق من الأردن عن بُعد</a></li>
+        </ul>
+        <h3 style="margin-top:22px !important">تصنيفات المهن</h3>
+        <ul>
+          <li><a href="/professions.html?category=المدراء">أوراق المدراء والتنفيذيين</a></li>
+          <li><a href="/professions.html?category=الاختصاصيون">أوراق الأطباء والمهندسين والأخصائيين</a></li>
+          <li><a href="/professions.html?category=الفنيون">أوراق الفنيين</a></li>
+          <li><a href="/professions.html?category=الحرفيون">أوراق الحرفيين والمهن المهارية</a></li>
+          <li><a href="/professions.html?category=العمال">أوراق العمال والسائقين</a></li>
+          <li><a href="/professions.html?category=الكتبة">أوراق الكتبة والإداريين</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>معلومات التواصل</h3>
+        <ul style="gap:14px">
+          <li><span class="sd-label">الهاتف / واتساب</span><a href="tel:+962789881009" data-config="phone_href" dir="ltr"><span data-config="phone_display">+962 78 988 1009</span></a></li>
+          <li><span class="sd-label">البريد الإلكتروني</span><a href="mailto:Info@saudia-visa.com">Info@saudia-visa.com</a><br><a href="mailto:Visa@saudia-visa.com">Visa@saudia-visa.com</a></li>
+          <li><span class="sd-label">العنوان</span><div>الدوار الأول - جبل عمان<br>عمان، الأردن</div></li>
+          <li><span class="sd-label">ساعات الدوام</span><div>الأحد – الخميس<br><span style="color:var(--sd-gold-400)">9:00 صباحاً – 4:00 مساءً</span><br><span class="sd-label">الجمعة والسبت: مغلق</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sd-foot-bottom">
+      <div>© 2026 مكتب تأشيرات السعودية في الأردن - جميع الحقوق محفوظة</div>
+      <div class="sd-row" style="gap:18px"><a href="/privacy.html">سياسة الخصوصية</a><a href="/terms.html">الشروط والأحكام</a><a href="/disclaimer.html">إخلاء المسؤولية</a></div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="/core.js?v=20261224y" defer></script>
+<script src="/js/config-loader.js" defer></script>
+<script src="/js/saudia-ui.js?v=20261223m" defer></script>
+
+<script src="/js/sd-tools.js?v=20261222" defer></script>
+<script src="/js/sd-svp.js?v=20261224y" defer></script>
+</body>
+</html>

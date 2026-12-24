@@ -62,6 +62,9 @@ https://www.saudia-visa.com/*   https://saudia-visa.com/:splat    301!
 /post.html    file=2026-01-22-saudi-work-visa-requirements-jordan.md        /blog/work-visa-comprehensive-2026.html   301!
 /engineers       /saudi-council-of-engineers-registration.html   301!
 /wafid-booking   /saudi-medical-exam-jordan.html                 301!
+/svp             /saudi-svp-exam-practice/                       301!
+/svp/            /saudi-svp-exam-practice/                       301!
+/svp-exam        /saudi-svp-exam-practice/                       301!
 /musadaqa        /saudi-document-attestation-jordan.html         301!
 /visit-visa      /blog/tourist-visa-guide.html                   301!
 /post?id=work-visa-guide-2025              /blog/work-visa-comprehensive-2026.html  301
@@ -131,6 +134,9 @@ https://www.saudia-visa.com/*   https://saudia-visa.com/:splat    301!
 /package-lock.json       /404.html   404!
 
 # 2026-10-28: «بائع مباشر» is officially 524301 (HRSD); 524401 is «بائع هاتفي»
+# 2026-12-21: «سائق خاص» moved off 832201 (832201 is now «سائق سيارة» for companies)
+/p/سائق-خاص-832201.html  /p/%D8%B3%D8%A7%D8%A6%D9%82-%D8%AE%D8%A7%D8%B5-914105.html  301
+/p/%D8%B3%D8%A7%D8%A6%D9%82-%D8%AE%D8%A7%D8%B5-832201.html  /p/%D8%B3%D8%A7%D8%A6%D9%82-%D8%AE%D8%A7%D8%B5-914105.html  301
 /p/بائع-مباشر-524401.html  /p/%D8%A8%D8%A7%D8%A6%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-524301.html  301
 /p/%D8%A8%D8%A7%D8%A6%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-524401.html  /p/%D8%A8%D8%A7%D8%A6%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-524301.html  301
 # 2026-10-28: the page showed «أخصائي رقابة إدارية»; its old file name was another profession's
@@ -254,8 +260,8 @@ https://www.saudia-visa.com/*   https://saudia-visa.com/:splat    301!
 /p/مراقبو-المخزون-وأمناء-المستودعات-432101.html  /p/%D8%A3%D9%85%D9%8A%D9%86-%D9%85%D8%AE%D8%B2%D9%86-432101.html  301
 /p/%D9%85%D8%B1%D8%A7%D9%82%D8%A8%D9%88-%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86-%D9%88%D8%A3%D9%85%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA-432101.html  /p/%D8%A3%D9%85%D9%8A%D9%86-%D9%85%D8%AE%D8%B2%D9%86-432101.html  301
 # 2026-10-28: «رئيس هيئة عامة» 112005 → official «رئيس جهة عامة» 112005 (HRSD list)
-/p/رئيس-هيئة-عامة-112005.html  /p/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AC%D9%87%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-112005.html  301
-/p/%D8%B1%D8%A6%D9%8A%D8%B3-%D9%87%D9%8A%D8%A6%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-112005.html  /p/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AC%D9%87%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-112005.html  301
+/p/رئيس-هيئة-عامة-112005.html  /professions.html  301
+/p/%D8%B1%D8%A6%D9%8A%D8%B3-%D9%87%D9%8A%D8%A6%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-112005.html  /professions.html  301
 # 2026-10-28: «طبيب» 221101 → official «طبيب عام» 221101 (HRSD list)
 /p/طبيب-221101.html  /p/%D8%B7%D8%A8%D9%8A%D8%A8-%D8%B9%D8%A7%D9%85-221101.html  301
 /p/%D8%B7%D8%A8%D9%8A%D8%A8-221101.html  /p/%D8%B7%D8%A8%D9%8A%D8%A8-%D8%B9%D8%A7%D9%85-221101.html  301
@@ -286,5 +292,60 @@ https://www.saudia-visa.com/*   https://saudia-visa.com/:splat    301!
 # 2026-10-29: «مدير حسابات» 300011 is not an official code; the same title is 121102 (HRSD list, office record) — duplicate page redirected
 /p/مدير-حسابات-300011.html  /p/%D9%85%D8%AF%D9%8A%D8%B1-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-121102.html  301
 /p/%D9%85%D8%AF%D9%8A%D8%B1-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-300011.html  /p/%D9%85%D8%AF%D9%8A%D8%B1-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-121102.html  301
+# 2026-12-20 (owner): official profession names and codes (pacc.sa / HRSD)
+/p/نجار-ديكور-711502.html  /p/%D9%86%D8%AC%D8%A7%D8%B1-%D9%82%D9%88%D8%A7%D9%84%D8%A8-%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%8A%D8%A9-711502.html  301
+/p/%D9%86%D8%AC%D8%A7%D8%B1-%D8%AF%D9%8A%D9%83%D9%88%D8%B1-711502.html  /p/%D9%86%D8%AC%D8%A7%D8%B1-%D9%82%D9%88%D8%A7%D9%84%D8%A8-%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%8A%D8%A9-711502.html  301
+/p/حداد-إنشائي-721201.html  /p/%D9%84%D8%AD%D9%91%D8%A7%D9%85-721201.html  301
+/p/%D8%AD%D8%AF%D8%A7%D8%AF-%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%8A-721201.html  /p/%D9%84%D8%AD%D9%91%D8%A7%D9%85-721201.html  301
+/p/عامل-إنتاج-ومصنع-932101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D9%88%D8%AA%D8%BA%D9%84%D9%8A%D9%81-932101.html  301
+/p/%D8%B9%D8%A7%D9%85%D9%84-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%88%D9%85%D8%B5%D9%86%D8%B9-932101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D9%88%D8%AA%D8%BA%D9%84%D9%8A%D9%81-932101.html  301
+/p/العمال-الزراعيين-وعمال-نقل-الأثاث-921101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A-921101.html  301
+/p/%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A%D9%8A%D9%86-%D9%88%D8%B9%D9%85%D8%A7%D9%84-%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB-921101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A-921101.html  301
+/p/عمال-نظافة-الشوارع-والمباني-961101.html  /p/%D8%AC%D8%A7%D9%85%D8%B9-%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA-961101.html  301
+/p/%D8%B9%D9%85%D8%A7%D9%84-%D9%86%D8%B8%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D8%B4%D9%88%D8%A7%D8%B1%D8%B9-%D9%88%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A-961101.html  /p/%D8%AC%D8%A7%D9%85%D8%B9-%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA-961101.html  301
+/p/عمال-فرز-النفايات-والتدبير-المنزلي-961201.html  /p/%D9%81%D8%A7%D8%B1%D8%B2-%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA-961201.html  301
+/p/%D8%B9%D9%85%D8%A7%D9%84-%D9%81%D8%B1%D8%B2-%D8%A7%D9%84%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AA%D8%AF%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A-961201.html  /p/%D9%81%D8%A7%D8%B1%D8%B2-%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA-961201.html  301
+/p/عمال-تنظيف-الواجهات-الزجاجية-وغسيل-السيارات-961301.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D9%86%D8%B8%D8%A7%D9%81%D8%A9-%D8%B4%D9%88%D8%A7%D8%B1%D8%B9-961301.html  301
+/p/%D8%B9%D9%85%D8%A7%D9%84-%D8%AA%D9%86%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%B2%D8%AC%D8%A7%D8%AC%D9%8A%D8%A9-%D9%88%D8%BA%D8%B3%D9%8A%D9%84-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-961301.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D9%86%D8%B8%D8%A7%D9%81%D8%A9-%D8%B4%D9%88%D8%A7%D8%B1%D8%B9-961301.html  301
+/p/عمال-مساعدي-المطابخ-والمغاسل-941101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B7%D8%A8%D8%AE-941202.html  301
+/p/%D8%B9%D9%85%D8%A7%D9%84-%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D9%8A-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D8%AE-%D9%88%D8%A7%D9%84%D9%85%D8%BA%D8%A7%D8%B3%D9%84-941101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B7%D8%A8%D8%AE-941202.html  301
+/p/حداد-فني-721202.html  /p/%D9%84%D8%AD%D9%91%D8%A7%D9%85-721201.html  301
+/p/%D8%AD%D8%AF%D8%A7%D8%AF-%D9%81%D9%86%D9%8A-721202.html  /p/%D9%84%D8%AD%D9%91%D8%A7%D9%85-721201.html  301
+/p/عامل-تغليف-وتعبئة-يدوي-933104.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D9%88%D8%AA%D8%BA%D9%84%D9%8A%D9%81-932101.html  301
+/p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%BA%D9%84%D9%8A%D9%81-%D9%88%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D9%8A%D8%AF%D9%88%D9%8A-933104.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D9%88%D8%AA%D8%BA%D9%84%D9%8A%D9%81-932101.html  301
+/p/عامل-شحن-وتفريغ-933101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D9%88%D8%AA%D9%86%D8%B2%D9%8A%D9%84-933301.html  301
+/p/%D8%B9%D8%A7%D9%85%D9%84-%D8%B4%D8%AD%D9%86-%D9%88%D8%AA%D9%81%D8%B1%D9%8A%D8%BA-933101.html  /p/%D8%B9%D8%A7%D9%85%D9%84-%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D9%88%D8%AA%D9%86%D8%B2%D9%8A%D9%84-933301.html  301
+
 # 404
 /*                       /404.html                             404
+
+# 2026-12-22 owner: government/judicial/religious/legal occupations are no longer listed → professions guide
+/p/أخصائي-إيرادات-حكومية-241312.html  /professions.html  301
+/p/أخصائي-مجالس-بلدية-وانتخابات-242123.html  /professions.html  301
+/p/أمين-سر-دائرة-قضائية-334202.html  /professions.html  301
+/p/رئيس-دائرة-تحقيق-وادعاء-134924.html  /professions.html  301
+/p/رئيس-كتابة-عدل-134912.html  /professions.html  301
+/p/سكرتير-قانوني-334201.html  /professions.html  301
+/p/شرطي-تحري-335502.html  /professions.html  301
+/p/مدير-أمن-عام-134940.html  /professions.html  301
+/p/مدير-جمرك-134936.html  /professions.html  301
+/p/مدير-جوازات-134942.html  /professions.html  301
+/p/مدير-شؤون-ادعاء-134922.html  /professions.html  301
+/p/مدير-شؤون-بلدية-وقروية-134902.html  /professions.html  301
+/p/مدير-شؤون-تحقيق-شرعي-134914.html  /professions.html  301
+/p/مدير-شؤون-دينية-134921.html  /professions.html  301
+/p/مدير-شؤون-سجون-134941.html  /professions.html  301
+/p/مدير-شؤون-قانونية-134911.html  /professions.html  301
+/p/مدير-عمليات-أحوال-مدنية-134946.html  /professions.html  301
+/p/مدير-عمليات-المسجد-الحرام-والمسجد-النبوي-134918.html  /professions.html  301
+/p/مدير-عمليات-جمركية-134937.html  /professions.html  301
+/p/مدير-عمليات-جوازات-134943.html  /professions.html  301
+/p/مدير-مكتب-دعوة-وإرشاد-134916.html  /professions.html  301
+/p/مدير-هيئة-دينية-134915.html  /professions.html  301
+/p/مراقب-جمركي-335102.html  /professions.html  301
+/p/مسؤول-إجراءات-جوازات-335402.html  /professions.html  301
+/p/مسؤول-رسوم-جمركية-335201.html  /professions.html  301
+/p/مفتش-شرطة-335501.html  /professions.html  301
+/p/ملحق-دبلوماسي-263306.html  /professions.html  301
+/p/رئيس-جهة-عامة-112005.html  /professions.html  301
+/p/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%AC%D9%87%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-112005.html  /professions.html  301

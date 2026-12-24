@@ -1,8 +1,9 @@
 /* Office service fees in Jordanian dinars — the ONE place prices live.
  * Sources: owner decision 2026-10-24 (docs/owner-briefs/2026-10-24-prices.md) and owner message 2026-10-27
- * (medical exam 160 + appointment 10 = 170; meningitis vaccine 60 only when needed; general manager 450).
+ * (medical exam 160 + appointment 15 = 175; meningitis vaccine 60 only when needed; general manager 450).
  * Prices not named by the owner keep their previous values. These are office fees and the fees the office books
- * for the visitor (medical exam); government / embassy fees are NOT included and are never assumed to be zero.
+ * for the visitor (medical exam). Owner 2026-12-19: visa prices INCLUDE the embassy fees; Jordanian government fees
+ * (Jordanian MOFA stamps, any Jordanian department) and appointments are NOT included and are never assumed to be zero.
  * Used by js/calculator.js (SD_calcEstimate) and tests/snapshot.js. Static texts that quote prices: tools/check-prices.js. */
 var SD_PRICES = {
   workVisa: {
@@ -24,10 +25,11 @@ var SD_PRICES = {
   engineerCertificates: { 1: 160, 2: 180 }, // تصديق الشهادات الجامعية للمهندسين (مصادقة + السفارة) حسب عدد النسخ
   // owner 2026-10-27
   medicalExam: 160,
-  appointmentBooking: 10,   // موعد الفحص الطبي
+  appointmentBooking: 15,   // موعد الفحص الطبي
   meningitisVaccine: 60,    // مطعوم السحايا: إضافي فقط لمن لم يحصل عليه
+  // owner 2026-12-19: residence (family recruitment) 50–90, government 50–90
   otherVisas: {
-    residence: { min: 70, max: 90 }, visit: { min: 120, max: 140 }, family: { min: 120, max: 140 },
+    residence: { min: 50, max: 90 }, visit: { min: 120, max: 140 }, family: { min: 120, max: 140 },
     personal: { min: 120, max: 140 }, business: { min: 120, max: 140 }, government: { min: 50, max: 90 }
   }
 };

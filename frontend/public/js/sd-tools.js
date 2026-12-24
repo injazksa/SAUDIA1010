@@ -46,7 +46,7 @@
 
   var codes = null;
   function codeOf(name) {
-    var go = function () { var n = String(name || '').trim(); var hit = codes.find(function (p) { return p.name_ar === n; }); return hit && /^\d{6}$/.test(String(hit.code)) ? hit.code : null; };
+    var go = function () { var n = String(name || '').trim(); var hit = codes.find(function (p) { return p.name_ar === n; }); return hit && /^\d{6,7}$/.test(String(hit.code)) ? hit.code : null; };
     if (codes) return Promise.resolve(go());
     return fetch('/professions.json').then(function (r) { return r.json(); }).then(function (d) { codes = d; return go(); });
   }

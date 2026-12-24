@@ -56,7 +56,7 @@ function SD_calcEstimate(input, P) {
     if (medicalApplies) add('extra', 'إضافات مشروطة', 'مطعوم السحايا (لمن لم يحصل عليه)', P.meningitisVaccine);
     else out.notes.push('مطعوم السحايا لا يُحتسب لهذا النوع من التأشيرات.');
   }
-  note('gov', 'الرسوم الحكومية والخارجية', 'غير مشمولة في هذا التقدير', 'رسوم السفارة والجهات الحكومية وتصديقات الجهات الأخرى تختلف حسب المعاملة والجهة؛ يؤكدها المكتب عند مراجعة حالتك.');
+  note('gov', 'الرسوم الحكومية الأردنية', 'غير مشمولة في هذا التقدير', 'رسوم السفارة مشمولة في أسعار التأشيرات. أما الرسوم الحكومية الأردنية، مثل أختام وزارة الخارجية الأردنية وأي دائرة حكومية في الأردن، والمواعيد، فتختلف حسب المعاملة؛ يؤكدها المكتب عند مراجعة حالتك.');
   return out;
 }
 var SD_money = function (min, max) { return min === max ? min + ' دينار' : min + ' – ' + max + ' دينار'; };
@@ -95,6 +95,11 @@ if (typeof window !== 'undefined') { window.SD_calcEstimate = SD_calcEstimate; w
     if (res.error) { $('calcError').textContent = res.error; $('calcError').hidden = false; box.hidden = true; ($('calcVisa').value === 'work' ? $('calcProfession') : $('calcVisa')).focus(); return; }
     $('calcError').hidden = true;
     $('calcTotal').textContent = SD_money(res.total.min, res.total.max);
+    // owner 2026-12-22: the same estimate in Saudi riyals and US dollars, at the official pegs (1 USD = 0.709 JOD = 3.75 SAR)
+    var fx = function (n, r) { return String(Math.round(n * r)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var fxr = function (r) { return res.total.min === res.total.max ? fx(res.total.min, r) : fx(res.total.min, r) + ' – ' + fx(res.total.max, r); };
+    // numbers only (no user text), each range isolated so right-to-left text never reorders it
+    var fxEl = $('calcFx'); if (fxEl) fxEl.innerHTML = 'يعني تقريبًا <bdi dir="rtl">' + fxr(3.75 / 0.709) + '</bdi> ريال سعودي، أو <bdi dir="rtl">' + fxr(1 / 0.709) + '</bdi> دولار<span class="cx-fx-n">بسعر الربط الرسمي، والسعر المعتمد بالدينار الأردني</span>';
     $('calcSections').innerHTML = res.sections.map(function (s) {
       return '<section class="cx-sec cx-' + s.key + '"><h3>' + esc(s.title) + '</h3><ul>' + s.items.map(function (it) {
         return '<li' + (it.info ? ' class="info"' : '') + '><span>' + esc(it.label) + (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</span><b class="sd-num">' + (it.info ? '—' : esc(SD_money(it.min, it.max))) + '</b></li>';
@@ -120,7 +125,7 @@ if (typeof window !== 'undefined') { window.SD_calcEstimate = SD_calcEstimate; w
     if (p.__query) { input.value = p.__query; input.dispatchEvent(new Event('input')); return; }
     input.value = p.name_ar; sug.hidden = true;
     var cat = window.SD_calcCategory ? window.SD_calcCategory(p) : '';
-    setCategory(cat, 'فئة المهنة: ' + ($('calcCategory').querySelector('option[value="' + cat + '"]') || { text: '' }).text + (p.isEstimate ? ' (نتيجة تقديرية؛ يؤكدها المكتب)' : ''));
+    setCategory(cat, 'فئة المهنة: ' + ($('calcCategory').querySelector('option[value="' + cat + '"]') || { text: '' }).text + (p.isEstimate ? ' (راجع أوراقها مع المكتب)' : ''));
   }
   input.addEventListener('input', function () {
     var v = input.value.trim(); if (!v || !list) { sug.hidden = true; return; }
@@ -128,7 +133,7 @@ if (typeof window !== 'undefined') { window.SD_calcEstimate = SD_calcEstimate; w
     var r = window.SD_resolveTitle(list, v);
     if (r && r.record && (r.kind === 'estimate' || r.kind === 'synonym')) hits = [r.record].concat(hits.filter(function (p) { return p !== r.record; })).slice(0, 6);
     if (r && r.kind === 'choose') hits = window.SD_choiceHits(r);
-    sug.innerHTML = hits.length ? hits.map(function (p, k) { return '<li role="option" data-k="' + k + '"' + (p.isEstimate || p.__query ? ' class="m-est"' : '') + '><span>' + esc(p.name_ar) + (p.__query ? ' <small>اعرض المهن المطابقة</small>' : '') + (p.isEstimate ? ' <small>نتيجة تقديرية · ' + esc(p.estimateLabel) + '</small>' : '') + '</span><span class="sd-num">' + esc(/^\d{6}$/.test(String(p.code)) ? p.code : (p.officialCode || '—')) + '</span></li>'; }).join('')
+    sug.innerHTML = hits.length ? hits.map(function (p, k) { return '<li role="option" data-k="' + k + '"' + (p.isEstimate || p.__query ? ' class="m-est"' : '') + '><span>' + esc(p.name_ar) + (p.__query ? ' <small>اعرض المهن المطابقة</small>' : '') + (p.isEstimate ? ' <small>راجع أوراقها مع المكتب' + '' + '</small>' : '') + '</span><span class="sd-num">' + esc(/^\d{6,7}$/.test(String(p.code)) ? p.code : (p.officialCode || '—')) + '</span></li>'; }).join('')
       : '<li class="m-none">' + esc(r && r.message ? r.message : 'لم نجد المهنة. اختر فئتها من القائمة التالية.') + '</li>';
     sug.hidden = false; input.setAttribute('aria-expanded', 'true');
   });
@@ -148,7 +153,7 @@ if (typeof window !== 'undefined') { window.SD_calcEstimate = SD_calcEstimate; w
   try {
     var q = new URLSearchParams(location.search), cat = (q.get('cat') || '').replace(/[^a-z]/g, ''), name = (q.get('p') || '').slice(0, 80);
     if (cat === 'ceo') cat = 'senior';
-    if (cat && $('calcCategory').querySelector('option[value="' + cat + '"]')) { $('calcVisa').value = 'work'; if (name) input.value = name; setCategory(cat, 'المهنة من «مسار أوراقي»: ' + (name || '') + (q.get('est') ? ' (نتيجة تقديرية)' : '') + '. اخترنا فئتها تلقائيًا، ويمكنك تغييرها.'); }
+    if (cat && $('calcCategory').querySelector('option[value="' + cat + '"]')) { $('calcVisa').value = 'work'; if (name) input.value = name; setCategory(cat, 'المهنة من «مسار أوراقي»: ' + (name || '') + (q.get('est') ? ' (راجع أوراقها مع المكتب)' : '') + '. اخترنا فئتها تلقائيًا، ويمكنك تغييرها.'); }
   } catch (e) {}
   sync();
 })();

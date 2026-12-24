@@ -29,10 +29,9 @@
       who: 'يخص الشهادة الجامعية، وهو مختلف عن التحقق المهني (QVP) والفحص المهني (SVP) اللذين يخصان المهنة.',
     },
   };
-  var CSS = '.sdc-trigger{display:inline-flex;align-items:center;gap:10px;margin:8px 0 0;padding:6px 12px 6px 6px;min-height:44px;border:1px solid #DDE3EC;border-radius:12px;background:#fff;color:#1B2A41;font:inherit;font-size:14px;cursor:pointer;text-align:start;transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease}' +
-    '.sdc-trigger:hover{border-color:#C9A35E;box-shadow:0 6px 16px -10px rgba(15,27,45,.45);transform:translateY(-1px)}.sdc-trigger:focus-visible{outline:3px solid #C9A35E;outline-offset:2px}' +
-    '.sdc-trigger img{width:64px;height:auto;max-height:90px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #E3DED2;background:#F4F6F9}' +
-    '.sdc-trigger b{display:block;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:13.5px}.sdc-trigger small{display:block;color:#8A5A0A;font-size:12.5px}' +
+  var CSS = '.sdc-trigger{display:flex;align-items:center;gap:6px;width:fit-content;margin:6px 0 2px;margin-inline-start:auto;align-self:flex-end;padding:4px 10px;min-height:32px;border:1px solid #E6DCC6;border-radius:999px;background:#FDFBF6;color:#8A6A2B;font:inherit;font-size:12.5px;font-weight:600;line-height:1.4;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}' +
+    '.sdc-trigger:hover{border-color:#C9A35E;background:#FCF8F1}.sdc-trigger:focus-visible{outline:2px solid #C9A35E;outline-offset:2px}' +
+    '.sdc-trigger svg{width:14px;height:14px;flex:none}' +
     '.sdc-note{display:block;margin-top:6px;font-size:13.5px;color:#475569}' +
     '.sdc-dialog{width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;box-shadow:0 30px 60px -20px rgba(15,27,45,.55);color:#24324A;direction:rtl;overflow:auto}' +
     '.sdc-dialog::backdrop{background:rgba(15,27,45,.55)}' +
@@ -40,11 +39,11 @@
     '@media (prefers-reduced-motion:reduce){.sdc-dialog[open]{animation:none}.sdc-trigger{transition:none}}' +
     '.sdc-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;background:#1B2A41;color:#fff}' +
     '.sdc-dialog .sdc-head h2{margin:0;font-family:"Noto Kufi Arabic",Tahoma,sans-serif;font-size:17px;color:#fff!important;line-height:1.5}' +
-    '.sdc-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,163,94,.6);background:transparent;color:#F6E9C9;font-size:26px;line-height:1;cursor:pointer}' +
-    '.sdc-flag{margin:12px 18px 0;padding:8px 12px;border-radius:10px;background:#FBF6EA;border:1px solid #E7CD97;color:#6E4808;font-size:14px}' +
+    '.sdc-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,163,94,.6);background:transparent;color:#F8F0DD;font-size:26px;line-height:1;cursor:pointer}' +
+    '.sdc-flag{margin:12px 18px 0;padding:8px 12px;border-radius:10px;background:#FCF9F2;border:1px solid #EEDDB8;color:#6E4808;font-size:14px}' +
     '.sdc-stage{margin:8px 18px 0;max-height:56vh;max-height:56dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #DDE3EC;border-radius:12px;background:#F4F6F9}.sdc-dialog .sdc-stage img{display:block;width:100%;height:auto;max-width:none!important;margin-inline:auto}' +
     '.sdc-zoom{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 18px 0}.sdc-zoom button{width:44px;height:44px;border-radius:50%;border:1px solid #DDE3EC;background:#fff;color:#1B2A41;font-size:22px;cursor:pointer}.sdc-zoom button[data-sdc=reset]{width:auto;padding:0 14px;border-radius:999px;font-size:14px}.sdc-zoom button:disabled{opacity:.45;cursor:default}.sdc-zoom span{min-width:52px;text-align:center}'+
-    '.sdc-for{margin:12px 18px 0;padding:10px 14px;border-radius:12px;background:#1B2A41;color:#fff;font-size:15px;line-height:1.7}.sdc-for b{color:#E7CD97}.sdc-for small{display:block;color:#DDE3EC;font-size:13px}' +
+    '.sdc-for{margin:12px 18px 0;padding:10px 14px;border-radius:12px;background:#1B2A41;color:#fff;font-size:15px;line-height:1.7}.sdc-for b{color:#EEDDB8}.sdc-for small{display:block;color:#DDE3EC;font-size:13px}' +
     '.sdc-text{padding:6px 18px 0;font-size:15px;line-height:1.8}.sdc-text p{margin:6px 0}.sdc-prof{color:#1B2A41;font-weight:700}' +
     '.sdc-choice{margin:8px 18px 0;padding:12px;border-radius:12px;background:#F4F6F9}.sdc-choice p{margin:0 0 8px;font-weight:700}.sdc-choice div{display:flex;flex-wrap:wrap;gap:8px}' +
     '.sdc-choice button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid #DDE3EC;background:#fff;color:#1B2A41;font:inherit;cursor:pointer}.sdc-choice button:hover{border-color:#1B2A41}.sdc-choice small{display:block;margin-top:8px;color:#475569}' +
@@ -134,7 +133,9 @@
     var k = KINDS[kind]; if (!k) return null;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'sdc-trigger sd-noprint';
-    b.innerHTML = '<img src="' + BASE + kind + '-thumb.webp" alt="" width="64" height="' + (kind === 'musadaqa' ? 90 : 45) + '" loading="lazy" decoding="async"><span><b>' + esc(k.btn) + '</b><small>' + esc(k.short) + '</small></span>';
+    // 2026-12-21 owner: small, quiet link at the left of the item (no picture box in the middle of the list)
+    b.setAttribute('aria-label', k.btn + ' – ' + k.short);
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4"/></svg><span>' + esc(kind === 'musadaqa' ? 'نموذج المصادقة' : 'نموذج الشهادة') + '</span>';
     b.addEventListener('click', function () { open(kind, opts); });
     return b;
   }
@@ -148,7 +149,9 @@
       var hasDegree = /الشهادة الجامعية|شهادة جامعية|دبلوم/.test(host.textContent);
       if (!fits(kind, hasDegree)) { li.appendChild(note(kind)); return; }
       var b = button(kind, { profession: host && host.getAttribute('data-profession') || '' });
-      if (b) li.appendChild(b);
+      // 2026-12-21: under the item's own text (the list item is a row: number + text), not beside it
+      var txt = null; [].forEach.call(li.children, function (c) { if (!txt || c.textContent.length > txt.textContent.length) txt = c; });
+      if (b) (txt && txt.textContent.length > li.textContent.length * 0.6 && !/^(?:svg|img|i)$/i.test(txt.tagName) ? txt : li).appendChild(b);
     });
   }
   window.SD_CERT = { open: open, close: close, button: button, kindOf: kindOf, enhance: enhance, fits: fits, note: note, KINDS: KINDS };

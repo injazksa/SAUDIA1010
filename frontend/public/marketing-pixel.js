@@ -49,6 +49,12 @@
       if (btn.dataset.fbTracked === '1') return; // avoid double-binding
       btn.dataset.fbTracked = '1';
       btn.addEventListener('click', function () {
+        // owner-approved plan 2026-12-19: a company's WhatsApp request is its own event, with no personal data and
+        // NOT counted as a Lead (a click is not a customer); real company enquiries are counted in WhatsApp itself
+        if (btn.dataset.sdEvent) {
+          try { fbq('trackCustom', btn.dataset.sdEvent, { page: window.location.pathname }); } catch (e) { /* silent */ }
+          return;
+        }
         try {
           fbq('trackCustom', 'ClickWhatsApp', {
             destination: 'WhatsApp Chat',

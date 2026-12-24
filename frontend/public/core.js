@@ -423,15 +423,15 @@ window.SD_ICON = window.SD_ICON || (function () {
  popup.innerHTML = `
  <div class="quote-share-inner">
  <div class="quote-share-title">
- <i class="fas fa-quote-right" aria-hidden="true"></i>
+ <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 6h6v6c0 3.3-2.2 5.6-5 6l-.6-1.6c1.6-.5 2.6-1.8 2.6-3.4h-3zM4 6h6v6c0 3.3-2.2 5.6-5 6l-.6-1.6C6 15.9 7 14.6 7 13H4z"/></svg>
  <span>شارك هذا الاقتباس</span>
  </div>
  <div class="quote-share-buttons">
- <button type="button" data-qs="whatsapp" aria-label="مشاركة عبر واتساب" data-testid="quote-share-whatsapp-btn"><i class="fab fa-whatsapp" aria-hidden="true"></i></button>
- <button type="button" data-qs="facebook" aria-label="مشاركة عبر فيسبوك" data-testid="quote-share-facebook-btn"><i class="fab fa-facebook-f" aria-hidden="true"></i></button>
- <button type="button" data-qs="x" aria-label="مشاركة عبر X" data-testid="quote-share-x-btn"><i class="fab fa-x-twitter" aria-hidden="true"></i></button>
- <button type="button" data-qs="telegram" aria-label="مشاركة عبر تيليجرام" data-testid="quote-share-telegram-btn"><i class="fab fa-telegram" aria-hidden="true"></i></button>
- <button type="button" data-qs="copy" aria-label="نسخ الاقتباس" data-testid="quote-share-copy-btn"><i class="fas fa-copy" aria-hidden="true"></i></button>
+ <button type="button" data-qs="whatsapp" aria-label="مشاركة عبر واتساب" data-testid="quote-share-whatsapp-btn">${ICON.whatsapp}</button>
+ <button type="button" data-qs="facebook" aria-label="مشاركة عبر فيسبوك" data-testid="quote-share-facebook-btn">${ICON.facebook}</button>
+ <button type="button" data-qs="x" aria-label="مشاركة عبر X" data-testid="quote-share-x-btn">${ICON.x}</button>
+ <button type="button" data-qs="telegram" aria-label="مشاركة عبر تيليجرام" data-testid="quote-share-telegram-btn">${ICON.telegram}</button>
+ <button type="button" data-qs="copy" aria-label="نسخ الاقتباس" data-testid="quote-share-copy-btn">${ICON.link}</button>
  </div>
  </div>
  <div class="quote-share-arrow" aria-hidden="true"></div>
@@ -586,7 +586,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  try {
  await navigator.clipboard.writeText(quote + '\n' + url);
  const originalHTML = btn.innerHTML;
- btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i>';
+ btn.innerHTML = ICON.check;
  setTimeout(() => { btn.innerHTML = originalHTML; hide(); }, 1200);
  } catch (_) { hide(); }
  return;
@@ -835,6 +835,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  toggleBtn.setAttribute('aria-expanded', 'true');
  toggleBtn.classList.add('is-open');
  document.documentElement.style.overflow = 'hidden';
+ document.documentElement.classList.add('uh-menu-open');
  }
  function close() {
  drawer.classList.remove('is-open');
@@ -842,6 +843,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  toggleBtn.setAttribute('aria-expanded', 'false');
  toggleBtn.classList.remove('is-open');
  document.documentElement.style.overflow = '';
+ document.documentElement.classList.remove('uh-menu-open');
  }
  toggleBtn.addEventListener('click', () => {
  drawer.classList.contains('is-open') ? close() : open();
@@ -940,6 +942,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  display: flex; flex-direction: column;
  }
  #uh-drawer.is-open { transform: translateX(0); }
+ html.uh-menu-open #sda-btn, html.uh-menu-open #sv-floating-contact, html.uh-menu-open #page-share-fab { visibility: hidden !important; }
  #uh-drawer .uh-drawer-head {
  display: flex; align-items: center; justify-content: space-between;
  padding: 16px 18px;
@@ -987,8 +990,8 @@ window.SD_ICON = window.SD_ICON || (function () {
  }
  #uh-drawer .uh-cta-call { background: #C9A35E; color: #1B2A41; }
  #uh-drawer .uh-cta-call:hover { background: #D4AF73; transform: translateY(-1px); }
- #uh-drawer .uh-cta-wa { background: #25D366; color: #fff; }
- #uh-drawer .uh-cta-wa:hover { background: #1DB954; transform: translateY(-1px); }
+ #uh-drawer .uh-cta-wa { background: #1B2A41; color: #fff; box-shadow: inset 0 0 0 2px #C9A35E; }
+ #uh-drawer .uh-cta-wa:hover { background: #2C4061; transform: translateY(-1px); }
 
  @media (max-width: 1050px) {
  #uh-header .uh-desktop-nav { display: none; }
@@ -1027,9 +1030,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  a.setAttribute('data-testid', a.getAttribute('data-testid') || 'read-more-btn');
  a.innerHTML = `
  <span class="rm-btn-label">${label}</span>
- <span class="rm-btn-arrow" aria-hidden="true">
- <i class="fas fa-arrow-left"></i>
- </span>
+ <span class="rm-btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
  `;
  });
 
@@ -1049,7 +1050,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  padding: 9px 18px 9px 14px;
  font-size: 13.5px; font-weight: 700;
  color: var(--rm-navy);
- background: linear-gradient(180deg, #FBF4E3 0%, #F6E9C9 100%);
+ background: #FFFFFF;
  border: 1.5px solid rgba(201,163,94,.55);
  border-radius: 999px;
  text-decoration: none;
@@ -1084,11 +1085,11 @@ window.SD_ICON = window.SD_ICON || (function () {
  /* on dark surfaces invert */
  .bg-navy .rm-btn, .from-navy .rm-btn, [class*="bg-navy"] .rm-btn {
  background: rgba(201,163,94,.12);
- color: #F6E9C9;
+ color: #F8F0DD;
  border-color: rgba(201,163,94,.45);
  }
  .bg-navy .rm-btn .rm-btn-arrow, [class*="bg-navy"] .rm-btn .rm-btn-arrow {
- background: rgba(201,163,94,.2); color: #F6E9C9;
+ background: rgba(201,163,94,.2); color: #F8F0DD;
  }
  `;
  document.head.appendChild(style);
@@ -1119,6 +1120,14 @@ window.SD_ICON = window.SD_ICON || (function () {
  // pointerdown. That changed the element's size between the finger going down and up, the links below moved, and the
  // browser sent the tap to the NEXT link (menu items opened the wrong page). The effect is now drawn in a separate
  // fixed overlay over the element, clipped to its shape: the element itself is never touched, nothing moves.
+ function isLightBg(node) {
+ // 2026-12-21: يقرر لون الضغطة من لون خلفية العنصر الفعلي (فاتح أو كحلي)، بدل أسماء الكلاسات القديمة
+ for (var n = node; n && n.nodeType === 1; n = n.parentElement) {
+ var m = (getComputedStyle(n).backgroundColor || '').match(/[\d.]+/g);
+ if (m && (m.length < 4 || +m[3] > 0.5)) return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) > 140;
+ }
+ return true;
+ }
  function spawnStamp(el, event) {
  const rect = el.getBoundingClientRect();
  if (!rect.width || !rect.height) return;
@@ -1133,7 +1142,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  clip.style.width = rect.width + 'px'; clip.style.height = rect.height + 'px';
  clip.style.borderRadius = getComputedStyle(el).borderRadius;
  const stamp = document.createElement('span');
- stamp.className = 'stamp-fx' + (el.closest('.bg-white, .bg-gray-50, [class*="bg-white"], article, .rm-btn') ? ' stamp-fx--light' : '');
+ stamp.className = 'stamp-fx' + (isLightBg(el) ? ' stamp-fx--light' : '');
  stamp.style.setProperty('--x', x + 'px');
  stamp.style.setProperty('--y', y + 'px');
  stamp.style.setProperty('--size', size + 'px');
@@ -1159,9 +1168,9 @@ window.SD_ICON = window.SD_ICON || (function () {
  border-radius: 50%;
  pointer-events: none;
  background: radial-gradient(closest-side,
- rgba(201,163,94,.55) 0%,
- rgba(201,163,94,.35) 38%,
- rgba(201,163,94,0) 72%);
+ rgba(255,255,255,.22) 0%,
+ rgba(255,255,255,.12) 40%,
+ rgba(255,255,255,0) 72%);
  transform: scale(.25);
  opacity: 0;
  animation: stampFx .55s cubic-bezier(.2,.75,.2,1) forwards;
@@ -1170,7 +1179,7 @@ window.SD_ICON = window.SD_ICON || (function () {
  }
  @keyframes stampFx {
  0% { transform: scale(.25); opacity: .0; }
- 18% { opacity: .95; }
+ 18% { opacity: .9; }
  100% { transform: scale(1); opacity: 0; }
  }
  /* نسخة على الخلفيات الفاتحة — اجعل المزج normal حتى يبدو الذهب واضحاً */
@@ -1179,9 +1188,9 @@ window.SD_ICON = window.SD_ICON || (function () {
  article .stamp-fx, .rm-btn .stamp-fx {
  mix-blend-mode: normal;
  background: radial-gradient(closest-side,
- rgba(201,163,94,.35) 0%,
- rgba(201,163,94,.18) 45%,
- rgba(201,163,94,0) 75%);
+ rgba(27,42,65,.07) 0%,
+ rgba(27,42,65,.04) 45%,
+ rgba(27,42,65,0) 75%);
  }
  @media (prefers-reduced-motion: reduce) {
  .stamp-fx { display: none !important; }
@@ -1423,10 +1432,10 @@ window.SD_ICON = window.SD_ICON || (function () {
  display: inline-block; box-shadow: 0 0 0 0 currentColor;
  }
  .open-status .os-dot.os-open {
- background: #22C55E;
+ background: #E7C987;
  animation: os-pulse 1.8s cubic-bezier(.4,0,.6,1) infinite;
  }
- .open-status .os-dot.os-closed { background: #EF4444; }
+ .open-status .os-dot.os-closed { background: #8A5A0A; }
  .open-status .os-label { font-weight: 700; }
  .open-status .os-sub { opacity: .75; font-size: 11.5px; margin-right: 4px; }
  @keyframes os-pulse {
@@ -1772,7 +1781,8 @@ window.SD_ICON = window.SD_ICON || (function () {
     var h1 = document.querySelector('h1');
     var raw = (h1 && h1.textContent ? h1.textContent : document.title) || '';
     raw = raw.replace(/تأشيرة عمل/g, '')
-             .replace(/السعودية/g, '')
+             .replace(/للسعودية|السعودية/g, '')
+             .replace(/^[\s–—-]*(مهنة)?\s*/, '')
              .replace(/\|.*$/, '')
              .replace(/الأوراق المطلوبة/g, '')
              .replace(/\s+/g, ' ')
@@ -1831,8 +1841,8 @@ window.SD_ICON = window.SD_ICON || (function () {
       'box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s ease,box-shadow .2s ease;' +
       'text-decoration:none;}' +
       '#sv-floating-contact .sv-fab:hover{transform:scale(1.08);box-shadow:0 8px 22px rgba(0,0,0,.32);}' +
-      '#sv-floating-contact .sv-fab-wa{background:#25D366;}' +
-      '#sv-floating-contact .sv-fab-call{background:#1B2A41;}' +
+      '#sv-floating-contact .sv-fab-wa{background:#1B2A41;box-shadow:inset 0 0 0 2px #C9A35E,0 6px 18px rgba(0,0,0,.25);}' +
+      '#sv-floating-contact .sv-fab-call{background:#C9A35E;color:#1B2A41;}' +
       '#sv-floating-contact .sv-fab i{line-height:1;}' +
       /* على الشاشات الكبيرة نصغّر قليلاً ونبقيها أنيقة */
       '@media(min-width:768px){#sv-floating-contact{bottom:24px;left:24px;}' +
@@ -1843,7 +1853,7 @@ window.SD_ICON = window.SD_ICON || (function () {
          symbol that says what the button does (WhatsApp, phone, share, up). Contact on the left, page tools on the right;
          the stacks never overlap, and they step aside while the visitor types in a field on a phone. */
       'html body #scroll-to-top-btn,html body #page-share-fab,html body #sv-floating-contact .sv-fab{width:48px;height:48px;padding:0;border-radius:50%;' +
-      'display:grid;place-items:center;background:#1B2A41;color:#E7CD97;border:2px solid #C9A35E;box-shadow:0 8px 20px rgba(15,27,45,.28);font-size:0;cursor:pointer;}' +
+      'display:grid;place-items:center;background:#1B2A41;color:#EEDDB8;border:2px solid #C9A35E;box-shadow:0 8px 20px rgba(15,27,45,.28);font-size:0;cursor:pointer;}' +
       'html body #scroll-to-top-btn svg,html body #page-share-fab svg,html body #sv-floating-contact .sv-fab svg{width:22px;height:22px;}' +
       'html body #scroll-to-top-btn:hover,html body #page-share-fab:hover,html body #sv-floating-contact .sv-fab:hover{background:#26385A;color:#fff;transform:translateY(-2px);}' +
       'html body #scroll-to-top-btn:focus-visible,html body #page-share-fab:focus-visible,html body #sv-floating-contact .sv-fab:focus-visible{outline:3px solid #C9A35E;outline-offset:3px;}' +
@@ -1854,9 +1864,9 @@ window.SD_ICON = window.SD_ICON || (function () {
       'html body #page-share-fab{left:16px;right:auto;bottom:16px;z-index:46;}' +
       'html body #scroll-to-top-btn{left:16px;right:auto;bottom:74px;z-index:46;}' +
       'html body #page-share-menu{left:16px;right:auto;bottom:132px;}' +
-      'html body.sd-has-contact #page-share-fab{bottom:132px;}' +
-      'html body.sd-has-contact #scroll-to-top-btn{bottom:190px;}' +
-      'html body.sd-has-contact #page-share-menu{bottom:190px;}' +
+      'html body.sd-has-contact #page-share-fab{bottom:var(--sd-fab-share,132px);}' +
+      'html body.sd-has-contact #scroll-to-top-btn{bottom:var(--sd-fab-top,190px);}' +
+      'html body.sd-has-contact #page-share-menu{bottom:var(--sd-fab-top,190px);}' +
       '#page-share-menu .psm-title svg{width:16px;height:16px;color:#C9A35E;}#page-share-menu button svg{width:18px;height:18px;color:#C9A35E;}#page-share-menu button:hover svg{color:#1B2A41;}' +
       '@media(min-width:768px){html body #sv-floating-contact,html body #page-share-fab,html body #scroll-to-top-btn,html body #page-share-menu{left:24px;}}' +
       '@media(max-width:767px){body.sd-typing #sv-floating-contact,body.sd-typing #scroll-to-top-btn,body.sd-typing #page-share-fab,body.sd-typing #page-share-menu{display:none!important;}}' +
@@ -1874,7 +1884,12 @@ window.SD_ICON = window.SD_ICON || (function () {
       'html body.sd-fab-docked #page-share-menu{bottom:calc(72px + env(safe-area-inset-bottom,0px));}' +
       'html body.sd-fab-docked #sv-floating-contact .sv-fab,html body.sd-fab-docked #page-share-fab,html body.sd-fab-docked #scroll-to-top-btn{box-shadow:none;}' +
       'body.sd-fab-docked.sd-typing #sd-fab-dock{display:none;}body.sd-fab-docked.sd-typing{padding-bottom:0!important;}}' +
-      '@media print{#sd-fab-dock{display:none!important}body.sd-fab-docked{padding-bottom:0!important}}' +
+      /* owner 2026-12-20: on phones the bar slides away while you scroll down to read, and comes back as soon as you scroll up,
+         stop, or reach the top / the end of the page */
+      '@media(max-width:767px){#sd-fab-dock,#sv-floating-contact,#page-share-fab,#scroll-to-top-btn,#sda-btn,.sd-fab{transition:transform .28s ease,opacity .28s ease;}' +
+      'body.sd-fab-away #sd-fab-dock,body.sd-fab-away #sv-floating-contact,body.sd-fab-away #page-share-fab,body.sd-fab-away #scroll-to-top-btn,body.sd-fab-away #sda-btn,body.sd-fab-away .sd-fab{transform:translateY(calc(100% + 96px))!important;opacity:0;pointer-events:none;}}' +
+      '@media(max-width:767px) and (prefers-reduced-motion:reduce){#sd-fab-dock,#sv-floating-contact,#page-share-fab,#scroll-to-top-btn,#sda-btn,.sd-fab{transition:none;}}' +
+      '@media print{.sd-pshare-row,[data-sd-pshare],.sd-noprint{display:none!important}#sd-fab-dock{display:none!important}body.sd-fab-docked{padding-bottom:0!important}}' +
       '.global-back-btn svg{width:16px;height:16px;flex:none;}';
     var style = document.createElement('style');
     style.id = 'sv-floating-style';
@@ -1901,6 +1916,17 @@ window.SD_ICON = window.SD_ICON || (function () {
     injectFloatingButtons(message);
     // owner 2026-10-27 (review): no :has() — older Firefox/Safari would stack share on top of WhatsApp. A class instead.
     if (document.getElementById('sv-floating-contact') || document.querySelector('.sd-fab')) document.body.classList.add('sd-has-contact');
+    // owner 2026-12-22: one even gap (10px) between the stacked buttons — share and «back to top» sit right above the contact
+    // buttons that are really shown (WhatsApp alone on a computer leaves no empty place for the phone button)
+    var stack = function () {
+      var c = document.getElementById('sv-floating-contact') || document.querySelector('.sd-fab'), r = document.documentElement.style;
+      if (!c || window.innerWidth < 768) { r.removeProperty('--sd-fab-share'); r.removeProperty('--sd-fab-top'); return; }
+      var box = c.getBoundingClientRect(); if (!box.height) return;
+      var share = Math.round(window.innerHeight - box.top + 10), fab = document.getElementById('page-share-fab');
+      var sh = fab && window.getComputedStyle(fab).display !== 'none' ? (fab.getBoundingClientRect().height || 48) + 10 : 0;
+      r.setProperty('--sd-fab-share', share + 'px'); r.setProperty('--sd-fab-top', (share + sh) + 'px');
+    };
+    stack(); window.addEventListener('load', stack); window.addEventListener('resize', stack);
     // phones: dock the floating buttons in one bottom bar — only on pages where they are actually shown
     // (a page with its own bottom bar, like «مسار أوراقي», hides them and gets no dock)
     var dock = function () {
@@ -1909,6 +1935,18 @@ window.SD_ICON = window.SD_ICON || (function () {
       document.body.classList.toggle('sd-fab-docked', shown);
     };
     dock(); window.addEventListener('load', dock);
+    // owner 2026-12-20: the bar steps aside while scrolling down (phones), back on scroll up, on a pause, at the top and the end
+    var lastY = window.scrollY, run = 0, idle = 0, body = document.body;
+    var back = function () { body.classList.remove('sd-fab-away'); };
+    window.addEventListener('scroll', function () {
+      if (window.innerWidth > 767) return;
+      var y = window.scrollY, d = y - lastY; lastY = y;
+      clearTimeout(idle); idle = setTimeout(back, 1400);
+      var menu = document.getElementById('page-share-menu');
+      if (y < 160 || window.innerHeight + y >= document.documentElement.scrollHeight - 90 || (menu && menu.offsetParent)) { run = 0; back(); return; }
+      if (d > 0) { run = Math.max(0, run) + d; if (run > 70) body.classList.add('sd-fab-away'); }
+      else if (d < 0) { run = Math.min(0, run) + d; if (run < -24) back(); }
+    }, { passive: true });
   }
 
   if (document.readyState === 'loading') {
@@ -1921,14 +1959,14 @@ window.SD_ICON = window.SD_ICON || (function () {
 /* Unified print → js/sd-print.js (2026-10-30): letterhead, A4 pages and the office watermark for every printed page */
 (function () {
   if (window.SD_print || document.querySelector('script[data-sd-print]')) return;
-  var s = document.createElement('script'); s.src = '/js/sd-print.js?v=20261031r'; s.defer = true; s.setAttribute('data-sd-print', ''); document.head.appendChild(s);
+  var s = document.createElement('script'); s.src = '/js/sd-print.js?v=20261224c'; s.defer = true; s.setAttribute('data-sd-print', ''); document.head.appendChild(s);
 })();
 
 /* «ثبّت التطبيق» (2026-10-31, restored): the browser's «can be installed» signal is kept from the first moment; the
    button itself (js/sd-install.js) loads after the page has finished loading, when the browser is idle */
 (function () {
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__sdDeferredInstall = e; });
-  function load() { if (document.querySelector('script[data-sd-install]')) return; var s = document.createElement('script'); s.src = '/js/sd-install.js?v=20261107'; s.async = true; s.setAttribute('data-sd-install', ''); document.head.appendChild(s); }
+  function load() { if (document.querySelector('script[data-sd-install]')) return; var s = document.createElement('script'); s.src = '/js/sd-install.js?v=20261224a'; s.async = true; s.setAttribute('data-sd-install', ''); document.head.appendChild(s); }
   function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(load, { timeout: 4000 }); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
 })();
@@ -1999,8 +2037,208 @@ window.SD_ICON = window.SD_ICON || (function () {
       '.sd-date-btn{flex:none;width:48px;min-height:44px;border:1.5px solid #DDE3EC;border-radius:12px;background:#fff;color:#1B2A41;display:grid;place-items:center;cursor:pointer}' +
       '.sd-date-btn:focus-visible{outline:3px solid #C9A35E;outline-offset:2px}' +
       '.sd-date-native{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;opacity:0;pointer-events:none;border:0!important;padding:0!important;min-height:0!important}' +
-      '.sd-date-msg{display:block;color:#B4483C;font-size:13px;min-height:0}';
+      '.sd-date-msg{display:block;color:#8A5A0A;font-size:13px;min-height:0}';
     document.head.appendChild(st);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* ── 2026-12-16 (owner): the documents list carries the office mark ON SCREEN too ─────────────────────────────
+   A screenshot taken before printing (profession details window, profession pages, «.sd-wm-screen») shows a light
+   «Saudia Visa · phone» pattern over the list, and text copied from it ends with the source line. A web page cannot
+   block screenshots; this makes every screenshot and every copy carry the office name and number. */
+(function () {
+  if (typeof document === 'undefined') return;
+  var PHONE = '+962 78 988 1009';
+  var SRC = 'المصدر: Saudia Visa – السعودية فيزا · saudia-visa.com · ' + PHONE;
+  var SEL = ['#modalRequirementsList', '.sd-wm-screen', '#smart-fallback-results ol']; // owner 2026-12-16: the profession documents only (details window, profession pages); tools are marked when printed
+  if (/^\/p\//.test(location.pathname)) SEL.push('main > ul.space-y-4', '#sd-docs'); // 2026-12-24: the V4 profession pages list their documents in #sd-docs
+  function run() {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="170"><g transform="rotate(-24 150 85)" fill="#1B2A41" fill-opacity="0.13" font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle">' +
+      '<text x="150" y="84" font-size="34">Saudia Visa</text><text x="150" y="110" font-size="15" letter-spacing="1.5" direction="ltr">' + PHONE + '</text></g></svg>';
+    var url = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    // one tall tile per side: the mark sits at its top, the empty rest spaces the repeats; right and left are offset by half a tile
+    var tsvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 640" preserveAspectRatio="xMidYMin meet"><g transform="rotate(-24 150 85)" fill="#1B2A41" fill-opacity="0.12" font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle"><text x="150" y="84" font-size="34">Saudia Visa</text><text x="150" y="110" font-size="15" letter-spacing="1.5" direction="ltr">' + PHONE + '</text></g></svg>';
+    var tile = 'url("data:image/svg+xml,' + encodeURIComponent(tsvg) + '")';
+    var st = document.createElement('style'); st.setAttribute('data-sd-screen-wm', '');
+    st.textContent = SEL.join(',') + '{position:relative}' +
+      SEL.map(function (s) { return s + '::after'; }).join(',') + '{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:' + tile + ' right 4% top 30px / 300px 640px repeat-y,' + tile + ' left 4% top 350px / 300px 640px repeat-y}' + // owner 2026-12-21: the mark repeats down the whole list (right, then left, every ~320px) so any screenshot of any part carries it
+      '@media (max-width:640px){' + SEL.map(function (s) { return s + '::after'; }).join(',') + '{background-size:200px 427px;background-position:right 2% top 20px,left 2% top 233px}}' + // phones: smaller marks, closer together
+      // phones: the certificate sample of a list item goes under its text (it squeezed the text into a narrow column)
+      '@media (max-width:640px){.sd-wm-screen>li{flex-wrap:wrap}.sd-wm-screen>li>.sdc-trigger{margin-inline-start:28px}}' +
+      '@media print{' + SEL.map(function (s) { return s + '::after'; }).join(',') + '{display:none}}';
+    document.head.appendChild(st);
+  }
+  function inList(node) {
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    return !!(el && el.closest && el.closest(CSEL));
+  }
+  // 2026-12-16 (owner): copied text from a whole page marked [data-sd-copy-src] also ends with the source line (no screen mark there)
+  var CSEL = SEL.concat('[data-sd-copy-src]').join(',');
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection && window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    var r = sel.getRangeAt(0), c = r.commonAncestorContainer, el = c.nodeType === 1 ? c : c.parentElement;
+    var hit = inList(sel.anchorNode) || inList(sel.focusNode) || (el && el.querySelector && el.querySelector(CSEL) && r.intersectsNode(el.querySelector(CSEL)));
+    if (!hit || !e.clipboardData) return;
+    e.clipboardData.setData('text/plain', sel.toString().replace(/\s+$/, '') + '\n\n' + SRC);
+    e.preventDefault();
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* مساعد السعودية فيزا — launcher (owner-approved 2026-12-19). A small button on every page; the assistant itself
+   (js/sd-assistant.js + data/assistant-kb.json) is downloaded only when the visitor opens it, so pages stay fast. */
+(function () {
+  if (typeof document === 'undefined' || window.__sdaLauncher) return; window.__sdaLauncher = 1;
+  function run() {
+    if (!document.body || document.getElementById('sda-btn') || /^\/admin/.test(location.pathname)) return;
+    var st = document.createElement('style');
+    st.textContent = '#sda-btn{position:fixed;z-index:46;bottom:16px;right:16px;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 14px 0 12px;border-radius:999px;border:2px solid #C9A35E;background:#1B2A41;color:#fff;font:inherit;font-weight:700;font-size:13.5px;box-shadow:0 10px 26px -10px rgba(27,42,65,.7);cursor:pointer;transition:transform .2s}'
+      + '#sda-btn:hover{transform:translateY(-2px)}#sda-btn svg{width:19px;height:19px;color:#E7C987}#sda-btn .s{display:none}'
+      /* owner 2026-12-24: on computers the button never sits on the text — a narrow card (icon, Arabic, English) that fits in the
+         empty margin beside the page; on narrower windows a round icon that steps aside while the visitor scrolls down */
+      + '@media (min-width:1340px){#sda-btn{right:6px;width:72px;height:auto;flex-direction:column;gap:3px;padding:9px 4px 8px;border-radius:16px;font-size:12.5px;line-height:1.35;text-align:center}#sda-btn .l i{display:block;font-style:normal}#sda-btn .l i+i{font-size:11.5px;font-weight:600;opacity:.85}}'
+      + '@media (min-width:641px) and (max-width:1339px){#sda-btn{width:46px;height:46px;padding:0;justify-content:center;right:10px;transition:transform .25s,opacity .25s}#sda-btn .l{display:none}#sda-btn.sda-away{transform:translateX(70px);opacity:0;pointer-events:none}}'
+      + '@media (max-width:640px){#sda-btn{bottom:calc(9px + env(safe-area-inset-bottom,0px));right:12px;height:46px;padding:0 13px 0 12px;font-size:14px;z-index:46}#sda-btn .l{display:none}#sda-btn .s{display:inline}'
+      /* owner 2026-12-19: on phones every floating button has its own place in the bottom bar — none covers another, and any open window (z 50+) covers them */
+      + 'html body.sd-fab-docked #scroll-to-top-btn{right:146px!important;left:auto!important}'
+      + 'body:has(#m-dock) #sda-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:46px;padding:0;justify-content:center}body:has(#m-dock) #sda-btn .s{display:none}body:has(#m-dock) footer{padding-bottom:72px!important}'
+      + '}@media (max-width:379px){html body.sd-fab-docked #scroll-to-top-btn{display:none!important}}'
+      + 'body.sd-typing #sda-btn,.sda-open #sda-btn,html.uh-menu-open #sda-btn,body:has(#sd-drawer.open) #sda-btn,body:has(#uh-drawer.is-open) #sda-btn{display:none}@media print{#sda-btn{display:none!important}}';
+    document.head.appendChild(st);
+    var b = document.createElement('button'); b.id = 'sda-btn'; b.type = 'button'; b.setAttribute('aria-label', 'اسأل المساعد — Ask the assistant'); b.setAttribute('data-testid', 'assistant-open');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg><span class="l"><i>اسأل</i><i style="font-size:inherit;font-weight:inherit;opacity:1">المساعد</i><i>Ask</i></span><span class="s">اسأل · Ask</span>';
+    var loading = false;
+    b.addEventListener('click', function () {
+      if (window.SDAssistant) return window.SDAssistant.open();
+      if (loading) return; loading = true; b.setAttribute('aria-busy', 'true');
+      var s = document.createElement('script'); s.src = '/js/sd-assistant.js?v=20261224y'; s.async = true;
+      s.onload = function () { b.removeAttribute('aria-busy'); if (window.SDAssistant) window.SDAssistant.open(); };
+      s.onerror = function () { loading = false; b.removeAttribute('aria-busy'); location.href = 'https://wa.me/962789881009'; };
+      document.head.appendChild(s);
+    });
+    document.body.appendChild(b);
+    // tablets and small laptops: the round icon hides while the page moves; when it stops, the icon comes back in the first
+    // free place beside the edge (from the bottom up) — never over text or a button; no free place = it stays away
+    var mid = window.matchMedia('(min-width:641px) and (max-width:1339px)'), tm = 0;
+    function covers(l, t) {
+      for (var x = l - 2; x <= l + 48; x += 10) for (var y = t - 2; y <= t + 48; y += 10) {
+        var e = document.elementFromPoint(x, y); if (!e) continue;
+        if (e.closest('a,button,input,select,textarea,summary,label,img,video,iframe')) return true;
+        for (var i = 0; i < e.childNodes.length; i++) { var n = e.childNodes[i]; if (n.nodeType !== 3 || !n.data.trim()) continue; var g = document.createRange(); g.selectNodeContents(n); var R = g.getClientRects(); for (var k = 0; k < R.length; k++) if (x >= R[k].left - 1 && x <= R[k].right + 1 && y >= R[k].top - 1 && y <= R[k].bottom + 1) return true; }
+      }
+      return false;
+    }
+    function place() {
+      if (!mid.matches || !b.offsetWidth) { b.classList.remove('sda-away'); b.style.bottom = ''; return; }
+      var H = window.innerHeight, l = document.documentElement.clientWidth - 56, spot = -1; b.style.pointerEvents = 'none';
+      for (var o = 16; o < H - 170; o += 26) if (!covers(l, H - o - 46)) { spot = o; break; }
+      b.style.pointerEvents = ''; if (spot >= 0) b.style.bottom = spot + 'px'; b.classList.toggle('sda-away', spot < 0);
+    }
+    function later(ms) { clearTimeout(tm); tm = setTimeout(place, ms); }
+    window.addEventListener('scroll', function () { if (!mid.matches) return; b.classList.add('sda-away'); later(180); }, { passive: true });
+    window.addEventListener('resize', function () { later(200); });
+    window.addEventListener('load', function () { later(300); });
+    if (mid.matches) b.classList.add('sda-away'); later(500);
+    // links such as <a href="#assistant"> open it
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href="#assistant"],[data-sd-assistant]'); if (a) { e.preventDefault(); b.click(); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+/* owner 2026-12-19 (speed): Font Awesome (≈250 KB with its font) loads only when a page really shows one of its icons.
+   Pages that link it in their <head> keep it; the home page uses built-in SVG icons and never downloads it. */
+(function () {
+  var HREF = '/vendor/fontawesome/6.5.1/css/all.min.css', done = false;
+  function linked() { return !!document.querySelector('link[href*="fontawesome"]'); }
+  function need() { return document.querySelector('i[class*="fa-"], span[class*=" fa-"], [class^="fa-"], [class*=" fas "], [class^="fas "], [class^="fab "]'); }
+  function load() { if (done || linked()) { done = true; return; } done = true; var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HREF; document.head.appendChild(l); }
+  function check() { if (!done && need()) load(); }
+  function start() {
+    if (linked()) return;
+    check(); if (done || !window.MutationObserver) return;
+    var t = 0, mo = new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = 0; check(); if (done) mo.disconnect(); }, 200); });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* 2026-12-21: live professional-accreditation status on profession pages (js/sd-pacc-live.js, ~3 KB, after load) */
+(function(){if(typeof document==='undefined'||window.__sdPLL||!/^\/p\/.+-\d{6,7}\.html$/.test(decodeURIComponent(location.pathname)))return;window.__sdPLL=1;var s=document.createElement('script');s.src='/js/sd-pacc-live.js?v=20261222a';s.defer=true;(document.head||document.documentElement).appendChild(s);})();
+/* 2026-12-21 (kit «مشاركة رابط أوراق المهنة مع الموظف»): a «شارك أوراق المهنة» button under the print button on /p/ pages.
+ * The share review dialog (js/sd-share.js, ~5 KB) loads only on tap; the link is the clean page URL. */
+(function(){if(typeof document==='undefined'||window.__sdPSH)return;var m=decodeURIComponent(location.pathname).match(/^\/p\/(.+)-(\d{6,7})\.html$/);if(!m)return;window.__sdPSH=1;
+/* 2026-12-24 owner «هيك اعتمد… بالنسبة للمهن كاملة بتكون بهذا الشكل»: printing a profession page gives the approved sheet
+ * (name, code, date, documents). script.js (~4 KB gzip) is fetched after load so the print window opens inside the tap. */
+window.addEventListener('load',function(){var s=document.createElement('script');s.src='/script.js?v=20261224b';s.async=true;document.head.appendChild(s);});
+window.SD_profSheet=function(){if(typeof window.printProfessionDocument!=='function')return false;
+var h=document.querySelector('h1'),nm=(h&&h.textContent||'').replace(/^.*?مهنة\s*/,'').trim()||m[1].replace(/-/g,' ');
+var h2=[].slice.call(document.querySelectorAll('main h2,h2')).filter(function(x){return /الأوراق المطلوبة/.test(x.textContent);})[0],l=null,n=h2;for(var i=0;i<6&&n;i++){n=n.nextElementSibling;if(n&&(n.matches('ol,ul')||n.querySelector('li'))){l=n;break;}}if(!l)return false;
+var r=[].map.call(l.querySelectorAll('li'),function(x){var t=x.querySelector('.flex-1')||x;return t.textContent.replace(/\s+/g,' ').trim();}).filter(Boolean);if(!r.length)return false;
+var c=/بدون رمز|لا يوجد رمز/.test((document.querySelector('section.bg-navy')||document.body).textContent.slice(0,400))?'تلقائي':m[2];
+try{window.printProfessionDocument(c,nm,r,'','');return true;}catch(e){return false;}};
+function go(){if(document.querySelector('[data-sd-pshare]'))return;var pr=document.querySelector('button[data-sd-print]'),wrap=null;if(!pr){var h2=[].slice.call(document.querySelectorAll('main h2,h2')).filter(function(x){return /الأوراق المطلوبة|Required documents/.test(x.textContent);})[0];if(!h2)return;var n=h2,lst=null;for(var i=0;i<6&&n;i++){n=n.nextElementSibling;if(n&&n.querySelector&&(n.matches('ol,ul')||n.querySelector('li'))){lst=n;break;}}if(!lst)return;var at=lst,nx=lst.nextElementSibling;if(nx&&/ملاحظة|Note/.test(nx.textContent||'')&&!nx.querySelector('h2'))at=nx;wrap=document.createElement('div');wrap.className='sd-pshare-row sd-noprint';wrap.style.cssText='display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:14px 0 18px';at.insertAdjacentElement('afterend',wrap);}var en=(document.documentElement.lang||'').slice(0,2)==='en';
+var b=document.createElement('button');b.type='button';b.className='sd-btn sd-btn-outline';b.setAttribute('data-sd-pshare','');
+b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'+(en?'Share this documents list':'شارك قائمة الأوراق مع الموظف');
+if(pr)pr.insertAdjacentElement('afterend',b);else{b.style.cssText='min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid #CBD3DF;background:#fff;color:#1B2A41;font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;cursor:pointer';b.querySelector('svg').style.cssText='width:18px;height:18px';b.classList.add('sd-noprint');
+/* 2026-12-24: generated profession pages had «مشاركة» only; the assistant tells people to press «طباعة» next to the documents */
+var pb=document.createElement('button');pb.type='button';pb.className='sd-btn sd-noprint';pb.setAttribute('data-sd-print','');pb.style.cssText=b.style.cssText+';background:#1B2A41;color:#fff;border-color:#1B2A41';
+pb.innerHTML='<svg viewBox="0 0 24 24" style="width:18px;height:18px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/></svg>'+(en?'Print the documents':'طباعة الأوراق');
+pb.addEventListener('click',function(){if(window.SD_print)window.SD_print();else window.print();});
+wrap.appendChild(pb);wrap.appendChild(b);}
+b.addEventListener('click',function(){var h=document.querySelector('h1'),t=(h&&h.textContent||'').replace(/^.*?مهنة\s*/,'').trim()||m[1].replace(/-/g,' ');
+function op(){SDShare.open({title:t,code:m[2],url:location.pathname});}
+if(window.SDShare)return op();var s=document.createElement('script');s.src='/js/sd-share.js?v=20261221b';s.onload=op;document.head.appendChild(s);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+/* V4 review copy: phone tab bar + hero assistant card + share (js/sd-v4.js, ~5 KB) */
+(function(){if(typeof document==='undefined'||window.__sdV4L)return;window.__sdV4L=1;var s=document.createElement('script');s.src='/js/sd-v4.js?v=20261224a';s.defer=true;(document.head||document.documentElement).appendChild(s);})();
+/* 2026-12-21 owner «ما يتورط ويرجع من أول»: the phone's back button closes what is open on top (side menu, assistant,
+ * certificate sample) instead of leaving the page. Opening adds one history step; closing with ×/backdrop/Escape takes it back.
+ * A link that closes the menu and leaves the page never triggers that step back (window.__sdNav). */
+(function(){if(typeof document==='undefined'||!window.history||!history.pushState||window.__sdBackL)return;window.__sdBackL=1;
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(a.target==='_blank'||/^(#|javascript:|tel:|mailto:|https:\/\/wa\.me)/.test(h))return;window.__sdNav=1;setTimeout(function(){window.__sdNav=0},1500);},true);
+window.addEventListener('pagehide',function(){window.__sdNav=1;});
+function top(){var g=document.querySelector('dialog[open][data-sd-layer]');if(g)return['dlg',function(){g.close();}];var d=document.querySelector('dialog.sdc-dialog[open]');if(d)return['cert',function(){window.SD_CERT&&SD_CERT.close();}];
+var s=document.getElementById('sda');if(s&&!s.hidden)return['sda',function(){window.SDAssistant&&SDAssistant.close();}];
+var u=document.getElementById('uh-drawer');if(u&&u.classList.contains('is-open'))return['uh',function(){var b=document.getElementById('uh-close');b&&b.click();}];
+var m=document.getElementById('sd-drawer');if(m&&m.classList.contains('open'))return['sdm',function(){var b=m.querySelector('[data-sd-close]')||document.getElementById('sd-backdrop');b&&b.click();}];return null;}
+window.__sdLayerTop=function(){return !!top();};var depth=0,skip=0;
+function sync(){var t=top(),n=t?1:0;if(n&&!depth){depth=1;history.pushState({sdLayer:1},'');}else if(!n&&depth){depth=0;if(history.state&&history.state.sdLayer&&!window.__sdNav){skip=1;history.back();}}}
+function start(){new MutationObserver(sync).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','hidden','open']});}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+function done(){window.__sdPopDone=1;setTimeout(function(){window.__sdPopDone=0;},0);}
+window.addEventListener('popstate',function(){if(skip){skip=0;done();return;}var t=top();if(t){depth=0;done();t[1]();}});
+})();
+
+/* owner 2026-12-22: browsers without :has() (iOS before 15.4, Firefox before 121) drop every rule that uses it, so the
+   floating buttons could overlap the phone's bottom bar. On those browsers only, mirror the :has() rules with classes. */
+(function () {
+  try { if (window.CSS && CSS.supports && CSS.supports('selector(:has(*))')) return; } catch (e) {}
+  var X = ':not(#sdx-none)';
+  var CSSX = [
+    'body.sdx-dock #sda-btn' + X + '{bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:46px;padding:0;justify-content:center}',
+    'body.sdx-dock #sda-btn' + X + ' .s{display:none}',
+    'body.sdx-dock footer' + X + '{padding-bottom:72px!important}',
+    'body.sd-typing #sda-btn' + X + ',.sda-open #sda-btn' + X + ',html.uh-menu-open #sda-btn' + X + ',body.sdx-drawer #sda-btn' + X + '{display:none}',
+    'body.sdx-float .sd-fab' + X + '{display:none}',
+    'body.sd.sdx-dock' + X + '{padding-bottom:76px}',
+    'body.sd.sdx-dock #sv-floating-contact' + X + ',body.sd.sdx-dock #page-share-fab' + X + ',body.sd.sdx-dock #scroll-to-top-btn' + X + '{display:none!important}',
+    'html.uh-menu-open .sd-sticky-q' + X + ',body.sdx-drawer .sd-sticky-q' + X + ',.sda-open .sd-sticky-q' + X + '{visibility:hidden!important}',
+    'html.sdx-print' + X + '{overflow:visible!important;height:auto!important}'
+  ].join('\n');
+  function run() {
+    var b = document.body, h = document.documentElement;
+    if (!b || document.getElementById('sdx-nohas')) return;
+    var st = document.createElement('style'); st.id = 'sdx-nohas'; st.appendChild(document.createTextNode(CSSX)); (document.head || h).appendChild(st);
+    function set(el, c, on) { if (el.classList.contains(c) !== on) { if (on) el.classList.add(c); else el.classList.remove(c); } }
+    function upd() {
+      set(b, 'sdx-dock', !!document.querySelector('#m-dock,.m-dock'));
+      set(b, 'sdx-drawer', !!document.querySelector('#sd-drawer.open,#uh-drawer.is-open'));
+      set(b, 'sdx-float', !!document.getElementById('sv-floating-contact'));
+      set(h, 'sdx-print', b.classList.contains('sdp-mode'));
+    }
+    upd();
+    if (window.MutationObserver) new MutationObserver(upd).observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();

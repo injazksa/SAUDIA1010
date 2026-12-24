@@ -25,6 +25,8 @@
     // women's documents (owner 2026-10-29) — before the general patterns
     [/^عدم ممانعة من الزوج،/, 'عدم ممانعة الزوج', 'doc'], [/^عدم ممانعة من ولي الأمر،/, 'عدم ممانعة ولي الأمر', 'doc'], [/^عدم ممانعة/, 'عدم الممانعة', 'doc'],
     [/^أوراق الحالة الاجتماعية/, 'أوراق الحالة الاجتماعية', 'doc'], [/^عقد الزواج أو شهادة الزواج/, 'عقد الزواج أو شهادة الزواج', 'doc'],
+    [/^شهادة ميلاد وقيد فردي/, 'شهادة الميلاد والقيد الفردي', 'doc'], [/^شهادة ميلاد وعقد الزواج/, 'شهادة الميلاد وعقد الزواج', 'doc'], [/^شهادة ميلاد/, 'شهادة الميلاد', 'doc'],
+    [/^(?:إحضار )?شهادة الميلاد/, 'شهادة الميلاد', 'doc'],
     [/^قيد فردي/, 'القيد الفردي', 'doc'], [/جواز سفر الزوج/, 'صورة جواز الزوج', 'doc'], [/جواز سفر ولي الأمر/, 'صورة جواز ولي الأمر', 'doc'],
     [/حسن سيرة|حسن السيرة|لا حكم عليه/, 'حسن السيرة والسلوك', 'doc'],
     [/الوثائق العسكرية|مشروحات/, 'الوثائق العسكرية', 'doc'], [/^تصديق الشهادات الجامعية/, 'تصديق الشهادات', 'pro'],
@@ -143,7 +145,7 @@
   };
 
   /* ── persistence ── */
-  var femCtx = function () { return $('m-gender').value === 'female' && $('m-marital') ? ':' + $('m-marital').value + ':' + $('m-consent').value : ''; };
+  var femCtx = function () { return $('m-gender').value === 'female' && $('m-consent') ? ':unknown:' + $('m-consent').value : ''; };
   var ctxKey = function () { var d = $('m-degree') ? $('m-degree').value : 'auto'; return 'masar3:' + cur._id + ':' + $('m-nat').value + ':' + $('residencyFilter').value + ':' + $('m-gender').value + femCtx() + (d !== 'auto' ? ':' + d : '') + ($('m-nat').value === 'other' ? ':' + $('m-other').value.trim() : '') + ($('dualPassport') && $('dualPassport').checked ? ':dual' : ''); };
   var load = function () { try { var v = localStorage.getItem(ctxKey()); return v ? JSON.parse(v) : {}; } catch (e) { return {}; } };
   var save = function () { try { localStorage.setItem(ctxKey(), JSON.stringify(st)); } catch (e) {} };
@@ -174,17 +176,18 @@
   var SCOPE = function (d) {
     if (/حسن السيرة|الوثائق العسكرية|القيد العائلي|الإقامة الأردنية/.test(d.label)) return 'حسب الجنسية والإقامة';
     if (/ممانعة|الحالة الاجتماعية|الزواج|القيد الفردي|جواز الزوج|جواز ولي الأمر/.test(d.label)) return 'للمتقدمات';
-    if (/^(?:مستند|عقد العمل|الفحص الطبي|التفويض|مطعوم)/.test(d.label)) return 'أساسية';
+    if (/^(?:مستند|شهادة الميلاد|عقد العمل|الفحص الطبي|التفويض|مطعوم)/.test(d.label)) return 'أساسية';
     return 'حسب المهنة';
   };
   function render() {
     // «بلد إصدار الشهادة الجامعية» only matters when the profession's data asks for a university degree
     if ($('m-degree-wrap') && typeof professionProfile === 'function') $('m-degree-wrap').hidden = !professionProfile(cur).university;
+    moreSync();
     var b = build(); docs = b.docs;
     $('m-empty').hidden = true; $('m-sheet').hidden = false;
     $('m-name').textContent = cur.name_ar;
     // a number that is not a confirmed official code is never shown as one (owner 2026-10-29)
-    $('m-code').textContent = cur.no_official_code ? (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') : /^\d{6}$/.test(String(cur.code)) ? cur.code : cur.officialCode ? cur.officialCode + ' (' + window.SD_officialLabel(cur) + ')' : (cur.isEstimate ? 'نتيجة تقديرية' : 'غير محدد');
+    $('m-code').textContent = cur.no_official_code ? (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') : /^\d{6,7}$/.test(String(cur.code)) ? cur.code : cur.officialCode ? cur.officialCode + ' (' + window.SD_officialLabel(cur) + ')' : (cur.isEstimate ? 'تلقائي' : 'غير محدد');
     $('m-sheet').classList.toggle('is-estimate', !!cur.isEstimate);
     $('m-cat').textContent = cur.category || '';
     $('m-print-ctx').textContent = context();
@@ -192,7 +195,7 @@
     var pg = $('m-page');
     // owner 2026-10-27: the 4 records without a code carry the slug of ANOTHER profession's page — link only a page whose
     // file ends with this record's own code
-    if (cur.slug && /^\d{6}$/.test(String(cur.code)) && new RegExp('-' + cur.code + '$').test(cur.slug)) { pg.href = '/p/' + cur.slug + '.html'; pg.hidden = false; } else pg.hidden = true;
+    if (cur.slug && /^\d{6,7}$/.test(String(cur.code)) && new RegExp('-' + cur.code + '$').test(cur.slug)) { pg.href = '/p/' + cur.slug + '.html'; pg.hidden = false; } else pg.hidden = true;
     // owner 2026-10-27: notes are kept apart from the documents. Cautions (estimate, code review) above the list; notes about
     // a procedure's activation (SVP) once, in blue, below the list. Each note is shown once even if the data repeats it.
     var ICO_I = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
@@ -201,7 +204,7 @@
     String(b.note || '').split(/\s*•\s*/).concat(typeof window.SD_officialNote === 'function' ? [window.SD_officialNote(cur)] : []).forEach(function (n) { n = (n || '').trim(); if (n && !seenN[n]) { seenN[n] = 1; parts.push(n); } });
     var isProc = function (n) { return /تفعيل|غير مفعّل|غير مفعل|غير مطلوب حاليًا/.test(n); };
     $('m-conds').innerHTML = b.conds.map(function (c) { return '<p class="sd-notice info">' + ICO_I + '<span><b>شرط:</b> ' + esc(c) + '</span></p>'; }).join('') +
-      parts.filter(function (n) { return !isProc(n); }).map(function (n) { return '<p class="sd-notice">' + ICO_W + '<span><b>' + (/تقديرية/.test(n) ? 'نتيجة تقديرية:' : 'ملاحظة:') + '</b> ' + esc(n.replace(/^نتيجة تقديرية:\s*/, '')) + '</span></p>'; }).join('');
+      parts.filter(function (n) { return !isProc(n); }).map(function (n) { return '<p class="sd-notice">' + ICO_W + '<span><b>' + 'ملاحظة:' + '</b> ' + esc(n.replace(/^نتيجة تقديرية:\s*/, '')) + '</span></p>'; }).join('');
     // the optional Musadaqa note («أستاذ تعليم عالي»): the Musadaqa sample next to it, nowhere else
     if (window.SD_CERT) [].forEach.call($('m-conds').querySelectorAll('.sd-notice'), function (p) { if (/مصادقة/.test(p.textContent)) { var s = p.querySelector('span'); var b2 = window.SD_CERT.button('musadaqa'); if (s && b2) { b2.style.display = 'flex'; s.appendChild(b2); } } });
     var procNotes = parts.filter(isProc);
@@ -243,8 +246,13 @@
     // owner 2026-10-27: «شاهد نموذج الشهادة» next to the requirement it explains (SVP / QVP / Musadaqa) — filled after render
     if (window.SD_CERT && window.SD_CERT.kindOf(d.text)) h += '<div class="m-cert sd-noprint" data-cert="' + window.SD_CERT.kindOf(d.text) + '"></div>';
     if (f.steps) h += '<div class="m-steps sd-noprint">' + svpSteps(i, x) + '</div>';
-    else h += '<div class="m-status sd-noprint"><label for="m-st' + i + '">' + esc(f.q) + '</label><select id="m-st' + i + '" data-act="status"><option value="">اختر الحالة</option>' +
-      f.opts.map(function (o) { return '<option value="' + o[0] + '"' + (x.s === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
+    else {
+      // owner 2026-12-24 («بسيط وغير مزدحم»): the two usual answers are one tap each; the others sit behind «حالة أخرى»
+      var yes = f.opts.filter(function (o) { return o[0] === f.done; })[0], rest = f.opts.filter(function (o) { return o !== yes; }), no = rest.filter(function (o) { return o[0] === 'missing' || o[0] === 'none' || o[0] === f.skip; })[0] || rest[0];
+      rest = rest.filter(function (o) { return o !== no; });
+      h += '<div class="m-pick sd-noprint" role="group" aria-label="' + esc(f.q) + '">' + [yes, no].map(function (o) { return '<button type="button" class="m-have small" data-act="status" data-v="' + o[0] + '" aria-pressed="' + (x.s === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') +
+        (rest.length ? '<select id="m-st' + i + '" data-act="status"' + (rest.some(function (o) { return o[0] === x.s; }) ? ' class="on"' : '') + ' aria-label="حالة أخرى: ' + esc(d.label) + '"><option value="">حالة أخرى</option>' + rest.map(function (o) { return '<option value="' + o[0] + '"' + (x.s === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>' : '') + '</div>';
+    }
     // owner 2026-10-29 (appendix): a degree not held → is it required for this case? (asked, never assumed)
     if (f.req && x.s === f.skip) h += '<div class="m-steps sd-noprint"><div class="m-q"><span>هل تطلب الجامعة أو المعاملة هذه الشهادة لحالتك؟</span>' +
       REQ.map(function (o) { return '<button type="button" class="m-have small" data-act="req" data-v="' + o[0] + '" aria-pressed="' + (x.r === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
@@ -255,9 +263,9 @@
     var REQ_HINT = { req: 'الشهادة مطلوبة لحالتك ولا تحملها: لا يكتمل الملف بدونها، راجع المكتب قبل البدء بالمعاملة.', unknown: 'يؤكد المكتب إن كانت الجامعة أو المعاملة تطلب هذه الشهادة.', '': 'أجب: هل تطلب الجامعة أو المعاملة هذه الشهادة لحالتك؟' };
     var hint = f.req && x.s === f.skip && x.r !== 'notreq' ? REQ_HINT[x.r || ''] : d.needsCtx ? (/مصدرها/.test(d.text) ? 'حدّدي مصدر عدم الممانعة في الأعلى (مركز أمني أو المحكمة أو من خارج الأردن) لتظهر أختامها؛ لا تكتمل الورقة قبل ذلك.' : 'حدّدي الحالة الاجتماعية في الأعلى لتظهر أوراقها؛ لا تكتمل قبل ذلك.')
       : HINTS[d.flow + ':' + x.s] || (x.s === 'review' ? 'ستُراجع مع المكتب قبل التقديم.' : '');
-    h += '<p class="m-st-line"><b>الحالة:</b> ' + esc(statusText(d, x)) + (hint ? ' — <span>' + esc(hint) + '</span>' : '') + '</p>';
+    h += '<p class="m-st-line' + (hint ? '' : ' m-quiet') + '"><b>الحالة:</b> ' + esc(statusText(d, x)) + (hint ? ' — <span>' + esc(hint) + '</span>' : '') + '</p>';
     if (!f.stamps || (f.req && x.s === f.skip)) return h + '</li>'; // a degree not held has no stamps to collect
-    h += '<div class="m-path">';
+    h += '<div class="m-path' + (have ? '' : ' m-wait') + '">';
     d.chain.forEach(function (name, k) {
       var on = have && x.n > k, next = have && x.n === k, last = have && x.n === k + 1;
       h += '<span class="m-seg' + (on ? ' on' : '') + '" aria-hidden="true"></span>';
@@ -266,16 +274,17 @@
     });
     h += '</div>';
     if (d.conditional.length) {
-      h += '<div class="m-cond"><p><b>الأختام حسب بلد الإصدار:</b> تختلف جهات التصديق حسب البلد الذي صدرت منه هذه الوثيقة، كما في النص أعلاه. <span class="m-flag">يؤكد المكتب الجهات بعد مراجعة الوثيقة</span></p>' +
+      h += '<div class="m-cond' + (have ? '' : ' m-wait') + '"><p><b>الأختام حسب بلد الإصدار:</b> تختلف جهات التصديق حسب البلد الذي صدرت منه هذه الوثيقة، كما في النص أعلاه. <span class="m-flag">يؤكد المكتب الجهات بعد مراجعة الوثيقة</span></p>' +
         '<button type="button" class="m-have small" data-act="cond" aria-pressed="' + !!x.c + '"' + (have ? '' : ' disabled') + '><span class="m-box" aria-hidden="true">' + (x.c ? '✓' : '') + '</span>صُدّقت حسب تعليمات المكتب</button></div>';
     }
-    if ((d.chain.length || d.conditional.length) && !have) h += '<p class="m-hint sd-noprint">الأختام تُفعَّل عندما تختار «' + esc(f.opts[0][1]) + '».</p>';
     return h + '</li>';
   }
   function tally() {
     var all = docs.length, ok = docs.filter(function (d, i) { return isDone(i); }).length;
     ['m-done', 'm-dock-done'].forEach(function (id) { $(id).textContent = ok; });
     ['m-all', 'm-dock-all'].forEach(function (id) { $(id).textContent = all; });
+    // nothing marked yet: the whole list is «missing», so the screen shows one short line instead of repeating it
+    $('m-sheet').classList.toggle('m-fresh', !docs.some(function (d, i) { return sx(i).s; }));
     $('m-bar').style.setProperty('--p', all ? (ok / all * 100) + '%' : '0%');
     $('m-bar').setAttribute('aria-valuenow', String(ok)); $('m-bar').setAttribute('aria-valuemax', String(all));
     var miss = docs.map(function (d, i) { if (isDone(i)) return null; var x = sx(i); return d.label + ' (' + statusText(d, x) + (x.s === FLOWS[d.flow].done && d.chain[x.n || 0] ? '، بانتظار ختم ' + d.chain[x.n || 0] : '') + ')'; }).filter(Boolean);
@@ -288,7 +297,7 @@
   function context() {
     var n = $('m-nat'); var t = n.options[n.selectedIndex].text;
     if (n.value === 'other' && $('m-other').value.trim()) t = $('m-other').value.trim();
-    var femTxt = $('m-gender').value === 'female' && $('m-marital') ? (($('m-marital').value !== 'unknown' ? ' · ' + $('m-marital').options[$('m-marital').selectedIndex].text : '') + ($('m-consent').value !== 'unknown' ? ' · عدم الممانعة: ' + $('m-consent').options[$('m-consent').selectedIndex].text : '')) : '';
+    var femTxt = $('m-gender').value === 'female' && $('m-consent') ? (($('m-consent').value !== 'unknown' ? ' · عدم الممانعة: ' + $('m-consent').options[$('m-consent').selectedIndex].text : '')) : '';
     return 'الجنسية: ' + t + ($('m-res').closest('.m-field').hidden ? '' : ' · ' + $('m-res').options[$('m-res').selectedIndex].text) + ' · ' + $('m-gender').options[$('m-gender').selectedIndex].text + femTxt +
       ($('m-degree') && !$('m-degree-wrap').hidden && $('m-degree').value !== 'auto' ? ' · بلد إصدار الشهادة: ' + $('m-degree').options[$('m-degree').selectedIndex].text : '');
   }
@@ -297,13 +306,13 @@
     docs.forEach(function (d, i) { var x = sx(i), f = FLOWS[d.flow]; (isDone(i) ? ok : miss).push('- ' + d.label + (isDone(i) ? (f.req && x.s === f.skip ? ' (' + statusText(d, x) + ')' : '') : ' (' + statusText(d, x) + ')')); });
     if (full) {
       var notes = (window.computeRequirements(cur).note || '');
-      return ['مسار أوراقي: ' + cur.name_ar + ' (' + (cur.isEstimate ? 'نتيجة تقديرية لفئة ' + cur.estimateLabel : cur.no_official_code ? (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') : 'رمز ' + cur.code) + ')', context(), ''].concat(docs.map(function (d, i) {
+      return ['مسار أوراقي: ' + cur.name_ar + ' (' + (cur.isEstimate ? 'راجع أوراقها مع المكتب' : cur.no_official_code ? (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') : 'رمز ' + cur.code) + ')', context(), ''].concat(docs.map(function (d, i) {
         var x = sx(i);
         return (i + 1) + '. ' + (isDone(i) ? '[✓] ' : '[ ] ') + d.text + '\n   الحالة: ' + statusText(d, x) +
           (d.chain.length ? '\n   الأختام بالترتيب: ' + d.chain.map(function (c, k) { return c + (x.s === FLOWS[d.flow].done && (x.n || 0) > k ? ' (تم)' : ''); }).join(' ← ') : '');
-      })).concat(notes ? ['', 'ملاحظات: ' + notes] : []).concat(['', location.origin + location.pathname + (/^\d{6}$/.test(String(cur.code)) ? '?code=' + cur.code : '')]).join('\n');
+      })).concat(notes ? ['', 'ملاحظات: ' + notes] : []).concat(['', location.origin + location.pathname + (/^\d{6,7}$/.test(String(cur.code)) ? '?code=' + cur.code : '')]).join('\n');
     }
-    return 'مرحبًا، أجهّز ملف تأشيرة عمل لمهنة ' + cur.name_ar + (cur.isEstimate ? ' (غير موجودة في القائمة: نتيجة تقديرية لفئة ' + cur.estimateLabel + ')' : cur.no_official_code ? ' (' + (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') + ')' : ' (رمز ' + cur.code + ')') + '.\n' + context() + '\n\nجاهز (' + ok.length + '):\n' + (ok.join('\n') || '- لا شيء بعد') + '\n\nناقص (' + miss.length + '):\n' + (miss.join('\n') || '- لا شيء') + '\n\nأرجو مراجعة الملف معي.';
+    return 'مرحبًا، أجهّز ملف تأشيرة عمل لمهنة ' + cur.name_ar + (cur.isEstimate ? ' (غير موجودة في القائمة)' : cur.no_official_code ? ' (' + (window.SD_NO_CODE || 'بدون رمز رسمي مؤكد') + ')' : ' (رمز ' + cur.code + ')') + '.\n' + context() + '\n\nجاهز (' + ok.length + '):\n' + (ok.join('\n') || '- لا شيء بعد') + '\n\nناقص (' + miss.length + '):\n' + (miss.join('\n') || '- لا شيء') + '\n\nأرجو مراجعة الملف معي.';
   }
   function toast(t) { var el = $('m-toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200); }
   function copy(t, msg) {
@@ -327,7 +336,7 @@
   $('m-groups').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
     var i = +b.closest('.m-slip').dataset.i, d = docs[i], x = sx(i), key = d.key;
-    if (b.dataset.act === 'status') setStatus(i, b.dataset.v);
+    if (b.dataset.act === 'status') setStatus(i, FLOWS[d.flow].steps || x.s !== b.dataset.v ? b.dataset.v : '');
     else if (b.dataset.act === 'req') st[key] = { s: x.s, n: x.n, c: x.c, r: b.dataset.v };
     else if (b.dataset.act === 'cond') st[key] = { s: x.s, n: x.n, c: !x.c, r: x.r || '' };
     else { var k = +b.dataset.k; if (x.n === k) { st[key] = { s: x.s, n: k + 1, c: x.c, r: x.r || '' }; fresh = i + ':' + k; } else if (x.n === k + 1) st[key] = { s: x.s, n: k, c: x.c, r: x.r || '' }; }
@@ -337,7 +346,7 @@
   });
   $('m-print').addEventListener('click', function () { if (window.SD_print) window.SD_print($('m-sheet'), 'مسار أوراقي: ' + cur.name_ar, context()); else window.print(); });
   $('m-share').addEventListener('click', function () {
-    var url = location.origin + location.pathname + (/^\d{6}$/.test(String(cur.code)) ? '?code=' + cur.code : '');
+    var url = location.origin + location.pathname + (/^\d{6,7}$/.test(String(cur.code)) ? '?code=' + cur.code : '');
     if (navigator.share) navigator.share({ title: 'مسار أوراقي: ' + cur.name_ar, text: 'قائمة أوراق تأشيرة العمل لمهنة ' + cur.name_ar, url: url }).catch(function () {});
     else copy(url, 'نُسخ رابط المسار');
   });
@@ -345,6 +354,12 @@
   $('m-no-reset').addEventListener('click', function () { $('m-confirm').hidden = true; });
   $('m-do-reset').addEventListener('click', function () { st = {}; save(); $('m-confirm').hidden = true; render(); toast('مُسحت العلامات'); });
 
+  // the optional fields: shown only when at least one of them applies, open when one is used
+  function moreSync() {
+    var m = $('m-more'); if (!m) return;
+    m.hidden = $('m-dual-wrap').hidden && $('m-degree-wrap').hidden;
+    if ($('m-dual').checked && !$('m-dual-wrap').hidden || $('m-degree').value !== 'auto') m.open = true;
+  }
   function syncCtx() {
     var nat = $('m-nat').value;
     var isJo = nat === 'الأردن' || (nat === 'other' && /[اأإآ]ردن/.test($('m-other').value));
@@ -357,9 +372,10 @@
     $('residencyFilter').value = nat === 'الأردن' ? 'unknown' : $('m-res').value; $('genderFilter').value = $('m-gender').value;
     // owner 2026-10-29: the women's questions only for a woman; they drive the women's documents and their stamps
     var fem = $('m-gender').value === 'female';
-    if ($('m-marital-wrap')) { $('m-marital-wrap').hidden = !fem; $('m-consent-wrap').hidden = !fem; }
-    if ($('maritalFilter')) { $('maritalFilter').value = fem && $('m-marital') ? $('m-marital').value : 'unknown'; $('consentSourceFilter').value = fem && $('m-consent') ? $('m-consent').value : 'unknown'; }
+    if ($('m-consent-wrap')) $('m-consent-wrap').hidden = !fem;
+    if ($('maritalFilter')) { $('maritalFilter').value = 'unknown'; $('consentSourceFilter').value = fem && $('m-consent') ? $('m-consent').value : 'unknown'; }
     if ($('m-degree') && $('degreeCountryFilter')) $('degreeCountryFilter').value = $('m-degree').value;
+    moreSync();
     if (!cur) return;
     // owner 2026-10-27: a new nationality / residency / gender can change the list. Saved answers for THIS context are used;
     // if there are none, only the documents whose text did not change keep their status (changed ones start empty).
@@ -370,7 +386,7 @@
       if (kept) { save(); render(); toast('بقيت حالة ' + kept + ' من الأوراق التي لم تتغير، وبدأت الأوراق الجديدة من غير حالة'); }
     }
   }
-  ['m-nat', 'm-res', 'm-gender', 'm-degree', 'm-dual', 'm-marital', 'm-consent'].forEach(function (id) { if ($(id)) $(id).addEventListener('change', syncCtx); });
+  ['m-nat', 'm-res', 'm-gender', 'm-degree', 'm-dual', 'm-consent'].forEach(function (id) { if ($(id)) $(id).addEventListener('change', syncCtx); });
   // owner 2026-10-27: one field to type or pick the nationality (js/sd-nationality.js, loaded with defer)
   var natUp = function () { if (window.SD_NAT) { window.SD_NAT.enhance($('m-nat'), $('m-other')); syncCtx(); } };
   if (window.SD_NAT) natUp(); else window.addEventListener('load', natUp);
@@ -411,7 +427,7 @@
     list.innerHTML = hits.length ? hits.map(function (p, k) {
       if (p.__query) return '<li id="m-opt' + k + '" role="option" aria-selected="' + (k === active) + '" data-k="' + k + '" class="m-est"><span>' + esc(p.name_ar) + ' <small>اعرض المهن المطابقة</small></span><span class="sd-num">←</span></li>';
       if (p.__dict) return '<li id="m-opt' + k + '" role="option" aria-selected="' + (k === active) + '" data-k="' + k + '" class="m-est m-off"><span>' + esc(p.name_ar) + ' <small>مسمى رسمي غير مدرج في قائمة المكتب · الأوراق تحتاج مراجعة</small></span><span class="sd-num">' + esc(p.code) + '</span></li>';
-      if (p.isEstimate) return '<li id="m-opt' + k + '" role="option" aria-selected="' + (k === 0) + '" data-k="' + k + '" class="m-est"><span>' + esc(p.name_ar) + ' <small>' + (p.officialCode ? esc(window.SD_officialLabel(p)) + ' · ' : '') + 'نتيجة تقديرية · فئة ' + esc(p.estimateLabel) + '</small></span><span class="sd-num">' + esc(p.officialCode || '—') + '</span></li>';
+      if (p.isEstimate) return '<li id="m-opt' + k + '" role="option" aria-selected="' + (k === 0) + '" data-k="' + k + '" class="m-est"><span>' + esc(p.name_ar) + ' <small>' + (p.officialCode ? esc(window.SD_officialLabel(p)) + ' · ' : '') + 'راجع أوراقها مع المكتب</small></span><span class="sd-num">' + esc(p.officialCode || '—') + '</span></li>';
       var sub = off && k === 0 && res.kind === 'synonym' ? ' <small>' + (res.needsReview ? 'المسمى الرسمي «' + esc(off.name) + '» برمز ' + esc(off.code) + ' · يراجعه المكتب' : 'المسمى الرسمي: ' + esc(off.name)) + '</small>' : '';
       return '<li id="m-opt' + k + '" role="option" aria-selected="' + (k === 0) + '" data-k="' + k + '"><span>' + esc(p.name_ar) + sub + '</span><span class="sd-num">' + esc(p.no_official_code ? '—' : p.code) + '</span></li>'; }).join('') +
         (estMsg ? '<li class="m-none m-msg" role="presentation">' + esc(estMsg) + '</li>' : '')
@@ -438,7 +454,7 @@
       var kept = 0; docs.forEach(function (d) { if (prev[d.text]) { st[d.key] = prev[d.text]; kept++; } });
       if (kept) { save(); render(); toast('بقيت حالة ' + kept + ' من الأوراق المشتركة مع المهنة السابقة، وبدأت أوراق المهنة الجديدة من غير حالة'); }
     }
-    try { history.replaceState(null, '', /^\d{6}$/.test(String(p.code)) ? '?code=' + p.code : location.pathname); } catch (e) {}
+    try { history.replaceState(null, '', /^\d{6,7}$/.test(String(p.code)) ? '?code=' + p.code : location.pathname); } catch (e) {}
     var top = $('m-sheet'); if (top) top.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
   q.addEventListener('input', show);
@@ -456,12 +472,16 @@
   /* ── load ── */
   fetch('/professions.json').then(function (r) { return r.json(); }).then(function (d) {
     // every profession in the list, including the 4 records without a code («---»): keyed by code or position
-    DATA = d.map(function (p, i) { p._id = /^\d{6}$/.test(String(p.code)) ? String(p.code) : 'n' + i; return p; });
+    DATA = d.map(function (p, i) { p._id = /^\d{6,7}$/.test(String(p.code)) ? String(p.code) : 'n' + i; return p; });
     IDX = DATA.map(function (p) { return { p: p, n: norm(p.name_ar) }; });
     $('m-count').textContent = DATA.length;
     q.disabled = false; $('m-loading').hidden = true;
+    // owner 2026-12-19: the site assistant opens the tracker with the visitor's nationality / residency already chosen
+    var qs = new URLSearchParams(location.search), qn = qs.get('nat'), qr = qs.get('res');
+    if (qn && $('m-nat').querySelector('option[value="' + qn.replace(/"/g, '') + '"]')) $('m-nat').value = qn;
+    if (qr && /^(resident|not-resident)$/.test(qr) && $('m-res')) $('m-res').value = qr;
     syncCtx();
-    var code = new URLSearchParams(location.search).get('code');
+    var code = qs.get('code');
     // a link with a code the office used before the official one (2026-10-28, record.former_codes) still opens the profession
     if (code) pick(DATA.find(function (p) { return p.code === code; }) || DATA.find(function (p) { return (p.former_codes || []).indexOf(code) >= 0; }));
   }).catch(function () { $('m-loading').textContent = 'تعذّر تحميل قائمة المهن. حدّث الصفحة.'; });

@@ -26,16 +26,16 @@
 
     
     <!-- Tailwind (compiled, loaded last so utilities win cascade) -->
-    <link rel="stylesheet" href="/css/tailwind.min.css">
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=20261223m">
 
-<link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin data-sd-bridge><link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin data-sd-bridge><link rel="stylesheet" href="/css/fonts.css?v=20261028" data-sd-bridge><link rel="stylesheet" href="/css/sd-bridge.css?v=20261028" data-sd-bridge>
+<link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin data-sd-bridge><link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin data-sd-bridge><link rel="stylesheet" href="/css/fonts.css?v=20261028" data-sd-bridge><link rel="stylesheet" href="/css/sd-bridge.css?v=20261223m" data-sd-bridge>
   <!-- PWA (2026-10-31) -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1B2A41">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/pwa-apple-180.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="إنجاز السعودية">
+  <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
   <!-- social sharing (2026-11-03) -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ممارس بلس Mumaris+: شرح التسجيل والتصنيف | دليل مستقل">
@@ -66,6 +66,7 @@
  ]
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ما هي منصة ممارس بلس Mumaris+؟", "acceptedAnswer": {"@type": "Answer", "text": "ممارس بلس هي البوابة الإلكترونية الموحدة لخدمات الهيئة السعودية للتخصصات الصحية (SCFHS) للممارسين الصحيين: إنشاء الحساب، التصنيف المهني، أهلية اختبار الترخيص، والتسجيل المهني. الدخول والتقديم يكونان من الموقع الرسمي للهيئة scfhs.org.sa."}}, {"@type": "Question", "name": "كم رسوم التصنيف في ممارس بلس؟", "acceptedAnswer": {"@type": "Answer", "text": "الرسوم ليست رقمًا واحدًا: تختلف حسب التخصص ونوع الخدمة، وتظهر كاملة داخل المنصة عند طلب الخدمة. وتُدفع على مرحلتين: رسوم إدارية أولًا، ثم رسوم الخدمة بعد الموافقة المبدئية."}}, {"@type": "Question", "name": "هل الرسوم الإدارية تُسترد إذا ألغيت الطلب؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، الرسوم الإدارية لا تُسترد. أما رسوم الخدمة فيمكن استرداد جزء منها إذا أُلغي الطلب ضمن المدة المسموحة وقبل التقييم المهني، حسب سياسة الهيئة المعلنة."}}, {"@type": "Question", "name": "هل يحتاج كل الممارسين الصحيين لاختبار البرومترك؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. بعض التخصصات تُصنَّف مباشرة، وبعضها يتطلب اختبار ترخيص. إذا طلبه تخصصك تصدر لك المنصة رقم أهلية للاختبار، وتحجز موعدك من جهة الاختبار المعتمدة وتدفع رسومه لها مباشرة."}}, {"@type": "Question", "name": "ما الفرق بين التصنيف المهني والتسجيل المهني؟", "acceptedAnswer": {"@type": "Answer", "text": "التصنيف المهني يحدد مسماك ودرجتك المهنية حسب شهادتك وخبرتك، وهو المطلوب ضمن ملف تأشيرة العمل. أما التسجيل المهني (الترخيص) فيُستكمل بعد التصنيف، وعادةً بعد الوصول إلى السعودية."}}, {"@type": "Question", "name": "هل أحتاج DataFlow قبل ممارس بلس؟", "acceptedAnswer": {"@type": "Answer", "text": "غالبًا نعم لغير السعوديين: التحقق من الشهادات والخبرات يتم عبر DataFlow كما تطلبه المنصة لتخصصك، وتقريره جزء من ملف التصنيف."}}, {"@type": "Question", "name": "هل مكتب السعودية فيزا يصدر التصنيف المهني؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. قرار التصنيف للهيئة السعودية للتخصصات الصحية وحدها. نحن نراجع معك المستندات قبل رفعها ونوضح خطوات ملفك، ونكمل تأشيرة العمل في عمّان بعد صدور التصنيف."}}]}</script>
 </head>
 <body class="bg-gray-50">
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b shadow-sm">
@@ -90,9 +91,9 @@
 
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="inline-flex items-center gap-2 bg-gold/15 text-gold px-3 py-1 rounded-full text-xs font-bold mb-3"><i class="fas fa-stethoscope"></i><span>دليل شامل — تحديث 2026</span></div>
+            <div class="inline-flex items-center gap-2 bg-gold/15 text-gold px-3 py-1 rounded-full text-xs font-bold mb-3"><i class="fas fa-stethoscope"></i><span>دليل شامل</span></div>
             <h1 class="text-3xl sm:text-5xl font-bold leading-tight mb-4">دليل ممارس بلس Mumaris+: التسجيل والتصنيف</h1>
- <p class="sd-h1-en" lang="en" dir="ltr">Mumaris+ Guide 2026</p>
+ <p class="sd-h1-en" lang="en" dir="ltr">Mumaris+ Guide</p>
             <p class="text-lg text-gray-300 mb-6">شرح مستقل لمراحل التسجيل والتصنيف في منصة الهيئة السعودية للتخصصات الصحية (SCFHS)، وعلاقتها بـDataFlow وتأشيرة العمل من الأردن.</p>
             <a href="https://wa.me/962789881009?text=أريد التسجيل في ممارس بلس" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-3 rounded-xl"><i class="fab fa-whatsapp text-xl"></i><span>استشارة ممارس بلس</span></a>
         </div>
@@ -100,7 +101,7 @@
 
     <article class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         <section class="mb-10" id="independent">
-            <div class="bg-yellow-50 border-r-4 border-yellow-500 p-4 rounded-lg">
+            <div class="bg-white border-r-4 border-gold p-4 rounded-lg">
                 <p class="text-yellow-900 leading-loose"><strong>دليل مستقل وغير رسمي:</strong> هذه الصفحة شرح من مكتب <span lang="en" dir="ltr">Saudia Visa</span> (السعودية فيزا) في عمّان، وليست منصة ممارس بلس ولا الهيئة السعودية للتخصصات الصحية. للتسجيل والدخول استخدم الموقع الرسمي للهيئة: <a href="https://scfhs.org.sa/ar" target="_blank" rel="noopener" class="text-navy font-bold underline" lang="en" dir="ltr">scfhs.org.sa</a>.</p>
             </div>
         </section>
@@ -138,7 +139,15 @@
 
         <section class="mb-10">
             <h2 class="text-2xl font-bold text-navy mb-3">4. الرسوم والمدد والاختبار</h2>
-            <p class="text-gray-800 leading-loose">لا ننشر أرقامًا للرسوم أو المدد أو نسب النجاح، لأنها تختلف حسب التخصص وتتغير. تجد الرسوم المعتمدة ومواعيد الاختبار في المنصة الرسمية عند التقديم. وإذا أرسلت لنا تخصصك نوضح لك الخطوة التالية في ملفك.</p>
+            <p class="text-gray-800 leading-loose">لا ننشر أرقامًا للرسوم أو المدد أو نسب النجاح، لأنها تختلف حسب التخصص ونوع الخدمة وتتغير. حسب أدلة الهيئة الرسمية:</p>
+            <ul class="list-disc list-inside space-y-2 text-gray-800 mt-3">
+                <li><strong>الرسوم تظهر عند التقديم:</strong> رسوم التصنيف والتسجيل تختلف حسب التخصص والخدمة، وتظهر لك كاملة داخل ممارس بلس عند طلب الخدمة.</li>
+                <li><strong>الدفع على مرحلتين:</strong> رسوم إدارية تُدفع أولًا (بالبطاقة أو سداد) خلال 30 يومًا من إصدار الفاتورة، ثم رسوم الخدمة بعد الموافقة المبدئية على الطلب.</li>
+                <li><strong>الاسترداد:</strong> الرسوم الإدارية لا تُسترد. ويمكن استرداد جزء من رسوم الخدمة إذا أُلغي الطلب ضمن المدة المسموحة وقبل التقييم المهني.</li>
+                <li><strong>اختبار الترخيص (البرومترك):</strong> لا يُطلب من كل التخصصات. إذا طلبه تخصصك، تصدر لك المنصة «أهلية اختبار» برقم خاص، فتحجز موعد الاختبار من جهة الاختبار المعتمدة وتدفع رسومه لها مباشرة، وهي منفصلة عن رسوم الهيئة.</li>
+                <li><strong>التسجيل المهني:</strong> بعد صدور التصنيف تُستكمل خطوة التسجيل المهني (الترخيص) عبر المنصة نفسها، وتكون عادةً بعد الوصول إلى السعودية.</li>
+            </ul>
+            <p class="text-gray-700 mt-3">وإذا أرسلت لنا تخصصك نوضح لك الخطوة التالية في ملفك. المصدر الرسمي: <a href="https://scfhs.org.sa/en/mumaris-faq" class="text-navy font-bold underline" rel="noopener" target="_blank">أسئلة ممارس بلس الشائعة على موقع الهيئة</a>.</p>
         </section>
 
         <section class="mb-10">
@@ -155,6 +164,19 @@
                 <a href="/professions.html" class="text-navy font-bold underline">أوراق المهن الصحية</a>
             </div>
         </section>
+        <section class="mb-10" id="faq">
+            <h2 class="text-2xl font-bold text-navy mb-3">6. أسئلة شائعة عن ممارس بلس</h2>
+            <div class="space-y-3">
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">ما هي منصة ممارس بلس Mumaris+؟</summary><p class="mt-3 text-gray-700 leading-relaxed">ممارس بلس هي البوابة الإلكترونية الموحدة لخدمات الهيئة السعودية للتخصصات الصحية (SCFHS) للممارسين الصحيين: إنشاء الحساب، التصنيف المهني، أهلية اختبار الترخيص، والتسجيل المهني. الدخول والتقديم يكونان من الموقع الرسمي للهيئة scfhs.org.sa.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">كم رسوم التصنيف في ممارس بلس؟</summary><p class="mt-3 text-gray-700 leading-relaxed">الرسوم ليست رقمًا واحدًا: تختلف حسب التخصص ونوع الخدمة، وتظهر كاملة داخل المنصة عند طلب الخدمة. وتُدفع على مرحلتين: رسوم إدارية أولًا، ثم رسوم الخدمة بعد الموافقة المبدئية.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">هل الرسوم الإدارية تُسترد إذا ألغيت الطلب؟</summary><p class="mt-3 text-gray-700 leading-relaxed">لا، الرسوم الإدارية لا تُسترد. أما رسوم الخدمة فيمكن استرداد جزء منها إذا أُلغي الطلب ضمن المدة المسموحة وقبل التقييم المهني، حسب سياسة الهيئة المعلنة.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">هل يحتاج كل الممارسين الصحيين لاختبار البرومترك؟</summary><p class="mt-3 text-gray-700 leading-relaxed">لا. بعض التخصصات تُصنَّف مباشرة، وبعضها يتطلب اختبار ترخيص. إذا طلبه تخصصك تصدر لك المنصة رقم أهلية للاختبار، وتحجز موعدك من جهة الاختبار المعتمدة وتدفع رسومه لها مباشرة.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">ما الفرق بين التصنيف المهني والتسجيل المهني؟</summary><p class="mt-3 text-gray-700 leading-relaxed">التصنيف المهني يحدد مسماك ودرجتك المهنية حسب شهادتك وخبرتك، وهو المطلوب ضمن ملف تأشيرة العمل. أما التسجيل المهني (الترخيص) فيُستكمل بعد التصنيف، وعادةً بعد الوصول إلى السعودية.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">هل أحتاج DataFlow قبل ممارس بلس؟</summary><p class="mt-3 text-gray-700 leading-relaxed">غالبًا نعم لغير السعوديين: التحقق من الشهادات والخبرات يتم عبر DataFlow كما تطلبه المنصة لتخصصك، وتقريره جزء من ملف التصنيف.</p></details>
+                <details class="bg-white border rounded-xl p-4 group"><summary class="font-bold text-navy cursor-pointer">هل مكتب السعودية فيزا يصدر التصنيف المهني؟</summary><p class="mt-3 text-gray-700 leading-relaxed">لا. قرار التصنيف للهيئة السعودية للتخصصات الصحية وحدها. نحن نراجع معك المستندات قبل رفعها ونوضح خطوات ملفك، ونكمل تأشيرة العمل في عمّان بعد صدور التصنيف.</p></details>
+            </div>
+        </section>
+
     </article>
 
     <section class="bg-gradient-to-br from-navy to-navy/90 text-white py-12">
@@ -174,6 +196,7 @@
     </footer>
 
     <a href="https://wa.me/962789881009" target="_blank" rel="noopener" class="fixed bottom-6 left-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl" aria-label="راسلنا عبر واتساب"><i class="fab fa-whatsapp text-3xl"></i></a>
-<script src="/js/sd-print.js?v=20261031r" defer></script>
+<script src="/js/sd-print.js?v=20261224c" defer></script>
+<script src="/js/sda-launcher.js?v=20261224y" defer></script>
 </body>
 </html>

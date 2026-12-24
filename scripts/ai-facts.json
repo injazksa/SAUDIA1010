@@ -9,8 +9,8 @@
     "Saudi Visa Services Office in Jordan",
     "إنجاز السعودية"
   ],
-  "summary_ar": "Saudia Visa (السعودية فيزا) مكتب معتمد لدى السفارة السعودية في الأردن لإنجاز معاملات السفارة السعودية، ومنها التفويض وإنجاز تأشيرات العمل لجميع المهن، ومقرّه الدوار الأول - جبل عمّان. مكتب مستقل يحمل صفة الاعتماد، وليس السفارة نفسها ولا جهة حكومية. يساعد الأفراد والشركات في معاملات تأشيرات العمل السعودية، وتصديق الشهادات والوثائق، والتحقق المهني (QVP) والفحص المهني (SVP) حسب المهنة، ويوضّح خطوات الفحص الطبي والاستعلام عن التأشيرة. لا يوفر المكتب عقود عمل ولا وظائف، ولا يضمن صدور التأشيرة؛ القرار النهائي للجهات الرسمية.",
-  "summary_en": "Saudia Visa is an office accredited by the Saudi Embassy in Jordan to process Saudi Embassy transactions, including work-visa authorization and processing for all professions; it is based at First Circle, Jabal Amman. It is an independent office holding this accreditation, not the embassy itself and not a government body. It helps individuals and companies with Saudi work-visa files, certificate and document attestation, and the professional verification (QVP) or professional examination (SVP) that a profession requires, and explains the medical-examination and visa-inquiry steps. The office does not provide job contracts or vacancies and does not guarantee visa issuance; final decisions belong to the official authorities.",
+  "summary_ar": "Saudia Visa (السعودية فيزا) مكتب معتمد لدى السفارة السعودية في الأردن لإنجاز معاملات السفارة السعودية، ومنها التفويض وإنجاز تأشيرات العمل لجميع المهن، ومقرّه الدوار الأول - جبل عمّان. مكتب مستقل يحمل صفة الاعتماد، وليس السفارة نفسها ولا جهة حكومية. يساعد الأفراد والشركات في معاملات تأشيرات العمل السعودية، وتصديق الشهادات والوثائق، والتحقق المهني (QVP) والفحص المهني (SVP) حسب المهنة، ويوضّح خطوات الفحص الطبي والاستعلام عن التأشيرة. ولا يضمن المكتب صدور التأشيرة؛ القرار النهائي للجهات الرسمية.",
+  "summary_en": "Saudia Visa is an office accredited by the Saudi Embassy in Jordan to process Saudi Embassy transactions, including work-visa authorization and processing for all professions; it is based at First Circle, Jabal Amman. It is an independent office holding this accreditation, not the embassy itself and not a government body. It helps individuals and companies with Saudi work-visa files, certificate and document attestation, and the professional verification (QVP) or professional examination (SVP) that a profession requires, and explains the medical-examination and visa-inquiry steps. The office does not guarantee visa issuance; final decisions belong to the official authorities.",
   "status": [
     {
       "ar": "يصف المكتب نفسه في موقعه بأنه «مكتب معتمد ومرخص من السفارة السعودية في الأردن» و«مركز معتمد رسميًا من السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن».",
@@ -23,8 +23,8 @@
       "source": "/index.html"
     },
     {
-      "ar": "لا يوفر المكتب عقود عمل ولا يملك وظائف شاغرة. من لديه عقد عمل سعودي من شركة أو كفيل في السعودية يساعده المكتب في استخراج التأشيرة وإنجاز الأوراق.",
-      "en": "The office does not provide job contracts and has no vacancies. Applicants who already hold a Saudi job contract from a company or sponsor in Saudi Arabia can get help obtaining the visa and completing the documents.",
+      "ar": "تأشيرة العمل تبدأ بعقد من صاحب عمل سعودي: من لديه عقد عمل سعودي من شركة أو كفيل في السعودية يساعده المكتب في استخراج التأشيرة وإنجاز الأوراق. وقد تطلب شركات سعودية من المكتب مرشحين لمهن معينة؛ والتوظيف قرار صاحب العمل.",
+      "en": "A Saudi work visa starts with a contract from a Saudi employer: applicants who hold a Saudi job contract from a company or sponsor in Saudi Arabia get help obtaining the visa and completing the documents. Saudi companies sometimes ask the office for candidates for specific professions; hiring is the employer's decision.",
       "source": "/index.html, /faq.html"
     }
   ],
@@ -134,6 +134,20 @@
       "en": "University certificate attestation",
       "desc_ar": "مسار أختام الشهادة الجامعية الأردنية والصادرة من الخارج، والمساعدة في رفع طلب «مصادقة» ومتابعة نتيجته، وتصديق السفارة السعودية في عمّان لمن لديه نتيجة المصادقة وإقامة سعودية أو عقد عمل وتأشيرة.",
       "desc_en": "The stamp route for university certificates issued in Jordan or abroad, help filing the Musadaqa request and following its result, and Saudi Embassy attestation in Amman for applicants with a Musadaqa result plus Saudi residence or a work contract and visa."
+    },
+    {
+      "url": "/saudi-work-visa-syrians-jordan/",
+      "ar": "تأشيرة العمل السعودية للسوريين من الأردن",
+      "en": "Saudi work visa for Syrians from Jordan",
+      "desc_ar": "المتاح حاليًا للسوريين: حملة الشهادة الجامعية مع خبرة سنتين، ومهن المستثمرين ورجال الأعمال؛ الأوراق المطلوبة، وأختام الشهادة، والتكلفة التقديرية، ومدة الإنجاز، والموافقة الأمنية لدخول الأردن.",
+      "desc_en": "What is currently open to Syrians: university graduates with two years of experience, and investor and executive professions; the documents, certificate stamps, estimated cost, processing time and the security approval to enter Jordan."
+    },
+    {
+      "url": "/saudi-investor-visa-jordan/",
+      "ar": "تأشيرة السعودية للمستثمرين ورجال الأعمال من الأردن",
+      "en": "Saudi visa for investors and business owners from Jordan",
+      "desc_ar": "مهن مدير عام ورئيس تنفيذي ورئيس مجلس إدارة ومستثمر: السجل التجاري ورخصة الاستثمار والتفويض من هيئة الاستثمار، والسوري دون إقامة أردنية مع خطاب الاطلاع، والإقامة الأردنية شرط لباقي الجنسيات، والتكلفة التقديرية 450 دينارًا دون الفحص الطبي.",
+      "desc_en": "General manager, CEO, chairman and investor professions: Saudi commercial register and investment licence plus the investment-authority authorization; Syrians need no Jordanian residence but an employer information letter; other nationalities need valid Jordanian residence; estimated cost 450 JOD excluding the medical exam."
     },
     {
       "url": "/saudi-document-attestation-jordan.html",

@@ -51,15 +51,16 @@
 
 
 <link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notokufiarabic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=20261029">
-<link rel="stylesheet" href="/css/saudia-ds.css?v=20261029">
+<link rel="stylesheet" href="/css/saudia-ds.css?v=20261224b">
   <!-- PWA (2026-10-31) -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1B2A41">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="إنجاز السعودية">
+  <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
 <script type="application/ld+json" data-page-schema="2026-11-05">
 {
  "@context": "https://schema.org",
@@ -97,7 +98,7 @@
       <a href="/professions.html" data-testid="nav-professions">المهن والأوراق</a>
       <a href="/saudi-work-visa-eligibility.html" data-testid="nav-eligibility">الأهلية</a>
       <a href="/calculator.html" aria-current="page">حاسبة الرسوم</a>
-      <a href="/corporate.html" data-testid="nav-corporate">للشركات وB2B</a>
+      <a href="/corporate.html" data-testid="nav-corporate">للشركات و<bdi>B2B</bdi></a>
       <a href="/about.html" data-testid="nav-about">من نحن</a>
     </nav>
     <a class="sd-btn sd-btn-primary sd-btn-sm sd-header-cta" href="/#contact" data-testid="nav-contact-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>تواصل معنا</a>
@@ -118,7 +119,7 @@
     <a href="/saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a>
     <a href="/certificates.html">تصديق الشهادات</a>
     <a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a>
-    <a href="/calculator.html">حاسبة الرسوم</a>
+    <a href="/saudi-svp-exam-practice/">امتحان SVP التجريبي</a><a href="/calculator.html">حاسبة الرسوم</a>
     <a href="/saudi-work-visa-eligibility.html">تحقق من الأهلية</a>
     <a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a>
     <a href="/en/index.html" lang="en" dir="ltr">English Services</a>
@@ -211,7 +212,7 @@
             <label><input type="radio" name="calcCopies" id="calcCopies1" checked> نسخة واحدة</label>
             <label><input type="radio" name="calcCopies" id="calcCopies2"> نسختان</label>
           </div>
-          <label class="cx-opt" id="calcRowMedical"><input type="checkbox" id="calcMedical"><span><b>الفحص الطبي مع الموعد</b><small>160 دينار للفحص + 10 دنانير للموعد = 170 دينارًا.</small></span></label>
+          <label class="cx-opt" id="calcRowMedical"><input type="checkbox" id="calcMedical"><span><b>الفحص الطبي مع الموعد</b><small>160 دينار للفحص + 15 دينارًا لموعد وافد = 175 دينارًا.</small></span></label>
           <label class="cx-opt" id="calcRowVaccine"><input type="checkbox" id="calcVaccine"><span><b>مطعوم السحايا</b><small>60 دينارًا إضافية، فقط إذا لم تحصل عليه سابقًا.</small></span></label>
         </fieldset>
 
@@ -226,7 +227,7 @@
         <ul class="sd-check-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>رسوم المكتب حسب فئة المهنة.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>الإجراءات المهنية والتصديق والفحص الطبي إذا اخترتها فقط.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5h.01"/></svg><span>لا يشمل رسوم السفارة والجهات الحكومية؛ يؤكدها المكتب.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5h.01"/></svg><span>يشمل رسوم السفارة، ولا يشمل الرسوم الحكومية الأردنية (مثل أختام الخارجية الأردنية)؛ يؤكدها المكتب.</span></li>
         </ul>
       </div>
       <div class="sd-card sd-ready-help">
@@ -234,12 +235,23 @@
         <p class="sd-muted">أرسل التقدير للمكتب ليؤكد السعر النهائي لحالتك.</p>
         <a class="sd-btn sd-btn-outline sd-btn-block" href="tel:+962789881009"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span dir="ltr">+962 78 988 1009</span></a>
       </div>
+      <div class="sd-card sdsy" id="syrians-cost">
+        <span class="sdsy-eye">للسوريين</span>
+        <h2>تكلفة ومدة تأشيرة العمل للسوريين</h2>
+        <ul class="sdsy-list">
+          <li><b>التكلفة التقديرية: 320 – 500 دينار</b><span>شاملة رسوم التأشيرة وأتعاب المكتب. تقديرية وليست نهائية، ونراجعها معك.</span></li>
+          <li><b>غير مشمول</b><span>الفحص الطبي 160 دينارًا وموعد وافد 15 دينارًا، ومطعوم السحايا 60 دينارًا.</span></li>
+          <li><b>مدة الإنجاز حاليًا: 20 – 40 يومًا</b><span>ولست مضطرًا للبقاء في الأردن طوال المدة؛ نرتب لك ذلك.</span></li>
+          <li><b>الشرط الحالي</b><span>شهادة جامعية مع خبرة سنتين في المهنة، أو مهن المستثمرين ورجال الأعمال.</span></li>
+        </ul>
+        <a class="sd-btn sd-btn-primary sd-btn-block" href="/saudi-work-visa-syrians-jordan/">دليل تأشيرة العمل للسوريين</a>
+      </div>
     </aside>
 
     <section id="calcResult" class="sd-card sd-ready-result" aria-labelledby="calcResultTitle" tabindex="-1" hidden>
       <p class="sd-ready-kicker">تقدير، وليس سعرًا نهائيًا</p>
       <h2 id="calcResultTitle">التكلفة التقديرية</h2>
-      <div class="cx-total"><span>الإجمالي التقديري (دون الرسوم الحكومية)</span><b id="calcTotal" class="sd-num"></b></div>
+      <div class="cx-total"><span>الإجمالي التقديري (دون الرسوم الحكومية)</span><b id="calcTotal" class="sd-num"></b><small id="calcFx" class="cx-fx" dir="rtl"></small></div>
       <div id="calcSections" class="cx-sections"></div>
       <p class="sd-notice info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>الأسعار تقديرية وقد تختلف حسب المهنة والإجراءات ومدة المعاملة. يؤكد المكتب السعر النهائي بعد مراجعة حالتك.</span></p>
       <div class="sd-ready-actions sd-noprint">
@@ -251,13 +263,43 @@
   </div>
 </section>
 
-</main>
+<!-- sdfq:start --><style id="sdfq-css">
+.sdfq{direction:rtl;max-width:1148px;margin:32px max(16px,calc((100% - 1148px) / 2));box-sizing:border-box;font-family:'Noto Naskh Arabic',serif;background:#fff;border:1px solid #E2E6EE;border-radius:20px;padding:24px 20px}
+.sdfq-eye{display:inline-block;font-family:'Noto Kufi Arabic',sans-serif;font-size:13px;font-weight:700;color:#8A6A2B;letter-spacing:0}
+.sdfq h2{font-family:'Noto Kufi Arabic',sans-serif;font-size:24px;line-height:1.5;color:#1B2A41;margin:4px 0 6px}
+.sdfq-lead{color:#4A5568;font-size:15.5px;line-height:1.9;margin:0 0 8px}
+.sdfq-cat{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;color:#1B2A41;margin:20px 0 10px;padding-inline-start:10px;border-inline-start:4px solid #C9A35E}
+.sdfq-list{display:grid;gap:8px}
+.sdfq details{background:#fff;border:1px solid #E2E6EE;border-radius:14px}
+.sdfq details[open]{border-color:#C7CFDD;box-shadow:0 2px 10px rgba(27,42,65,.06)}
+.sdfq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;min-height:44px}
+.sdfq summary::-webkit-details-marker{display:none}
+.sdfq summary h3{font-family:'Noto Kufi Arabic',sans-serif;font-size:16px;font-weight:700;color:#1B2A41;margin:0;line-height:1.7}
+.sdfq summary svg{width:18px;height:18px;color:#8A6A2B;flex:none;transition:transform .2s}
+.sdfq details[open] summary svg{transform:rotate(180deg)}
+.sdfq details p{margin:0;padding:0 16px 16px;color:#334155;font-size:15.5px;line-height:1.95}
+.sdfq details a,.sdfq-lead a{color:#1B2A41;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.sdfq-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sdfq-tools button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid #C7CFDD;border-radius:12px;background:#fff;color:#1B2A41;font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:14.5px;cursor:pointer}
+.sdfq-tools button:hover{border-color:#C9A35E}
+.sdfq-tools svg{width:18px;height:18px}
+.sdfq-msg{font-size:14px;color:#166534;align-self:center}
+@media (max-width:640px){.sdfq{padding:18px 14px}.sdfq h2{font-size:20px}.sdfq-tools button{flex:1 1 100%;justify-content:center}}
+#sdp-sheet .sdfq{margin:0;padding:0;border:0;max-width:none}#sdp-sheet .sdfq-eye,#sdp-sheet .sdfq>h2{display:none}#sdp-sheet .sdfq-tools{display:none}
+#sdp-sheet .sdfq details{break-inside:avoid;border-color:#E2E6EE;box-shadow:none}#sdp-sheet .sdfq summary svg{display:none}
+#sdp-sheet .sdfq summary{padding:8px 10px}#sdp-sheet .sdfq details p{padding:0 10px 8px}
+@media print{.sdfq-tools{display:none}}
+</style><section id="faq-more" class="sdfq" aria-labelledby="faq-more-h" data-sd-copy-src><span class="sdfq-eye">أسئلة يبحث عنها الناس</span><h2 id="faq-more-h">أسئلة شائعة عن أسعار تأشيرات السعودية من الأردن</h2><p class="sdfq-lead">أجوبة مختصرة من معلومات المكتب، مصنفة حسب الموضوع. للحالات الخاصة تواصل معنا على 0789881009.</p><h3 class="sdfq-cat">أسعار التأشيرات</h3><div class="sdfq-list"><details><summary><h3>كم سعر فيزا السعودية للأردنيين؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يعتمد على نوع التأشيرة. رسوم خدمة المكتب: تأشيرة العمل من 150 إلى 500 دينار حسب فئة المهنة، وتأشيرة الزيارة والزيارة العائلية والشخصية والأعمال من 120 إلى 140 دينارًا، والإقامة (الاستقدام) من 50 إلى 90 دينارًا، والتأشيرة الحكومية من 50 إلى 90 دينارًا. تشمل رسوم السفارة، ولا تشمل الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن).</p></details><details><summary><h3>كم سعر فيزا العمل السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>حسب فئة المهنة: العمال والمهن الحرفية ومهن الثانوية العامة والعمالة المنزلية من 150 إلى 200 دينار، ومهن البكالوريوس والمهندسون من 220 إلى 300 دينار، والأطباء من 350 إلى 500 دينار، والمدير العام والإدارة العليا و<a href="/saudi-investor-visa-jordan/">المستثمرون</a> 450 دينارًا. وللسوريين <a href="/saudi-work-visa-syrians-jordan/">تكلفة تقديرية خاصة</a>.</p></details><details><summary><h3>كم تكلفة فيزا الزيارة للسعودية من الأردن؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>رسوم خدمة المكتب لتأشيرة الزيارة والزيارة العائلية والشخصية والأعمال من 120 إلى 140 دينارًا، شاملة رسوم السفارة، ودون الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن).</p></details></div><h3 class="sdfq-cat">الرسوم الإضافية</h3><div class="sdfq-list"><details><summary><h3>كم سعر الفحص الطبي لتأشيرة العمل السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>160 دينارًا للفحص و10 دنانير لحجز موعد وافد. يُحجز الموعد عبر منصة وافد (جامكا سابقًا)، ويحدد النظام بشكل عشوائي أحد المراكز الطبية المعتمدة في عمّان أو الأردن. يُطلب لتأشيرة العمل والإقامة. التفاصيل في <a href="/saudi-medical-exam-jordan.html">صفحة فحص وافد</a>.</p></details><details><summary><h3>كم سعر مطعوم السحايا؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>60 دينارًا، ويُضاف فقط لمن لم يحصل عليه سابقًا.</p></details><details><summary><h3>كم رسوم الاعتماد المهني والفحص المهني؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>التحقق المهني (QVP) 250 دينارًا لتجهيز ورفع الشهادات والخبرة ومراجعة المستندات، وحجز موعد الفحص المهني (SVP) 80 دينارًا. وتصديق الشهادات الجامعية للمهندسين (مصادقة والسفارة) 160 دينارًا لنسخة و180 لنسختين.</p></details></div><h3 class="sdfq-cat">عن التقدير</h3><div class="sdfq-list"><details><summary><h3>كم سعر تأشيرة العمل السعودية بالريال السعودي أو بالدولار؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>أسعار المكتب بالدينار الأردني. والدينار مربوط رسميًا بالدولار (الدولار = 0.709 دينار)، والريال السعودي مربوط بالدولار (الدولار = 3.75 ريال)، فالدينار الواحد ≈ 5.29 ريال سعودي ≈ 1.41 دولار. مثلًا تأشيرة العمل لمهن البكالوريوس والمهندسين من 220 إلى 300 دينار ≈ 1,164 – 1,587 ريال سعودي ≈ 310 – 423 دولار. والحاسبة تعرض الإجمالي بالريال والدولار تحت المبلغ بالدينار، والفرق بسيط حسب البنك أو الصرّاف.</p></details><details><summary><h3>هل تشمل الحاسبة رسوم السفارة والرسوم الحكومية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>أسعار التأشيرات تشمل رسوم السفارة. ولا تشمل الحاسبة الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن)، ولا المواعيد والفحص الطبي؛ يؤكدها المكتب معك.</p></details><details><summary><h3>هل السعر الذي تعطيه الحاسبة نهائي؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا، هو تقدير. أرسل التقدير للمكتب عبر واتساب ليؤكد السعر النهائي بعد مراجعة مهنتك وحالتك.</p></details></div><h3 class="sdfq-cat">للسوريين</h3><div class="sdfq-list"><details><summary><h3>كم تكلفة تأشيرة العمل السعودية للسوريين من الأردن؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>التكلفة التقديرية من 320 إلى 500 دينار، شاملة رسوم التأشيرة وأتعاب المكتب، وهي تقديرية وليست نهائية ونراجعها معك حسب المهنة. لا تشمل الفحص الطبي (160 دينارًا وموعد وافد 15 دينارًا) ولا مطعوم السحايا (60 دينارًا). التفاصيل في <a href="/saudi-work-visa-syrians-jordan/">دليل تأشيرة العمل للسوريين</a>.</p></details><details><summary><h3>كم مدة إنجاز تأشيرة العمل السعودية للسوريين؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>إنجاز تأشيرات العمل للسوريين أبطأ حاليًا، ويأخذ عادةً من 20 إلى 40 يومًا. لست مضطرًا للبقاء في الأردن طوال هذه المدة؛ تواصل مع المكتب لنرتب الأيام التي تحتاجها في عمّان فقط.</p></details></div><div class="sdfq-tools"><button type="button" data-sdfq-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة الأسئلة</button><button type="button" data-sdfq-print data-title="أسئلة شائعة: أسعار تأشيرات السعودية من الأردن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>طباعة الأسئلة أو حفظها PDF</button><span class="sdfq-msg" role="status" aria-live="polite"></span></div></section><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم سعر فيزا السعودية للأردنيين؟", "acceptedAnswer": {"@type": "Answer", "text": "يعتمد على نوع التأشيرة. رسوم خدمة المكتب: تأشيرة العمل من 150 إلى 500 دينار حسب فئة المهنة، وتأشيرة الزيارة والزيارة العائلية والشخصية والأعمال من 120 إلى 140 دينارًا، والإقامة (الاستقدام) من 50 إلى 90 دينارًا، والتأشيرة الحكومية من 50 إلى 90 دينارًا. تشمل رسوم السفارة، ولا تشمل الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن)."}}, {"@type": "Question", "name": "كم سعر فيزا العمل السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "حسب فئة المهنة: العمال والمهن الحرفية ومهن الثانوية العامة والعمالة المنزلية من 150 إلى 200 دينار، ومهن البكالوريوس والمهندسون من 220 إلى 300 دينار، والأطباء من 350 إلى 500 دينار، والمدير العام والإدارة العليا والمستثمرون 450 دينارًا. وللسوريين تكلفة تقديرية خاصة."}}, {"@type": "Question", "name": "كم تكلفة فيزا الزيارة للسعودية من الأردن؟", "acceptedAnswer": {"@type": "Answer", "text": "رسوم خدمة المكتب لتأشيرة الزيارة والزيارة العائلية والشخصية والأعمال من 120 إلى 140 دينارًا، شاملة رسوم السفارة، ودون الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن)."}}, {"@type": "Question", "name": "كم سعر الفحص الطبي لتأشيرة العمل السعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "160 دينارًا للفحص و10 دنانير لحجز موعد وافد. يُحجز الموعد عبر منصة وافد (جامكا سابقًا)، ويحدد النظام بشكل عشوائي أحد المراكز الطبية المعتمدة في عمّان أو الأردن. يُطلب لتأشيرة العمل والإقامة. التفاصيل في صفحة فحص وافد."}}, {"@type": "Question", "name": "كم سعر مطعوم السحايا؟", "acceptedAnswer": {"@type": "Answer", "text": "60 دينارًا، ويُضاف فقط لمن لم يحصل عليه سابقًا."}}, {"@type": "Question", "name": "كم رسوم الاعتماد المهني والفحص المهني؟", "acceptedAnswer": {"@type": "Answer", "text": "التحقق المهني (QVP) 250 دينارًا لتجهيز ورفع الشهادات والخبرة ومراجعة المستندات، وحجز موعد الفحص المهني (SVP) 80 دينارًا. وتصديق الشهادات الجامعية للمهندسين (مصادقة والسفارة) 160 دينارًا لنسخة و180 لنسختين."}}, {"@type": "Question", "name": "كم سعر تأشيرة العمل السعودية بالريال السعودي أو بالدولار؟", "acceptedAnswer": {"@type": "Answer", "text": "أسعار المكتب بالدينار الأردني. والدينار مربوط رسميًا بالدولار (الدولار = 0.709 دينار)، والريال السعودي مربوط بالدولار (الدولار = 3.75 ريال)، فالدينار الواحد ≈ 5.29 ريال سعودي ≈ 1.41 دولار. مثلًا تأشيرة العمل لمهن البكالوريوس والمهندسين من 220 إلى 300 دينار ≈ 1,164 – 1,587 ريال سعودي ≈ 310 – 423 دولار. والحاسبة تعرض الإجمالي بالريال والدولار تحت المبلغ بالدينار، والفرق بسيط حسب البنك أو الصرّاف."}}, {"@type": "Question", "name": "هل تشمل الحاسبة رسوم السفارة والرسوم الحكومية؟", "acceptedAnswer": {"@type": "Answer", "text": "أسعار التأشيرات تشمل رسوم السفارة. ولا تشمل الحاسبة الرسوم الحكومية الأردنية (مثل أختام وزارة الخارجية الأردنية والدوائر الحكومية في الأردن)، ولا المواعيد والفحص الطبي؛ يؤكدها المكتب معك."}}, {"@type": "Question", "name": "هل السعر الذي تعطيه الحاسبة نهائي؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، هو تقدير. أرسل التقدير للمكتب عبر واتساب ليؤكد السعر النهائي بعد مراجعة مهنتك وحالتك."}}, {"@type": "Question", "name": "كم تكلفة تأشيرة العمل السعودية للسوريين من الأردن؟", "acceptedAnswer": {"@type": "Answer", "text": "التكلفة التقديرية من 320 إلى 500 دينار، شاملة رسوم التأشيرة وأتعاب المكتب، وهي تقديرية وليست نهائية ونراجعها معك حسب المهنة. لا تشمل الفحص الطبي (160 دينارًا وموعد وافد 15 دينارًا) ولا مطعوم السحايا (60 دينارًا)."}}, {"@type": "Question", "name": "كم مدة إنجاز تأشيرة العمل السعودية للسوريين؟", "acceptedAnswer": {"@type": "Answer", "text": "إنجاز تأشيرات العمل للسوريين أبطأ حاليًا، ويأخذ عادةً من 20 إلى 40 يومًا. لست مضطرًا للبقاء في الأردن طوال هذه المدة؛ تواصل مع المكتب لنرتب الأيام التي تحتاجها في عمّان فقط."}}]}</script><script>(function(){var b=document.getElementById('faq-more');if(!b)return;var m=b.querySelector('.sdfq-msg');
+b.querySelector('[data-sdfq-print]').addEventListener('click',function(){var t=this.getAttribute('data-title');b.querySelectorAll('details').forEach(function(d){d.open=true});
+if(window.SD_print)window.SD_print(b,t);else window.print();});
+b.querySelector('[data-sdfq-share]').addEventListener('click',function(){var u=location.href.split('#')[0]+'#faq-more',t=document.title;
+if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){m.textContent='تم نسخ الرابط';setTimeout(function(){m.textContent=''},3000)});}});})();</script><!-- sdfq:end --></main>
 
 <footer class="sd-footer">
   <div class="sd-wrap">
     <div class="sd-foot-grid">
       <div>
-        <h3><span>إنجاز</span> السعودية</h3>
+        <h3><span>Saudia Visa</span> – السعودية فيزا</h3>
         <p>مكتب معتمد في الأردن لإنجاز معاملات التأشيرات والتصديقات والاعتماد المهني بدقة واحترافية.</p>
         
         <div class="sd-social" data-social-icons>
@@ -277,6 +319,8 @@
           <li><a href="/professions.html">المهن والأوراق</a></li>
           <li><a href="/calculator.html">حاسبة الرسوم</a></li>
           <li><a href="/saudi-work-visa-eligibility.html">التحقق من الأهلية</a></li>
+          <li><a href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a></li>
+          <li><a href="/saudi-svp-exam-practice/">امتحان الفحص المهني SVP التجريبي</a></li>
           <li><a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a></li>
           <li><a href="/en/index.html" lang="en" dir="ltr">English Services</a></li>
           <li><a href="/en/about.html" lang="en" dir="ltr">About Us</a></li>
@@ -333,11 +377,11 @@
 </footer>
 
 
-<script src="/js/prices.js?v=20261029"></script>
-<script src="/professions.js?v=20261029"></script>
-<script src="/js/calculator.js?v=20261029" defer></script>
-<script src="/core.js?v=20261029" defer></script>
-<script src="/js/saudia-ui.js?v=20261029" defer></script>
+<script src="/js/prices.js?v=20261223"></script>
+<script src="/professions.js?v=20261224b"></script>
+<script src="/js/calculator.js?v=20261223a" defer></script>
+<script src="/core.js?v=20261224y" defer></script>
+<script src="/js/saudia-ui.js?v=20261223m" defer></script>
 
 <script type="application/ld+json">
  [{
@@ -345,7 +389,7 @@
  "@type": "LocalBusiness",
  "@id": "https://saudia-visa.com/#business",
  "name": "مكتب تأشيرات السعودية المعتمد",
- "alternateName": "Saudia Visa Jordan | إنجاز السعودية",
+ "alternateName": "Saudia Visa Jordan",
  "url": "https://saudia-visa.com",
  "logo": "https://saudia-visa.com/images/og-cover.png",
  "image": "https://saudia-visa.com/images/og-cover.png",
@@ -358,7 +402,7 @@
  "addressLocality": "عمّان",
  "addressCountry": "JO"
  },
- "geo": { "@type": "GeoCoordinates", "latitude": 31.9547, "longitude": 35.9106 },
+ "geo": { "@type": "GeoCoordinates", "latitude": 31.9507, "longitude": 35.9230 },
  "openingHoursSpecification": [
  { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday","Tuesday","Wednesday","Thursday"], "opens": "09:00", "closes": "16:00" }
  ],

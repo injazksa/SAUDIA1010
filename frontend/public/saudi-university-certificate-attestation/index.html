@@ -76,16 +76,19 @@
 }
 </script>
 <link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notokufiarabic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=20261029">
-<link rel="stylesheet" href="/css/saudia-ds.css?v=20261029">
+<link rel="stylesheet" href="/css/saudia-ds.css?v=20261224b">
   <!-- PWA (2026-10-31) -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#1B2A41">
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/pwa-apple-180.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="إنجاز السعودية">
+  <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
+
+<script type="application/ld+json" data-sdfq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل أحتاج إقامة سعودية لطلب «مصادقة»؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يمكن طلب «مصادقة» للشهادة الجامعية دون إقامة أو عقد عمل. الإقامة أو عقد العمل والتأشيرة مطلوبة لتصديق السفارة السعودية في عمّان."}}, {"@type": "Question", "name": "هل تكفي نتيجة «مصادقة» وحدها لتصديق السفارة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. بحسب سياسة المكتب يلزم معها إثبات الارتباط بالسعودية: إقامة سعودية، أو عقد عمل وتأشيرة."}}, {"@type": "Question", "name": "شهادتي صادرة من خارج الأردن، ماذا أفعل أولًا؟", "acceptedAnswer": {"@type": "Answer", "text": "اختم الأصل من وزارة خارجية الدولة التي صدرت منها الشهادة، ثم أحضره إلى عمّان لنستكمل المعاملة حسب حالتك."}}, {"@type": "Question", "name": "هل ترسلون لي نتيجة «مصادقة»؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. نتابع الطلب حتى صدور النتيجة ونرسلها لك، لتستكمل الإجراءات في البلد الذي تريد التصديق فيه."}}, {"@type": "Question", "name": "كم مدة تصديق الشهادة الجامعية للسعودية؟", "acceptedAnswer": {"@type": "Answer", "text": "عادة من 10 إلى 14 يومًا، والمدة تعتمد على رد الجامعة: منصة «مصادقة» تتواصل مع الجامعة التي أصدرت الشهادة، وبعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة). بعدها يُستكمل تصديق السفارة السعودية في عمّان لمن تنطبق عليه شروطه."}}, {"@type": "Question", "name": "كيف تعمل منصة «مصادقة»؟", "acceptedAnswer": {"@type": "Answer", "text": "نرفع طلبك على منصة «مصادقة»، فتتواصل المنصة مع الجامعة التي أصدرت الشهادة. بعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة)، ونرسلها لك."}}, {"@type": "Question", "name": "من يستطيع تصديق شهادته الجامعية من السفارة السعودية في عمّان؟", "acceptedAnswer": {"@type": "Answer", "text": "المقيم في السعودية بإقامة سارية، أو من لديه تأشيرة عمل سعودية مع عقد العمل. نرفق مع الشهادة الإقامة أو عقد العمل والتأشيرة، مع نتيجة «مصادقة» والأختام الأردنية. أما طلب «مصادقة» وحده فمتاح للجميع دون إقامة أو عقد عمل."}}]}</script>
 </head>
 <body class="sd">
 <a class="sd-skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -98,7 +101,7 @@
       <a href="/professions.html" data-testid="nav-professions">المهن والأوراق</a>
       <a href="/saudi-work-visa-eligibility.html" data-testid="nav-eligibility">الأهلية</a>
       <a href="/calculator.html">حاسبة الرسوم</a>
-      <a href="/corporate.html" data-testid="nav-corporate">للشركات وB2B</a>
+      <a href="/corporate.html" data-testid="nav-corporate">للشركات و<bdi>B2B</bdi></a>
       <a href="/about.html" data-testid="nav-about">من نحن</a>
     </nav>
     <a class="sd-btn sd-btn-primary sd-btn-sm sd-header-cta" href="#start" data-testid="nav-contact-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>تواصل معنا</a>
@@ -119,7 +122,7 @@
     <a href="/saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a>
     <a href="/certificates.html">تصديق الشهادات</a>
     <a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a>
-    <a href="/calculator.html">حاسبة الرسوم</a>
+    <a href="/saudi-svp-exam-practice/">امتحان SVP التجريبي</a><a href="/calculator.html">حاسبة الرسوم</a>
     <a href="/saudi-work-visa-eligibility.html">تحقق من الأهلية</a>
     <a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a>
     <a href="/en/index.html" lang="en" dir="ltr">English Services</a>
@@ -250,7 +253,7 @@
           <details><summary><span>هل أحتاج إقامة سعودية لطلب «مصادقة»؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا. يمكن طلب «مصادقة» للشهادة الجامعية دون إقامة أو عقد عمل. الإقامة أو عقد العمل والتأشيرة مطلوبة لتصديق السفارة السعودية في عمّان.</p></details>
           <details><summary><span>هل تكفي نتيجة «مصادقة» وحدها لتصديق السفارة؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>لا. بحسب سياسة المكتب يلزم معها إثبات الارتباط بالسعودية: إقامة سعودية، أو عقد عمل وتأشيرة.</p></details>
           <details><summary><span>شهادتي صادرة من خارج الأردن، ماذا أفعل أولًا؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>اختم الأصل من وزارة خارجية الدولة التي صدرت منها الشهادة، ثم أحضره إلى عمّان لنستكمل المعاملة حسب حالتك.</p></details>
-          <details><summary><span>هل ترسلون لي نتيجة «مصادقة»؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. نتابع الطلب حتى صدور النتيجة ونرسلها لك، لتستكمل الإجراءات في البلد الذي تريد التصديق فيه.</p></details>
+          <details><summary><span>هل ترسلون لي نتيجة «مصادقة»؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. نتابع الطلب حتى صدور النتيجة ونرسلها لك، لتستكمل الإجراءات في البلد الذي تريد التصديق فيه.</p></details><!-- sdfq-univ:start --><details data-sdfq><summary><span>كم مدة تصديق الشهادة الجامعية للسعودية؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>عادة من 10 إلى 14 يومًا، والمدة تعتمد على رد الجامعة: منصة «مصادقة» تتواصل مع الجامعة التي أصدرت الشهادة، وبعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة). بعدها يُستكمل تصديق السفارة السعودية في عمّان لمن تنطبق عليه شروطه.</p></details><details data-sdfq><summary><span>كيف تعمل منصة «مصادقة»؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نرفع طلبك على منصة «مصادقة»، فتتواصل المنصة مع الجامعة التي أصدرت الشهادة. بعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة)، ونرسلها لك.</p></details><details data-sdfq><summary><span>من يستطيع تصديق شهادته الجامعية من السفارة السعودية في عمّان؟</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>المقيم في السعودية بإقامة سارية، أو من لديه تأشيرة عمل سعودية مع عقد العمل. نرفق مع الشهادة الإقامة أو عقد العمل والتأشيرة، مع نتيجة «مصادقة» والأختام الأردنية. أما طلب «مصادقة» وحده فمتاح للجميع دون إقامة أو عقد عمل.</p></details><!-- sdfq-univ:end -->
         </div>
       </section>
 
@@ -288,7 +291,7 @@
   <div class="sd-wrap">
     <div class="sd-foot-grid">
       <div>
-        <h3><span>إنجاز</span> السعودية</h3>
+        <h3><span>Saudia Visa</span> – السعودية فيزا</h3>
         <p>مكتب معتمد في الأردن لإنجاز معاملات التأشيرات والتصديقات والاعتماد المهني بدقة واحترافية.</p>
         
         <div class="sd-social" data-social-icons>
@@ -308,6 +311,8 @@
           <li><a href="/professions.html">المهن والأوراق</a></li>
           <li><a href="/calculator.html">حاسبة الرسوم</a></li>
           <li><a href="/saudi-work-visa-eligibility.html">التحقق من الأهلية</a></li>
+          <li><a href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a></li>
+          <li><a href="/saudi-svp-exam-practice/">امتحان الفحص المهني SVP التجريبي</a></li>
           <li><a href="/saudi-visa-inquiry-print.html">الاستعلام والطباعة</a></li>
           <li><a href="/en/index.html" lang="en" dir="ltr">English Services</a></li>
           <li><a href="/en/about.html" lang="en" dir="ltr">About Us</a></li>
@@ -364,9 +369,9 @@
 </footer>
 
 
-<script src="/core.js?v=20261029" defer></script>
+<script src="/core.js?v=20261224y" defer></script>
 <script src="/js/config-loader.js" defer></script>
-<script src="/js/saudia-ui.js?v=20261029" defer></script>
+<script src="/js/saudia-ui.js?v=20261223m" defer></script>
 
 </body>
 </html>

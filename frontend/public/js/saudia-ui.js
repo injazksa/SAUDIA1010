@@ -39,9 +39,13 @@
   if (map) {
     var load = function () {
       if (window.__sdMapLoading) return; window.__sdMapLoading = true;
-      var s = document.createElement('script'); s.src = '/leaflet-map.js'; s.defer = true;
-      s.onload = function () { var w = document.querySelector('.sd-map-wait'); if (w) setTimeout(function () { w.remove(); }, 1200); };
-      document.body.appendChild(s);
+      var add = function (src, done) { var s = document.createElement('script'); s.src = src; s.onload = done; document.body.appendChild(s); };
+      var go = function () { add('/leaflet-map.js?v=20261223m', function () { var w = document.querySelector('.sd-map-wait'); if (w) setTimeout(function () { w.remove(); }, 1200); }); };
+      if (window.L && window.L.map) go();
+      else {
+        if (!document.querySelector('link[href*="leaflet"]')) { var c = document.createElement('link'); c.rel = 'stylesheet'; c.href = '/vendor/leaflet/leaflet.css'; document.head.appendChild(c); }
+        add('/vendor/leaflet/leaflet.js', go);
+      }
     };
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '400px' });

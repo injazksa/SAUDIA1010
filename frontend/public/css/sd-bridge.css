@@ -6,7 +6,7 @@
    Loaded after the page's own CSS (tools/apply-bridge-css.js).
    ═══════════════════════════════════════════════════════════════════ */
 :root {
-  --sv-navy: #1B2A41; --sv-navy-2: #26385A; --sv-gold: #C9A35E; --sv-gold-soft: #F6E9C9;
+  --sv-navy: #1B2A41; --sv-navy-2: #26385A; --sv-gold: #C9A35E; --sv-gold-soft: #F8F0DD;
   --sv-ink: #24324A; --sv-muted: #475569; --sv-bg: #F8F6F1;
   --cf-wa: #1B2A41; --cf-wa-hover: #26385A;
 }
@@ -25,14 +25,21 @@ body:not(.sd) .text-6xl, body:not(.sd) .text-5xl { font-size: clamp(26px, calc(2
 body:not(.sd) .bg-green-500, body:not(.sd) .bg-green-600, body:not(.sd) .bg-\[\#25D366\], body:not(.sd) .bg-\[\#25d366\], body:not(.sd) .sv-btn-whatsapp,
 body:not(.sd) a.bg-green-500, body:not(.sd) .hover\:bg-green-600:hover { background-color: #1B2A41 !important; color: #fff !important; border-color: #C9A35E !important; }
 body:not(.sd) .sv-btn-whatsapp { box-shadow: inset 0 0 0 2px #C9A35E !important; }
-body:not(.sd) .text-green-500, body:not(.sd) .text-green-600 { color: #2F6B4F !important; }
+body:not(.sd) .text-green-500, body:not(.sd) .text-green-600 { color: #8A6A2B !important; }
+/* Owner 2026-12-19: no green anywhere — light green panels become white/navy tint, green text and borders become brand navy/gold */
+body:not(.sd) :is(.bg-green-50,.bg-green-100) { background-color: #F5F7FA !important; }
+body:not(.sd) :is(.from-green-50) { --tw-gradient-from: #F5F7FA !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(245,247,250,0)) !important; }
+body:not(.sd) :is(.to-green-100) { --tw-gradient-to: #EEF2F7 !important; }
+body:not(.sd) :is(.text-green-700,.text-green-800,.text-green-900) { color: #1B2A41 !important; }
+body:not(.sd) :is(.border-green-200,.border-green-300) { border-color: #E5D3AE !important; }
+body:not(.sd) :is(.border-green-400,.border-green-500,.border-green-600) { border-color: #C9A35E !important; }
 
 /* gold text on light backgrounds: the readable deep gold */
 body:not(.sd) .text-gold, body:not(.sd) .sv-eyebrow, body:not(.sd) .sv-text-link { color: #8A5A0A !important; }
-body:not(.sd) .bg-navy .text-gold, body:not(.sd) .sv-hero .sv-eyebrow, body:not(.sd) [class*="bg-gradient"] .text-gold { color: #E7CD97 !important; }
+body:not(.sd) .bg-navy .text-gold, body:not(.sd) .sv-hero .sv-eyebrow, body:not(.sd) [class*="from-navy "] .text-gold, body:not(.sd) [class*="from-slate-9"] .text-gold, body:not(.sd) [class*="from-gray-9"] .text-gold { color: #EEDDB8 !important; }
 
 /* light, calm backgrounds; no ruled-paper patterns */
-body:not(.sd) .bg-gray-50 { background-color: #F8F6F1 !important; }
+body:not(.sd) .bg-gray-50 { background-color: #F7F8FA !important; }
 body:not(.sd) [class*="pattern"], body:not(.sd) .hero-pattern { background-image: none !important; }
 
 /* focus that can be seen */
@@ -92,3 +99,12 @@ body[data-sd-bb]:not(.sd-bb-done):not(:has(> header)):not(:has(> nav)) { padding
 @keyframes sd-ph-kb { from { transform: scale(1.04) translateX(0); } to { transform: scale(1.1) translateX(-1.6%); } }
 @media print { .sd-ph { display: none !important; } }
 /* /sd-ph */
+
+/* Owner 2026-12-19: calmer type on phones — body text stays 16px, page titles 22px, section titles 19px.
+   Desktop and tablet keep their sizes. One rule here, in sd-bridge.css, saudia-ds.css and new-seo-pages.css. */
+@media (max-width:640px){
+  html body:not(.sd-none) h1:not(footer h1){font-size:22px!important;line-height:1.45!important}
+  html body:not(.sd-none) h2:not(footer h2):not(.text-lg):not(.text-base):not(.text-sm):not(.text-xs){font-size:19px!important;line-height:1.5!important}
+  html body:not(.sd-none) :is(h3.text-xl,h3.text-2xl,h3.text-3xl){font-size:17px!important}
+  html body:not(.sd-none) :is(.sd-lead,.sd-h1-en){font-size:16px!important}
+}

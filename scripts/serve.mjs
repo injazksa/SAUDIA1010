@@ -10,10 +10,15 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascr
 const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
 const redirects = new Map();
 for (const l of fs.readFileSync(path.join(PUB, '_redirects'), 'utf8').split(/\r?\n/)) { const m = l.trim().match(/^(\/[^\s*:]*)\s+(\/\S*|https?:\/\/\S+)\s+(30[12])!?$/); if (m && !redirects.has(dec(m[1]))) redirects.set(dec(m[1]), { to: m[2], status: +m[3] }); }
+const FUNCS = {};
+{ const dir = path.resolve(PUB, '..', '..', 'netlify', 'functions'); for (const f of (fs.existsSync(dir) ? fs.readdirSync(dir) : [])) { if (f.endsWith('.mjs')) FUNCS['/.netlify/functions/' + f.slice(0, -4)] = 'file://' + path.join(dir, f); } }
 const file = (p) => { const f = path.join(PUB, p); if (!f.startsWith(PUB)) return null; try { if (fs.statSync(f).isFile()) return f; } catch (e) {} return null; };
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x'); const p = dec(u.pathname);
-  if (/(^|\/)\./.test(p) && !p.startsWith('/.well-known/')) { res.writeHead(404); return res.end('Not found'); }
+  // Netlify functions at /.netlify/functions/<name>, so they can be tried locally (2026-12-21)
+  const fn = FUNCS[p];
+  if (fn) return import(fn).then((m) => m.default(new Request('http://localhost' + req.url))).then(async (r) => { res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); }).catch((e) => { res.writeHead(500); res.end(String(e)); });
+  if (/(^|\/)\./.test(p) && !p.startsWith('/.well-known/') && !FUNCS[p]) { res.writeHead(404); return res.end('Not found'); }
   const r = redirects.get(p); if (r && !file(p)) { res.writeHead(r.status, { Location: encodeURI(dec(r.to)) }); return res.end(); }
   const f = file(p.endsWith('/') ? p + 'index.html' : p) || file(p + '.html');
   if (!f) { res.writeHead(404, { 'Content-Type': TYPES['.html'] }); return res.end(fs.existsSync(path.join(PUB, '404.html')) ? fs.readFileSync(path.join(PUB, '404.html')) : 'Not found'); }

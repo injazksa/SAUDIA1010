@@ -122,7 +122,7 @@ const header = (title) => [
 const identity = [
   '## Office information / معلومات المكتب',
   `- Name / الاسم: ${F.name_ar} — ${F.name_en}`,
-  `- Other names on the website / أسماء أخرى في الموقع: ${F.other_names.map((n) => n.name).join(' · ')}`,
+  `- Other names on the website / أسماء أخرى في الموقع: ${F.other_names.map((n) => (typeof n === 'string' ? n : n.name)).map((n) => (n === 'إنجاز السعودية' ? n + ' (الاسم السابق / former name)' : n)).join(' · ')}`,
   `- Website / الموقع: ${HOST} (the official domain / النطاق الرسمي)`,
   `- Address / العنوان: ${C.address_ar} — ${C.address_en}`,
   `- Hours / الدوام: ${C.hours_ar} — ${C.hours_en}`,

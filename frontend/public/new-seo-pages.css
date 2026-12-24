@@ -6,14 +6,14 @@
   --sv-navy: #132238;
   --sv-navy-2: #1d3554;
   --sv-gold: #c69a4b;
-  --sv-gold-soft: #f4ead6;
+  --sv-gold-soft: #F7F1E4;
   --sv-ink: #1f2937;
   --sv-muted: #64748b;
   --sv-line: #e5e7eb;
   --sv-bg: #f7f8fa;
   --sv-success: #16815a;
   --sv-warning: #9a6500;
-  --sv-danger: #b83232;
+  --sv-danger: #C9A35E;
 }
 
 .sv-page-bg {
@@ -45,7 +45,7 @@
   background: rgba(255, 255, 255, .94);
   border-bottom: 1px solid rgba(19, 34, 56, .08);
   box-shadow: 0 5px 22px rgba(19, 34, 56, .06);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
 }
 
 .sv-header-inner,
@@ -402,7 +402,7 @@
   padding: 14px 16px;
   border-right: 4px solid var(--sv-gold);
   border-radius: 11px;
-  background: #fff9ed;
+  background: #FEFAF4;
   color: #6b4a11;
   font-size: 12px;
   line-height: 1.9;
@@ -910,7 +910,7 @@
   border-radius: 22px;
   background: rgba(255,255,255,.09);
   box-shadow: 0 18px 45px rgba(0,0,0,.14);
-  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
 }
 
 .sv-hero-panel h2 {
@@ -1213,7 +1213,7 @@
 .sv-field label{display:grid;gap:8px}
 .sv-input{width:100%;min-height:48px;border:1px solid var(--sv-line);border-radius:11px;background:#fff;color:var(--sv-ink);padding:11px 13px;font:inherit;font-size:15px;outline:none}
 .sv-input:focus{border-color:var(--sv-gold);box-shadow:0 0 0 3px rgba(198,154,75,.18)}
-.sv-critical-warning{display:grid;gap:8px;margin:22px 0;padding:18px 20px;border:2px solid var(--sv-danger);border-right-width:7px;border-radius:14px;background:#fff5f5;color:#6f1d1d;line-height:1.85}
+.sv-critical-warning{display:grid;gap:8px;margin:22px 0;padding:18px 20px;border:2px solid var(--sv-danger);border-right-width:7px;border-radius:14px;background:#F6F7FA;color:#1B2A41;line-height:1.85}
 .sv-critical-warning strong{font-size:clamp(18px,2vw,24px);font-weight:900}
 .sv-critical-warning span{font-size:clamp(15px,1.6vw,18px);font-weight:700}
 .sv-inline-note{padding:12px 14px;border-radius:10px;background:var(--sv-gold-soft);color:#5f4817;line-height:1.8;font-size:14px}
@@ -1346,7 +1346,7 @@
   padding: 5px 8px;
   border: 1px solid rgba(198, 154, 75, .7);
   border-radius: 9px;
-  background: #fffaf0;
+  background: #FEFBF5;
   white-space: nowrap;
   direction: ltr;
 }
@@ -2384,7 +2384,7 @@
 .sv-readiness-intro > .sv-eyebrow { margin-bottom: 10px; }
 .sv-readiness-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-top: 22px; }
 .sv-readiness-how .sv-process-card { min-width: 0; }
-.sv-readiness-stage { display: flex; align-items: center; gap: 11px; margin-top: 7px; padding: 12px 14px; border: 1px solid rgba(198,154,75,.35); border-radius: 12px; background: linear-gradient(90deg, #fffaf0, #fff); color: var(--sv-navy); }
+.sv-readiness-stage { display: flex; align-items: center; gap: 11px; margin-top: 7px; padding: 12px 14px; border: 1px solid rgba(198,154,75,.35); border-radius: 12px; background: linear-gradient(90deg, #FEFBF5, #fff); color: var(--sv-navy); }
 .sv-readiness-stage span { flex: 0 0 auto; padding: 6px 9px; border-radius: 8px; color: #fff; background: var(--sv-gold); font-size: 11px; font-weight: 800; }
 .sv-readiness-stage strong { font-size: 14px; line-height: 1.5; }
 .sv-readiness-page .sv-checker-form { margin-top: 18px; }
@@ -2401,7 +2401,7 @@
 .sv-result-card[data-state="danger"] { border-top-color: var(--sv-danger); }
 .sv-result-item.is-success .sv-readiness-status { color: #0c5b3c; background: #e7f7ef; }
 .sv-result-item.is-warning .sv-readiness-status { color: #765000; background: #fff3d5; }
-.sv-result-item.is-danger .sv-readiness-status { color: #8f2424; background: #ffe6e6; }
+.sv-result-item.is-danger .sv-readiness-status { color: #8A5A0A; background: #EEF1F6; }
 .sv-readiness-next { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--sv-line); }
 .sv-readiness-next h3 { margin: 0 0 13px; color: var(--sv-navy); font-size: 18px; }
 .sv-readiness-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -2419,7 +2419,7 @@
 .sv-is-english .sv-readiness-page .sv-print-sheet,
 .sv-is-english .sv-readiness-page .sv-print-sheet { direction: ltr; }
 .sv-is-english .sv-readiness-page .sv-result-item { border-inline-start: 1px solid var(--sv-line); border-left-width: 4px; border-right-width: 1px; }
-.sv-is-english .sv-readiness-page .sv-readiness-stage { background: linear-gradient(90deg, #fff, #fffaf0); }
+.sv-is-english .sv-readiness-page .sv-readiness-stage { background: linear-gradient(90deg, #fff, #FEFBF5); }
 
 @media (max-width: 900px) {
   .sv-readiness-how,
@@ -2494,7 +2494,7 @@
 .sv-stepper-item.is-active strong,
 .sv-stepper-item.is-complete strong { background: var(--sv-gold); }
 .sv-step-status { margin: 0; color: var(--sv-muted); font-size: 12px; font-weight: 800; line-height: 1.7; }
-.sv-step-error { margin: 8px 0 0; padding: 10px 12px; border: 1px solid #e9a6a6; border-radius: 10px; color: #7b2020; background: #fff4f4; font-size: 12px; font-weight: 700; line-height: 1.8; }
+.sv-step-error { margin: 8px 0 0; padding: 10px 12px; border: 1px solid #C9A35E; border-radius: 10px; color: #1B2A41; background: #F6F7FA; font-size: 12px; font-weight: 700; line-height: 1.8; }
 .sv-step-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 4px; }
 .sv-step-actions .sv-btn { min-width: 145px; }
 .sv-readiness-match { margin-top: 22px; padding: 18px; border: 1px solid var(--sv-line); border-top: 4px solid var(--sv-gold); border-radius: 14px; background: #fffdf8; }
@@ -2778,18 +2778,18 @@ body.sv-attestation-printing.sv-is-english #attestationPrintSheet {
      · the light gold #C9A35E stays as a FILL and as text on navy; on white/cream, gold TEXT is the design-system
        dark gold #8A5A0A (≥ 4.5:1) and gold ICONS are #9A7432 (≥ 3:1)
      · text on a gold fill is navy #1B2A41 (6.1:1) instead of white (2.4:1)
-     · WhatsApp buttons use WhatsApp's own dark green #075E54 (7.7:1 with white) instead of #25D366 (2.0:1)
+     · WhatsApp buttons use the office navy #1B2A41 (owner rule 2026-12-19: no green anywhere)
    Not touched: the print sheet (script.js opens its own window with its own styles), the page layout and sizes.
    ════════════════════════════════════════════════════════════════════════════════════════════════════════════ */
-:root { --cf-gold-text: #8A5A0A; --cf-gold-icon: #9A7432; --cf-navy: #1B2A41; --cf-wa: #075E54; --cf-wa-hover: #054C44; }
+:root { --cf-gold-text: #8A5A0A; --cf-gold-icon: #9A7432; --cf-navy: #1B2A41; --cf-wa: #1B2A41; --cf-wa-hover: #2C4061; }
 
 /* 1 · Tailwind gold text on light backgrounds (old-design pages) — kept light on dark sections */
 .text-gold, .group:hover .group-hover\:text-gold { color: var(--cf-gold-text) !important; }
-:is(.bg-navy, .bg-navy-dark, [class*="from-navy"], [class*="via-navy"], .bg-gray-900, .bg-black, .sd-dark, footer, .text-white) .text-gold:not([class*="bg-white"]):not([class*="bg-gray-"]) { color: #D4AF6A !important; }
+:is(.bg-navy, .bg-navy-dark, [class*="from-navy "], [class*="via-navy"], .bg-gray-900, .bg-black, .sd-dark, footer, .text-white) .text-gold:not([class*="bg-white"]):not([class*="bg-gray-"]) { color: #D4AF6A !important; }
 /* hover:text-gold is used mostly in the dark footers, where the light gold is right; it is darkened only on light cards/headers */
 :is(.bg-white, .bg-gray-50, .bg-gray-100, header:not([class*="bg-navy"])) .hover\:text-gold:hover { color: var(--cf-gold-text) !important; }
-:is(.bg-navy, .bg-navy-dark, [class*="from-navy"], footer) .hover\:text-gold:hover { color: #D4AF6A !important; }
-:is(.bg-navy, .bg-navy-dark, [class*="from-navy"], [class*="via-navy"], .sd-dark) .text-gold-light { color: #D9B570 !important; }
+:is(.bg-navy, .bg-navy-dark, [class*="from-navy "], footer) .hover\:text-gold:hover { color: #D4AF6A !important; }
+:is(.bg-navy, .bg-navy-dark, [class*="from-navy "], [class*="via-navy"], .sd-dark) .text-gold-light { color: #D9B570 !important; }
 
 /* 2 · White text on a gold fill → navy text (buttons, step numbers, gold cards) */
 :is(.bg-gold, [class*="from-gold"]).text-white,
@@ -2837,13 +2837,13 @@ body.sv-attestation-printing.sv-is-english #attestationPrintSheet {
 
 /* 6 · «اقرأ المزيد» button injected by core.js (gold fill): navy text in every state */
 .rm-btn, .rm-btn:hover, .rm-btn:focus-visible, .rm-btn .rm-btn-label, .rm-btn:hover .rm-btn-label, .rm-btn:hover .rm-btn-arrow { color: var(--cf-navy) !important; }
-:is(.bg-navy, [class*="from-navy"], .sd-dark) .rm-btn, :is(.bg-navy, [class*="from-navy"], .sd-dark) .rm-btn .rm-btn-label { color: #F6E9C9 !important; }
+:is(.bg-navy, [class*="from-navy "], .sd-dark) .rm-btn, :is(.bg-navy, [class*="from-navy "], .sd-dark) .rm-btn .rm-btn-label { color: #F8F0DD !important; }
 
 /* 7 · Placeholders: gray-400 (2.5:1) → gray-500 (4.8:1) */
 input::placeholder, textarea::placeholder { color: #6B7280; opacity: 1; }
 
 /* 7b · Old pages: grey footer text on navy, blue info cards */
-:is(.bg-navy, .bg-navy-dark, [class*="from-navy"], footer) :is(.text-gray-500, .text-gray-600) { color: #A3ADBD !important; }
+:is(.bg-navy, .bg-navy-dark, [class*="from-navy "], footer) :is(.text-gray-500, .text-gray-600) { color: #A3ADBD !important; }
 .bg-gradient-to-r.from-blue-500, .bg-gradient-to-br.from-blue-500 { background-image: linear-gradient(to right, #1E40AF, #1D4ED8) !important; }
 
 /* 8 · Calculator hint icon */
@@ -2858,7 +2858,7 @@ input::placeholder, textarea::placeholder { color: #6B7280; opacity: 1; }
 /* «from-navy/10» is a light tint, not a dark section: keep the dark gold there */
 :is([class*="from-navy/"], [class*="via-navy/"]) .text-gold:not([class*="bg-white"]):not([class*="bg-gray-"]) { color: var(--cf-gold-text) !important; }
 /* gold chips (bg-gold/10…/20) on navy heroes → light cream-gold text */
-:is(.bg-navy, .bg-navy-dark, [class*="from-navy"], .sd-dark) [class*="bg-gold/"].text-gold.text-gold { color: #E8CF9A !important; }
+:is(.bg-navy, .bg-navy-dark, [class*="from-navy "], .sd-dark) [class*="bg-gold/"].text-gold.text-gold { color: #E8CF9A !important; }
 /* white icons/text placed directly on a gold fill → navy */
 .bg-gold > .text-white, .bg-gold > i, [class*="from-gold"]:not([class*="from-gold/"]) > [class*="text-white"]:not([class*="bg-"]) { color: var(--cf-navy) !important; }
 /* «back home» button turns gold on hover (white text 2.4:1) → navy text on gold, in every page */
@@ -2878,3 +2878,12 @@ input::placeholder, textarea::placeholder { color: #6B7280; opacity: 1; }
 .saudi-visa-popup [style*="#999"] { color: #6B7280 !important; }
 .hover\:text-gold\/80:hover { color: #6E4808 !important; }
 /*! contrast-fixes:end */
+
+/* Owner 2026-12-19: calmer type on phones — body text stays 16px, page titles 22px, section titles 19px.
+   Desktop and tablet keep their sizes. One rule here, in sd-bridge.css, saudia-ds.css and new-seo-pages.css. */
+@media (max-width:640px){
+  html body:not(.sd-none) h1:not(footer h1){font-size:22px!important;line-height:1.45!important}
+  html body:not(.sd-none) h2:not(footer h2):not(.text-lg):not(.text-base):not(.text-sm):not(.text-xs){font-size:19px!important;line-height:1.5!important}
+  html body:not(.sd-none) :is(h3.text-xl,h3.text-2xl,h3.text-3xl){font-size:17px!important}
+  html body:not(.sd-none) :is(.sd-lead,.sd-h1-en){font-size:16px!important}
+}

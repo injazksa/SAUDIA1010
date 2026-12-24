@@ -29,7 +29,7 @@
  <meta name="googlebot" content="index, follow">
  <meta name="author" content="مكتب تأشيرات السعودية - إنجاز">
  <link rel="canonical" href="https://saudia-visa.com/">
-  <link rel="alternate" hreflang="ar-JO" href="https://saudia-visa.com/">
+  <link rel="alternate" hreflang="ar" href="https://saudia-visa.com/">
   <link rel="alternate" hreflang="en" href="https://saudia-visa.com/en/index.html">
   <link rel="alternate" hreflang="x-default" href="https://saudia-visa.com/">
  
@@ -48,32 +48,32 @@
  <meta property="og:site_name" content="Saudia Visa">
 	 <meta property="og:title" content="مكتب تأشيرات السعودية في الأردن المعتمد لدى السفارة | السعودية فيزا">
 	 <meta property="og:description" content="مكتب معتمد لدى السفارة السعودية في الأردن لإنجاز تأشيرات العمل وتفويضها، وتصديق الشهادات والوثائق، والاعتماد المهني. الدوار الأول، جبل عمّان.">
- <meta property="og:image" content="https://saudia-visa.com/images/og-cover.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
+ <meta property="og:image" content="https://saudia-visa.com/images/og/og-home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
  <meta property="og:locale" content="ar_JO">
  
  <!-- Twitter Card -->
  <meta name="twitter:card" content="summary_large_image">
 	 <meta name="twitter:title" content="مكتب تأشيرات السعودية في الأردن المعتمد لدى السفارة | السعودية فيزا">
 	 <meta name="twitter:description" content="مكتب معتمد لدى السفارة السعودية في الأردن لإنجاز تأشيرات العمل وتفويضها، وتصديق الشهادات والوثائق، والاعتماد المهني. الدوار الأول، جبل عمّان.">
- <meta name="twitter:image" content="https://saudia-visa.com/images/og-cover.png">
+ <meta name="twitter:image" content="https://saudia-visa.com/images/og/og-home.jpg">
  
  <!-- PWA Manifest -->
  <link rel="manifest" href="/manifest.json">
  <meta name="theme-color" content="#1B2A41">
  <meta name="apple-mobile-web-app-capable" content="yes">
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
- <meta name="apple-mobile-web-app-title" content="إنجاز السعودية">
+ <meta name="apple-mobile-web-app-title" content="السعودية فيزا">
  <meta name="mobile-web-app-capable" content="yes">
- <meta name="application-name" content="إنجاز السعودية">
+ <meta name="application-name" content="السعودية فيزا">
  <meta name="msapplication-TileColor" content="#1B2A41">
  
  <!-- Favicons - Updated with New Logo -->
  
  <!-- Fonts & Icons — with preload for faster LCP -->
- <link rel="preload" as="style" href="/vendor/fontawesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="/vendor/fontawesome/6.5.1/css/all.min.css"></noscript>
+ <!-- owner 2026-12-19 (speed): no Font Awesome here; core.js loads it only if an fa- icon appears -->
 
  <!-- Leaflet (Map) CSS — preloaded for instant map render -->
  
@@ -82,7 +82,9 @@
  <!-- Custom Styles -->
  
  <!-- ⚡ Performance: preload critical resources -->
- <link rel="preload" href="/images/home-hero-visa.webp" as="image" type="image/webp" fetchpriority="high">
+ <!-- owner 2026-12-19 (speed): phones get a 23 KB hero picture instead of 53 KB (it sits behind a dark layer) -->
+ <link rel="preload" href="/images/home-hero-visa-960.webp" as="image" type="image/webp" fetchpriority="high" media="(max-width: 640px)">
+ <link rel="preload" href="/images/home-hero-visa.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 641px)">
  <link rel="preload" href="/js/config-loader.js?v=20260820-ticker" as="script">
  
  <!-- ⚡ Performance Optimization Styles -->
@@ -156,14 +158,87 @@
       "name": "هل تقدمون خدمات لجميع المهن؟",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "نعم، نقدم خدمات تأشيرات العمل لـ1102 مهنة معتمدة في قاعدة بياناتنا. يمكنك البحث عن مهنتك والتعرف على الأوراق المطلوبة بالتفصيل."
+        "text": "نعم، نقدم خدمات تأشيرات العمل لأكثر من 2500 مهنة معتمدة في قاعدة بياناتنا. يمكنك البحث عن مهنتك والتعرف على الأوراق المطلوبة بالتفصيل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تصدرون تأشيرة العمل السعودية للسوريين؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، حاليًا للمهن الجامعية مع خبرة لا تقل عن سنتين ولمهن المستثمرين. التفاصيل والتكلفة والمدة في صفحة تأشيرة العمل للسوريين."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما هو الاعتماد المهني السعودي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "برنامج سعودي للتأكد من مؤهلات العامل الوافد ومهاراته حسب مهنته، ويشمل التحقق المهني (QVP) للمهن الجامعية والفحص المهني (SVP) للمهن المهارية. نساعدك في تجهيز الملف وحجز الموعد، والنتيجة للجهة الرسمية. التفاصيل في صفحة الاعتماد المهني."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما هي منصة مصادقة؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "منصة سعودية (mosadaqa.sa) لتوثيق الشهادات التعليمية لغير السعوديين، وتظهر في أوراق بعض المهن مثل المهندسين. نرفع الطلب عنك ونتابع النتيجة. انظر تصديق الشهادات الجامعية."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما هي منصة وافد للفحص الطبي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "المنصة الرسمية لحجز موعد الفحص الطبي لتأشيرة العمل (جامكا سابقًا). يحدد النظام بشكل عشوائي أحد المراكز الطبية المعتمدة في عمّان أو الأردن، وتكلفة الفحص 160 دينارًا ورسوم موعد وافد 15 دينارًا. انظر صفحة فحص وافد."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كم سعر فيزا السعودية للأردنيين؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "رسوم المكتب لتأشيرة العمل من 150 إلى 500 دينار حسب فئة المهنة، ولتأشيرة الزيارة من 120 إلى 140 دينارًا، دون الرسوم الحكومية. احسب تقديرك من حاسبة الرسوم."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ما هي المكاتب المعتمدة لدى السفارة السعودية في الأردن؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "مكتبنا من مكاتب التأشيرات المعتمدة لدى السفارة السعودية في الأردن: مكتب تأشيرات السعودية في الأردن («السعودية فيزا») مكتب معتمد لدى السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن وتصديق الشهادات والوثائق الرسمية. عنواننا في عمّان، جبل عمّان، الدوار الأول، وللتواصل 0789881009."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل يمكن تفويض مكتبكم لتأشيرة العمل؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم. مكتب تأشيرات السعودية في الأردن («السعودية فيزا») مكتب معتمد لدى السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن وتصديق الشهادات والوثائق الرسمية. تُصدر الشركة أو صاحب العمل في السعودية التفويض الإلكتروني لمكتبنا عبر منصة التأشيرات، ونزوّدك ببيانات المكتب اللازمة، ثم نتابع إنجاز التأشيرة. الخطوات في صفحة تفويض تأشيرة العمل."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "كم مدة تصديق الشهادة الجامعية للسعودية؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "عادة من 10 إلى 14 يومًا، والمدة تعتمد على رد الجامعة: منصة «مصادقة» تتواصل مع الجامعة التي أصدرت الشهادة، وبعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة). بعدها يُستكمل تصديق السفارة السعودية في عمّان لمن تنطبق عليه شروطه."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "هل تنجزون تأشيرات العمل السعودية للسوريين؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "نعم، وصدرت عن طريقنا تأشيرات عمل لسوريين. المتاح حاليًا للمهن الجامعية مع خبرة لا تقل عن سنتين ولمهن المستثمرين. التفاصيل والتكلفة والمدة في صفحة تأشيرة العمل للسوريين."
       }
     }
   ]
 }
 </script>
     <!-- Tailwind (compiled, loaded last so utilities win cascade) -->
-    <link rel="stylesheet" href="/css/tailwind.min.css">
+    <!-- owner 2026-12-19 (speed): the home page does not use Tailwind (101 KB, render-blocking); only these base rules of it are needed -->
+    <style>img,svg,video,canvas,iframe{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}button,input,select,textarea{font:inherit;color:inherit;margin:0;padding:0;line-height:inherit;letter-spacing:inherit}button{background-color:transparent;background-image:none;cursor:pointer}small{font-size:80%}.rm-btn-label{color:#1B2A41}.text-sm{font-size:.875rem;line-height:1.25rem}.font-medium{font-weight:500}.whitespace-nowrap{white-space:nowrap}.text-white{color:#fff}.text-gold{color:#C9A35E}.bg-gray-50{background-color:#F9FAFB}.text-slate-900{color:#0F172A}.font-arabic{font-family:Alexandria,Tajawal,sans-serif}.sd-hero-img picture{display:contents}</style>
 
 <!-- 🔗 Site Navigation Schema — يساعد جوجل على إظهار الروابط الفرعية (Sitelinks) -->
 <script type="application/ld+json">
@@ -182,199 +257,238 @@
 }
 </script>
 <link rel="preload" href="/fonts/notokufiarabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/notokufiarabic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/notonaskharabic-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/fonts.css?v=20261029">
-<link rel="stylesheet" href="/css/saudia-ds.css?v=20261029">
+<link rel="stylesheet" href="/css/saudia-ds.css?v=20261224b">
 <!-- site-schema (static, 2026-11-04) -->
 <script type="application/ld+json" data-site-schema="true">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Organization",
-   "@id": "https://saudia-visa.com/#organization",
-   "name": "Saudia Visa",
-   "alternateName": [
-    "السعودية فيزا",
-    "Saudia Visa Services Office – Jordan",
-    "مكتب تأشيرات السعودية في الأردن",
-    "Saudia Visa Jordan",
-    "إنجاز السعودية",
-    "مكتب تأشيرات السعودية المعتمد",
-    "Saudi Visa Services Office in Jordan"
-   ],
-   "url": "https://saudia-visa.com/",
-   "logo": {
-    "@type": "ImageObject",
-    "url": "https://saudia-visa.com/icons/logo-512.png",
-    "width": 512,
-    "height": 512
-   },
-   "description": "مكتب في عمّان، الأردن، معتمد من السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن، مع خدمات التصديقات والاعتماد المهني. لا يوفر عقود عمل ولا وظائف، والقرار النهائي للجهات الرسمية.",
-   "foundingDate": "2014",
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "الدوار الأول - جبل عمان",
-    "addressLocality": "عمان",
-    "addressRegion": "عمان",
-    "postalCode": "11110",
-    "addressCountry": "JO"
-   },
-   "areaServed": {
-    "@type": "Country",
-    "name": "Jordan"
-   },
-   "sameAs": [
-    "https://www.facebook.com/Saudiavisajo"
-   ],
-   "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+962789881009",
-    "email": "Visa@saudia-visa.com",
-    "contactType": "customer service",
-    "availableLanguage": [
-     "ar",
-     "en"
-    ],
-    "hoursAvailable": {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Sunday",
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday"
-     ],
-     "opens": "09:00",
-     "closes": "16:00"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://saudia-visa.com/#organization",
+      "name": "Saudia Visa – السعودية فيزا",
+      "alternateName": [
+        "السعودية فيزا",
+        "Saudia Visa Services Office – Jordan",
+        "مكتب تأشيرات السعودية في الأردن",
+        "Saudia Visa Jordan",
+        "إنجاز السعودية",
+        "مكتب تأشيرات السعودية المعتمد",
+        "Saudi Visa Services Office in Jordan"
+      ],
+      "url": "https://saudia-visa.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://saudia-visa.com/icons/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "مكتب في عمّان، الأردن، معتمد من السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن، مع خدمات التصديقات والاعتماد المهني. والقرار النهائي للجهات الرسمية.",
+      "foundingDate": "2014",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "الدوار الأول - جبل عمان",
+        "addressLocality": "عمان",
+        "addressRegion": "عمان",
+        "postalCode": "11110",
+        "addressCountry": "JO"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Jordan"
+        },
+        {
+          "@type": "Country",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/Saudiavisajo"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+962789881009",
+        "email": "Visa@saudia-visa.com",
+        "contactType": "customer service",
+        "availableLanguage": [
+          "ar",
+          "en"
+        ],
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday",
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "09:00",
+          "closes": "16:00"
+        }
+      },
+      "knowsAbout": [
+        "تأشيرة العمل السعودية",
+        "تفويض تأشيرة العمل",
+        "الاعتماد المهني السعودي (QVP)",
+        "الفحص المهني (SVP)",
+        "منصة مصادقة",
+        "تصديق الشهادات الجامعية",
+        "تصديق الوثائق من السفارة السعودية",
+        "منصة وافد والفحص الطبي",
+        "تأشيرة العمل السعودية للسوريين",
+        "Saudi work visa",
+        "Saudi Embassy document attestation"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://saudia-visa.com/#website",
+      "url": "https://saudia-visa.com/",
+      "name": "Saudia Visa",
+      "alternateName": [
+        "السعودية فيزا",
+        "مكتب تأشيرات السعودية في الأردن",
+        "saudia-visa.com"
+      ],
+      "inLanguage": "ar-JO",
+      "publisher": {
+        "@id": "https://saudia-visa.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://saudia-visa.com/#business",
+      "name": "Saudia Visa – السعودية فيزا",
+      "alternateName": [
+        "مكتب تأشيرات السعودية في الأردن",
+        "Saudia Visa Services Office – Jordan",
+        "Saudia Visa Jordan",
+        "إنجاز السعودية"
+      ],
+      "url": "https://saudia-visa.com/",
+      "logo": "https://saudia-visa.com/icons/logo-512.png",
+      "image": "https://saudia-visa.com/images/og-cover.png",
+      "description": "خدمات تأشيرات العمل السعودية والتصديقات والاعتماد المهني من الأردن.",
+      "telephone": "+962789881009",
+      "email": "Visa@saudia-visa.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "الدوار الأول - جبل عمان",
+        "addressLocality": "عمان",
+        "addressRegion": "عمان",
+        "postalCode": "11110",
+        "addressCountry": "JO"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.9507,
+        "longitude": 35.923
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "09:00",
+        "closes": "16:00"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Jordan"
+        },
+        {
+          "@type": "Country",
+          "name": "Saudi Arabia"
+        }
+      ],
+      "parentOrganization": {
+        "@id": "https://saudia-visa.com/#organization"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "خدمات المكتب",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "تأشيرات العمل السعودية",
+              "url": "https://saudia-visa.com/work-visa.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "تفويض تأشيرة العمل",
+              "url": "https://saudia-visa.com/saudi-work-visa-authorization.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "تصديق الشهادات",
+              "url": "https://saudia-visa.com/certificates.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "الاعتماد المهني",
+              "url": "https://saudia-visa.com/saudi-qvp-professional-accreditation/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "خدمات الشركات",
+              "url": "https://saudia-visa.com/corporate.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "إنجاز المعاملات والوثائق من الأردن عن بُعد",
+              "url": "https://saudia-visa.com/remote-document-services-jordan/"
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/Saudiavisajo"
+      ],
+      "knowsAbout": [
+        "تأشيرة العمل السعودية",
+        "تفويض تأشيرة العمل",
+        "الاعتماد المهني السعودي (QVP)",
+        "الفحص المهني (SVP)",
+        "منصة مصادقة",
+        "تصديق الشهادات الجامعية",
+        "تصديق الوثائق من السفارة السعودية",
+        "منصة وافد والفحص الطبي",
+        "تأشيرة العمل السعودية للسوريين",
+        "Saudi work visa",
+        "Saudi Embassy document attestation"
+      ]
     }
-   }
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://saudia-visa.com/#website",
-   "url": "https://saudia-visa.com/",
-   "name": "Saudia Visa",
-   "alternateName": [
-    "السعودية فيزا",
-    "مكتب تأشيرات السعودية في الأردن",
-    "saudia-visa.com"
-   ],
-   "inLanguage": "ar-JO",
-   "publisher": {
-    "@id": "https://saudia-visa.com/#organization"
-   }
-  },
-  {
-   "@type": [
-    "ProfessionalService",
-    "LocalBusiness"
-   ],
-   "@id": "https://saudia-visa.com/#business",
-   "name": "Saudia Visa – السعودية فيزا",
-   "alternateName": [
-    "مكتب تأشيرات السعودية في الأردن",
-    "Saudia Visa Services Office – Jordan",
-    "Saudia Visa Jordan",
-    "إنجاز السعودية"
-   ],
-   "url": "https://saudia-visa.com/",
-   "logo": "https://saudia-visa.com/icons/logo-512.png",
-   "image": "https://saudia-visa.com/images/og-cover.png",
-   "description": "خدمات تأشيرات العمل السعودية والتصديقات والاعتماد المهني من الأردن.",
-   "telephone": "+962789881009",
-   "email": "Visa@saudia-visa.com",
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "الدوار الأول - جبل عمان",
-    "addressLocality": "عمان",
-    "addressRegion": "عمان",
-    "postalCode": "11110",
-    "addressCountry": "JO"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 31.9507,
-    "longitude": 35.923
-   },
-   "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-     "Sunday",
-     "Monday",
-     "Tuesday",
-     "Wednesday",
-     "Thursday"
-    ],
-    "opens": "09:00",
-    "closes": "16:00"
-   },
-   "areaServed": {
-    "@type": "Country",
-    "name": "Jordan"
-   },
-   "parentOrganization": {
-    "@id": "https://saudia-visa.com/#organization"
-   },
-   "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "خدمات المكتب",
-    "itemListElement": [
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "تأشيرات العمل السعودية",
-       "url": "https://saudia-visa.com/work-visa.html"
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "تفويض تأشيرة العمل",
-       "url": "https://saudia-visa.com/saudi-work-visa-authorization.html"
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "تصديق الشهادات",
-       "url": "https://saudia-visa.com/certificates.html"
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "الاعتماد المهني",
-       "url": "https://saudia-visa.com/saudi-qvp-professional-accreditation/"
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "خدمات الشركات",
-       "url": "https://saudia-visa.com/corporate.html"
-      }
-     },
-     {
-      "@type": "Offer",
-      "itemOffered": {
-       "@type": "Service",
-       "name": "إنجاز المعاملات والوثائق من الأردن عن بُعد",
-       "url": "https://saudia-visa.com/remote-document-services-jordan/"
-      }
-     }
-    ]
-   },
-   "sameAs": [
-    "https://www.facebook.com/Saudiavisajo"
-   ]
-  }
- ]
+  ]
 }
 </script>
 <!-- /site-schema -->
@@ -386,12 +500,12 @@
     <a class="sd-brand" href="/"><img src="/icons/logo-192.png" alt="مكتب تأشيرات السعودية" width="42" height="42"><b>مكتب تأشيرات السعودية في الأردن</b></a>
     <nav class="sd-nav" aria-label="روابط الموقع الأساسية">
       <a href="#home" data-testid="nav-home" aria-current="page">الرئيسية</a>
-      <a href="start-here.html">ابدأ من هنا</a>
+      <a href="saudi-visa-documents-tracker.html">مسار أوراقي</a>
       <a href="professions.html" data-testid="nav-professions">المهن والأوراق</a>
       <a href="saudi-work-visa-eligibility.html" data-testid="nav-eligibility">الأهلية</a>
       <a href="calculator.html">حاسبة الرسوم</a>
-      <a href="corporate.html" data-testid="nav-corporate">للشركات وB2B</a>
-      <a href="about.html" data-testid="nav-about">من نحن</a>
+      <a href="corporate.html" data-testid="nav-corporate">للشركات و<bdi>B2B</bdi></a>
+      <a href="#services">خدماتنا</a>
     </nav>
     <a class="sd-btn sd-btn-primary sd-btn-sm sd-header-cta" href="#contact" data-testid="nav-contact-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>تواصل معنا</a>
     <button class="sd-menu-btn" type="button" id="sd-menu-btn" data-testid="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sd-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -411,6 +525,7 @@
     <a href="saudi-work-visa-authorization.html">تفويض تأشيرة العمل</a>
     <a href="certificates.html">تصديق الشهادات</a>
     <a href="/saudi-consular-services-jordan/">الخدمات القنصلية السعودية</a>
+    <a href="/saudi-svp-exam-practice/">امتحان SVP التجريبي</a>
     <a href="calculator.html">حاسبة الرسوم</a>
     <a href="saudi-work-visa-eligibility.html">تحقق من الأهلية</a>
     <a href="saudi-visa-inquiry-print.html">الاستعلام والطباعة</a>
@@ -456,30 +571,150 @@
 
 <!-- Hero (phone first): who we are + ONE main action (profession search) + three paths -->
 <section id="home" class="sd-hero sd-hero-v2 sd-dark">
-  <div class="sd-hero-img" aria-hidden="true"><img src="/images/home-hero-visa.webp" alt="جواز سفر سعودي مع ختم التأشيرة" loading="eager" fetchpriority="high" width="1280" height="896"></div>
+  <div class="sd-hero-img" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset="/images/home-hero-visa-960.webp" type="image/webp"><img src="/images/home-hero-visa.webp" alt="جواز سفر سعودي مع ختم التأشيرة" loading="eager" fetchpriority="high" width="1280" height="896"></picture></div>
   <div class="sd-wrap">
     <div class="sd-hero-main">
       <span class="sd-chip sd-intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>مكتب معتمد لدى السفارة السعودية في الأردن</span>
       <h1 class="sd-intro">مكتب <span class="sd-hl">تأشيرات السعودية</span><br>في الأردن</h1>
-      <p class="sd-lead"><strong>المركز المعتمد من السفارة السعودية</strong> لغايات التفويض وإنجاز <strong>تأشيرات العمل لجميع المهن</strong>. خدمات التصديقات والاعتماد المهني مع مراجعة دقيقة</p>
+      <p class="sd-lead"><strong>المركز المعتمد من السفارة السعودية</strong> لغايات التفويض وإنجاز <strong>تأشيرات العمل لجميع المهن</strong>. <span class="sd-lead-more">خدمات التصديقات والاعتماد المهني مع مراجعة دقيقة</span></p>
 
       <form class="sd-search" id="sd-home-search" action="professions.html" method="get" role="search">
         <label for="sd-q">ما مهنتك؟ اكتب الاسم كما في التأشيرة أو رمز المهنة</label>
         <div class="sd-search-row">
-          <input class="sd-input" id="sd-q" name="search" type="search" inputmode="search" autocomplete="off" placeholder="مثال: محاسب، كهربائي، سائق خاص، 241101">
+          <input class="sd-input" id="sd-q" name="search" type="search" inputmode="search" autocomplete="off" placeholder="مثال: محاسب، كهربائي، 241101">
           <button class="sd-btn sd-btn-gold" type="submit" aria-label="ابحث عن المهنة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>ابحث</span></button>
         </div>
       </form>
+      <!-- V4: the office assistant inside the hero (opens the same local assistant; nothing is sent anywhere) -->
+      <aside class="sd-v4-ask" aria-labelledby="sd-v4-ask-h">
+        <div class="sd-v4-ask-hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 10h6M9 13.5h4"/></svg></span><span><b id="sd-v4-ask-h">اسأل مساعد <span dir="ltr">Saudia Visa</span><i> · بيجاوبك فورًا</i></b><small>يجاوبك فورًا بالعربي أو English</small></span></div>
+        <p class="sd-v4-ask-p">اسأل عن أوراق مهنتك، الرسوم، التفويض أو التصديق، ويجاوبك من معلومات المنصة.</p>
+        <div class="sd-v4-ask-q">
+          <button type="button" data-ask="شو أوراق مهنة محاسب؟">شو أوراق مهنة محاسب؟</button>
+          <button type="button" data-ask="كم تكلفة تأشيرة العمل؟">كم تكلفة تأشيرة العمل؟</button>
+          <button type="button" data-ask="كيف أفوّض المكتب على تأشيرتي؟">كيف أفوّض المكتب على تأشيرتي؟</button>
+        </div>
+        <form class="sd-v4-ask-f" data-ask-form>
+          <label class="sr-only" for="sd-v4-ask-i">اكتب سؤالك للمساعد</label>
+          <input id="sd-v4-ask-i" type="text" autocomplete="off" placeholder="اسأل المساعد: أوراق، رسوم، تفويض…" enterkeyhint="send">
+          <button type="submit" aria-label="إرسال السؤال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+        </form>
+      </aside>
+      <!-- owner 2026-12-19: first screen = search, then the three quickest next steps, a direct WhatsApp line and the trust facts -->
+      <nav class="sd-quick" aria-label="خطوات سريعة">
+        <a href="saudi-work-visa-authorization.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg><span><b>عندك تأشيرة؟</b><small>فوّضنا</small></span></a>
+        <a href="professions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span><b>أوراق مهنتي</b><small>بالترتيب</small></span></a>
+        <a href="calculator.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/></svg><span><b>احسب التكلفة</b><small>تقديرية</small></span></a> <a href="/saudi-professional-accreditation-check/#pc-tool" data-track="home-quick-pacc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m8.5 11 1.8 1.8 3.3-3.3"/></svg><span><b>اعتمادك المهني</b><small>افحص مهنتك</small></span></a>
+      </nav>
+      <a class="sd-hero-wa" href="https://wa.me/962789881009?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9%20%D8%B9%D9%85%D9%84%20%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9" target="_blank" rel="noopener" data-track="home-hero-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c.3 1.6 1.9 3.6 3.6 4.3l1.3-1.1 2 1-.4 1.6c-3 .4-7-3.2-7-6.3l1.5-.6 1 1.9z"/></svg><span><b>احكي معنا على واتساب</b><small>نراجع حالتك ونرد عليك خلال الدوام</small></span></a>
+      <ul class="sd-hero-trust" aria-label="لماذا نحن">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg>معتمد لدى السفارة السعودية</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>جبل عمّان، الدوار الأول</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span><b class="sd-num" data-count>1250+</b> عميل راضٍ</span></li>
+      </ul>
     </div>
 
-    <nav class="sd-paths" aria-label="اختر مسارك">
+  </div>
+</section>
+<!-- V4: the six shortcuts, straight after the search -->
+<section class="sd-v4-short" aria-label="اختصارات">
+  <div class="sd-wrap">
+    <div class="sdj-more sd-v4-grid">
+      <a class="sdj-chip" href="corporate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01"/></svg>خدمات الشركات</a>
+      <a class="sdj-chip" href="en/saudi-visa-processing-partner-jordan.html" lang="en" dir="ltr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>For employers</a>
+      <a class="sdj-chip" href="saudi-investor-visa-jordan/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>المستثمرون ورجال الأعمال</a>
+      <a class="sdj-chip" href="saudi-qvp-professional-accreditation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 15v6l-2-1-2 1M12 15l2 1 2-1"/></svg>الاعتماد المهني QVP / SVP</a>
+      <a class="sdj-chip sdj-chip-soft" href="certificates.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h5"/></svg>تصديق الشهادات</a>
+      <a class="sdj-chip sdj-chip-soft" href="saudi-visa-inquiry-print.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 13h10v8H7z"/></svg>استعلام وطباعة التأشيرة</a>
+    </div>
+  </div>
+</section>
+<!-- V4: individuals / companies / English -->
+<section class="sd-section sd-v4-acc" aria-labelledby="sd-v4-acc-h">
+  <div class="sd-wrap">
+    <div class="sd-head">
+      <span class="sd-eyebrow">الاعتماد المهني</span>
+      <h2 id="sd-v4-acc-h">اعرف ما تحتاجه مهنتك قبل البدء</h2>
+    </div>
+    <div class="sd-v4-acc-grid">
+      <a class="sd-v4-acc-card" href="/saudi-professional-accreditation-check/" data-track="home-v4-pacc">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11l2 2 4-4"/></svg></span>
+        <b>افحص مهنتك في الاعتماد المهني</b>
+        <small>هل تحتاج التحقق المهني QVP أم الفحص المهني SVP؟ النتيجة حسب دولة إقامتك.</small>
+        <em>افحص الآن</em>
+      </a>
+      <a class="sd-v4-acc-card gold" href="/saudi-svp-exam-practice/" data-track="home-v4-svp">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16l1.5 1.5L12 15"/></svg></span>
+        <b>امتحان الفحص المهني SVP التجريبي</b>
+        <small>تدريب تقريبي على أسئلة متوقعة لمهنتك قبل الامتحان الحقيقي، مع التصحيح وشرح كل جواب.</small>
+        <em>ابدأ الامتحان التجريبي</em>
+      </a>
+    </div>
+    <a class="sd-more" href="/saudi-qvp-professional-accreditation/">دليل الاعتماد المهني QVP / SVP</a>
+  </div>
+</section>
+<section class="sd-v4-aud" aria-label="اختر مسارك">
+  <div class="sd-wrap">
+    <nav class="sd-paths sd-paths-light" aria-label="اختر مسارك">
       <a class="sd-path" href="#start"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>للأفراد</b><small>أوراق مهنتك، والأهلية، وتجهيز الملف</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
       <a class="sd-path" href="corporate.html"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg></span><span><b>للشركات وأصحاب العمل</b><small>تأشيرات الموظفين والتفويض والتصديقات</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-path" href="saudi-investor-visa-jordan/"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>للمستثمرين ورجال الأعمال</b><small>مدير عام · رئيس تنفيذي · رئيس مجلس إدارة</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
       <a class="sd-path" href="en/saudi-visa-processing-partner-jordan.html" lang="en" dir="ltr"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>For employers · English</b><small>Saudi work visa processing in Jordan</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
     </nav>
   </div>
 </section>
+<!-- sdj:start  مسار الإنجاز الموصول (عينة 2026-12-19) -->
+<section class="sdj" aria-labelledby="sdj-h">
+  <div class="sd-wrap">
+    <div class="sdj-head">
+      <span class="sdj-eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 6l6 6-6 6"/></svg>مسار واحد من المهنة إلى التفويض</span>
+      <h2 id="sdj-h">أنجز معاملتك في 4 خطوات مترابطة</h2>
+      <p class="sd-upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>آخر مراجعة للمعلومات والأسعار: <time datetime="2026-12-19">19 ديسمبر 2026</time></span></p>
+      <p class="sdj-sub">ابدأ باسم مهنتك، واعرف أوراقك وتكلفتك، وابدأ التفويض — كل خطوة تسلّمك للتي بعدها دون أن تعيد إدخال بياناتك.</p>
+    </div>
 
+    <ol class="sdj-track">
+      <li class="sdj-step">
+        <a href="professions.html">
+          <span class="sdj-n">1</span>
+          <span class="sdj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <b>ابحث عن مهنتك</b>
+          <small>اكتب اسم المهنة أو رمزها، وتظهر لك أوراقها المعتمدة.</small>
+          <em>ابحث الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></em>
+        </a>
+      </li>
+      <li class="sdj-step">
+        <a href="saudi-visa-documents-tracker.html">
+          <span class="sdj-n">2</span>
+          <span class="sdj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L20 6"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9"/></svg></span>
+          <b>أوراق مهنتك</b>
+          <small>القائمة الكاملة وترتيب الأختام، مع الحفظ PDF أو الطباعة.</small>
+          <em>افتح مسار أوراقي <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></em>
+        </a>
+      </li>
+      <li class="sdj-step">
+        <a href="calculator.html">
+          <span class="sdj-n">3</span>
+          <span class="sdj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></svg></span>
+          <b>قدّر التكلفة</b>
+          <small>تقدير يفصل رسوم الجهات الرسمية عن أتعاب المكتب.</small>
+          <em>افتح الحاسبة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></em>
+        </a>
+      </li>
+      <li class="sdj-step sdj-last">
+        <a href="saudi-work-visa-authorization.html">
+          <span class="sdj-n">4</span>
+          <span class="sdj-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v4h4"/></svg></span>
+          <b>ابدأ التفويض</b>
+          <small>فوّض المكتب وأنجز معاملتك من عمّان خطوة بخطوة.</small>
+          <em>ابدأ الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></em>
+        </a>
+      </li>
+    </ol>
+
+  </div>
+</section>
+<!-- sdj:end -->
 <!-- Start here: the tasks that used to crowd the hero, now one step down -->
 <section id="start" class="sd-section sd-start" aria-labelledby="sd-start-h">
   <div class="sd-wrap">
@@ -492,6 +727,7 @@
         <a class="sd-task" href="saudi-work-visa-eligibility.html"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>أريد تأشيرة عمل سعودية</b><small>تحقق من الجنسية والإقامة والعمر والمؤهل والمهنة والخبرة والاعتماد المهني.</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
         <a class="sd-task" href="saudi-work-visa-file-readiness.html"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><b>أريد مراجعة جاهزية ملف العمل</b><small>رتّب حالة الإقامة والمهنة والمؤهل والخبرة والعقد والتصديق وفحص وافد في نتيجة قصيرة قابلة للطباعة والحفظ PDF.</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
         <a class="sd-task" href="professions.html"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span><b>أريد معرفة أوراق مهنتي</b><small>ابحث عن المهنة لمعرفة المؤهل والخبرة والاعتماد والأوراق المرتبطة بها.</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+        <a class="sd-task" href="saudi-professional-accreditation-check/" data-track="home-pacc-check"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><span><b>أريد فحص مهنتي في الاعتماد المهني</b><small>هل تحتاج التحقق المهني QVP أو الفحص المهني SVP حسب دولة إقامتك</small></span></a>
         <a class="sd-task" href="saudi-work-visa-authorization.html"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v4h4"/></svg></span><span><b>لدي تأشيرة عمل وأريد إكمال الإجراءات</b><small>خطوات تفويض المكتب واستكمال المعاملة من عمّان.</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
         <a class="sd-task" href="calculator.html"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><span><b>حاسبة رسوم التأشيرات</b><small>تقدير أولي للتكلفة قبل البدء بالمعاملة.</small></span><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
       </nav>
@@ -517,18 +753,43 @@
     </div>
     <div class="sd-row sd-small sd-start-links" aria-label="مسارات سريعة">
       <a href="saudi-visa-inquiry-print.html" aria-label="اضغط هنا للاستعلام عن التأشيرة وطباعتها"><span>الاستعلام عن التأشيرة وطباعتها</span> <small>اضغط هنا ←</small></a>
+      <a href="saudi-professional-accreditation-check/" aria-label="اضغط هنا لفحص مهنتك في الاعتماد المهني"><span>افحص مهنتك في الاعتماد المهني</span> <small>QVP / SVP ←</small></a>
       <a href="corporate.html" aria-label="اضغط هنا لخدمات الشركات والوكالات"><span>للشركات والوكالات</span> <small>اضغط هنا للشراكات ←</small></a>
       <a href="en/index.html" lang="en" dir="ltr" aria-label="Open English Services"><span>English Services</span> <small>Open page ↗</small></a>
     </div>
 
-    <div class="sd-stats sd-stats-light">
-      <div><b class="sd-num">1102</b><span>مهنة معتمدة</span></div>
-      <div><b class="sd-num">1250+</b><span>عميل راضٍ</span></div>
+  </div>
+</section>
+<!-- V4: professional accreditation, right after «مسار أوراقي» -->
+
+<!-- Services -->
+<section id="services" class="sd-section sd-services">
+  <div class="sd-wrap">
+    <div class="sd-head">
+      <span class="sd-eyebrow">خدماتنا المتميزة</span>
+      <h2>ماذا نقدم لك؟</h2>
+      <p class="sd-lead">نقدم مجموعة شاملة من خدمات التأشيرات السعودية بأعلى معايير الجودة والدقة</p>
+    </div>
+    <div class="sd-grid sd-g4 sd-services-grid">
+      <a class="sd-card sd-card-link" href="work-visa.html" data-no-instant data-testid="service-link-work-visa"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>تأشيرة العمل السعودية</h3><p>نساعدك في كافة إجراءات تأشيرات العمل للمملكة العربية السعودية لجميع المهن وتجهيز ملفات السفارة بدقة تامة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link sd-card-feature" href="saudi-work-visa-authorization.html" data-testid="service-link-authorization"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v4h4"/></svg></span><h3>تفويض تأشيرة العمل السعودية</h3><p>لديك تأشيرة عمل أو عقد عمل سعودي؟ نوضح لك خطوات التفويض الإلكتروني للمكتب، ونحدد الأوراق المطلوبة حسب مهنتك.</p><span class="sd-more">اعرف خطوات التفويض<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="certificates.html" data-testid="service-link-certificates"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5z"/><path d="M4 21h16"/></svg></span><h3>تصديق الشهادات والوثائق</h3><p>تصديق جميع أنواع الشهادات الجامعية والوثائق الرسمية من الخارجية الأردنية والسفارة السعودية.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="/saudi-university-certificate-attestation/" data-testid="service-link-university-attestation"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>تصديق الشهادات الجامعية</h3><p>مسار أختام الشهادة الجامعية الأردنية والصادرة من الخارج، وطلب «مصادقة» ومتابعة نتيجته، وتصديق السفارة السعودية.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="/saudi-consular-services-jordan/" data-testid="service-link-consular"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg></span><h3>الخدمات القنصلية السعودية</h3><p>كل المعاملات التي نتابعها لك لدى السفارة السعودية في عمّان: التأشيرات، والتصديقات، والوثائق المدنية والشرعية، والاعتماد المهني.</p><span class="sd-more">تصفح الخدمات<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="/saudi-qvp-professional-accreditation/" data-testid="service-link-professional"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><h3>الاعتماد المهني (التحقق المهني – QVP)</h3><p>إجراءات التحقق المهني (QVP) للمهن والشركات مع مراجعة المتطلبات والمستندات بحسب كل معاملة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="saudi-council-of-engineers-registration.html" data-testid="service-link-engineers"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg></span><h3>الهيئة السعودية للمهندسين</h3><p>مراجعة الشهادة الهندسية وأوراقك، والتوجيه بشأن مصادقة الشهادة، والمساعدة في التسجيل لدى الهيئة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="professions.html" data-testid="service-link-professions"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>المهن والأوراق المطلوبة</h3><p>ابحث عن مهنتك من بين أكثر من 2500 مهنة معتمدة واعرف الأوراق المطلوبة لكل مهنة مع إمكانية الطباعة والتنزيل.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="saudi-visa-documents-tracker.html" data-testid="service-link-masar"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 17V9a4 4 0 0 1 4-4h6M18 7v8a4 4 0 0 1-4 4H8"/></svg></span><h3>مسار أوراقي</h3><p>اختر مهنتك، واعرف نوع كل ورقة وترتيب أختامها، وتابع ما جهّزته ثم اطبع القائمة أو احفظها PDF.</p><span class="sd-more">افتح مسار أوراقي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="calculator.html" data-testid="service-link-calculator"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><h3>حاسبة رسوم التأشيرات</h3><p>أداة تقديرية لمعرفة التكلفة الكاملة (الرسوم الحكومية + رسوم الإنجاز) قبل البدء بالمعاملة.</p><span class="sd-more">احسب التكلفة الآن<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+      <a class="sd-card sd-card-link" href="/remote-document-services-jordan/" data-testid="service-link-other"><span class="sd-chip gold" style="position:absolute;inset-inline-end:18px;top:18px">جديد</span><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h3>إنجاز المعاملات والوثائق من الأردن عن بُعد</h3><p>تصديق من السفارة الإماراتية، استلام وتسليم الوثائق من منزلك أو مكتبك، وإرسال عبر أرامكس لأي عنوان.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+    </div>
+    <div class="sd-stats sd-stats-light sd-v4-stats">
+      <div><b class="sd-num">2500+</b><span>مهنة معتمدة</span></div>
+      <div><b class="sd-num" data-count>1250+</b><span>عميل راضٍ</span></div>
       <div><b class="sd-num">10+</b><span>سنوات خبرة</span></div>
     </div>
   </div>
 </section>
-
 <!-- Trust -->
 <section class="sd-section" style="padding-block:44px" aria-labelledby="sd-trust-h">
   <div class="sd-wrap">
@@ -546,7 +807,6 @@
     </div>
   </div>
 </section>
-
 <!-- About -->
 <section id="about" class="sd-section sd-band">
   <div class="sd-wrap sd-grid sd-g2" style="gap:36px;align-items:start">
@@ -555,7 +815,7 @@
       <h2>مكتب تأشيرات السعودية المعتمد في الأردن</h2>
       <p style="font-size:18px;color:var(--sd-ink)"><strong>مكتب تأشيرات السعودية في الأردن</strong> هو <strong>مركز معتمد رسمياً من السفارة السعودية</strong> لغايات <strong>التفويض وإنجاز تأشيرات العمل لجميع المهن</strong> في المملكة العربية السعودية.</p>
       <p>نقدم في الأردن خدمات المساعدة في معاملات <strong>تأشيرات العمل السعودية</strong>، و<strong>تصديق الشهادات الجامعية والوثائق الرسمية</strong>، و<strong>الاعتماد والتحقق المهني</strong> بحسب متطلبات كل معاملة. كما نوضح خطوات <strong>فحص وافد الطبي من الأردن</strong> وروابط <strong>الاستعلام عن التأشيرة السعودية وطباعتها</strong> من الجهات الرسمية.</p>
-      <div class="sd-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5h.01"/></svg><div><p><b>تنويه هام</b></p><p><strong>مكتبنا لا يوفر عقود عمل ولا يملك وظائف شاغرة.</strong> نحن <strong>معقب ومنجز معتمد</strong> من السفارة السعودية لإنجاز معاملات التأشيرات فقط. إذا كان لديك <strong>عقد عمل سعودي</strong> من شركة أو كفيل في السعودية، نحن نساعدك في استخراج التأشيرة وإنجاز جميع الأوراق المطلوبة بسرعة ودقة.</p></div></div>
+      <div class="sd-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v5M12 17.5h.01"/></svg><div><p><b>تنويه هام</b></p><p><strong>تأشيرة العمل تبدأ بعقد من صاحب عمل سعودي.</strong> نحن <strong>معقب ومنجز معتمد</strong> من السفارة السعودية لإنجاز معاملات التأشيرات. إذا كان لديك <strong>عقد عمل سعودي</strong> من شركة أو كفيل في السعودية، نحن نساعدك في استخراج التأشيرة وإنجاز جميع الأوراق المطلوبة بسرعة ودقة.</p></div></div>
       <p>نراجع بياناتك ومستنداتك ونوضح الخطوات المطلوبة ونساعد في متابعة المعاملة وفق متطلبات الجهة المختصة. لا نضمن صدور التأشيرة أو قبول الطلب؛ فالقرار النهائي يعود إلى الجهات الرسمية.</p>
     </div>
     <div class="sd-stack">
@@ -584,31 +844,43 @@
     </div>
   </div>
 </section>
-
-<!-- Services -->
-<section id="services" class="sd-section sd-services">
-  <div class="sd-wrap">
-    <div class="sd-head">
-      <span class="sd-eyebrow">خدماتنا المتميزة</span>
-      <h2>ماذا نقدم لك؟</h2>
-      <p class="sd-lead">نقدم مجموعة شاملة من خدمات التأشيرات السعودية بأعلى معايير الجودة والدقة</p>
+<!-- FAQ -->
+<section id="faq" class="sd-section sd-band">
+  <div class="sd-wrap sd-grid sd-g2" style="gap:36px;align-items:start">
+    <div class="sd-head" style="margin:0">
+      <span class="sd-eyebrow">الأسئلة الشائعة</span>
+      <h2>لديك أسئلة؟ لدينا الإجابات</h2>
+      <p class="sd-lead">الإجابات الشاملة على أكثر الأسئلة شيوعاً حول خدماتنا</p>
     </div>
-    <div class="sd-grid sd-g4 sd-services-grid">
-      <a class="sd-card sd-card-link" href="work-visa.html" data-no-instant data-testid="service-link-work-visa"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>تأشيرة العمل السعودية</h3><p>نساعدك في كافة إجراءات تأشيرات العمل للمملكة العربية السعودية لجميع المهن وتجهيز ملفات السفارة بدقة تامة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link sd-card-feature" href="saudi-work-visa-authorization.html" data-testid="service-link-authorization"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v4h4"/></svg></span><h3>تفويض تأشيرة العمل السعودية</h3><p>لديك تأشيرة عمل أو عقد عمل سعودي؟ نوضح لك خطوات التفويض الإلكتروني للمكتب، ونحدد الأوراق المطلوبة حسب مهنتك.</p><span class="sd-more">اعرف خطوات التفويض<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="certificates.html" data-testid="service-link-certificates"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 7h-4z"/><path d="M5 14h14v4H5z"/><path d="M4 21h16"/></svg></span><h3>تصديق الشهادات والوثائق</h3><p>تصديق جميع أنواع الشهادات الجامعية والوثائق الرسمية من الخارجية الأردنية والسفارة السعودية.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="/saudi-university-certificate-attestation/" data-testid="service-link-university-attestation"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>تصديق الشهادات الجامعية</h3><p>مسار أختام الشهادة الجامعية الأردنية والصادرة من الخارج، وطلب «مصادقة» ومتابعة نتيجته، وتصديق السفارة السعودية.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="/saudi-consular-services-jordan/" data-testid="service-link-consular"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg></span><h3>الخدمات القنصلية السعودية</h3><p>كل المعاملات التي نتابعها لك لدى السفارة السعودية في عمّان: التأشيرات، والتصديقات، والوثائق المدنية والشرعية، والاعتماد المهني.</p><span class="sd-more">تصفح الخدمات<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="/saudi-qvp-professional-accreditation/" data-testid="service-link-professional"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m9 14-2 7 5-3 5 3-2-7"/></svg></span><h3>الاعتماد المهني (التحقق المهني – QVP)</h3><p>إجراءات التحقق المهني (QVP) للمهن والشركات مع مراجعة المتطلبات والمستندات بحسب كل معاملة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="saudi-council-of-engineers-registration.html" data-testid="service-link-engineers"><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2v18M12 7l8 3v11M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01M2 21h20"/></svg></span><h3>الهيئة السعودية للمهندسين</h3><p>مراجعة الشهادة الهندسية وأوراقك، والتوجيه بشأن مصادقة الشهادة، والمساعدة في التسجيل لدى الهيئة.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="professions.html" data-testid="service-link-professions"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h3>المهن والأوراق المطلوبة</h3><p>ابحث عن مهنتك من بين 1102 مهنة معتمدة واعرف الأوراق المطلوبة لكل مهنة مع إمكانية الطباعة والتنزيل.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="saudi-visa-documents-tracker.html" data-testid="service-link-masar"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M6 17V9a4 4 0 0 1 4-4h6M18 7v8a4 4 0 0 1-4 4H8"/></svg></span><h3>مسار أوراقي</h3><p>اختر مهنتك، واعرف نوع كل ورقة وترتيب أختامها، وتابع ما جهّزته ثم اطبع القائمة أو احفظها PDF.</p><span class="sd-more">افتح مسار أوراقي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="calculator.html" data-testid="service-link-calculator"><span class="sd-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2M8 18h2M12 18h2"/></svg></span><h3>حاسبة رسوم التأشيرات</h3><p>أداة تقديرية لمعرفة التكلفة الكاملة (الرسوم الحكومية + رسوم الإنجاز) قبل البدء بالمعاملة.</p><span class="sd-more">احسب التكلفة الآن<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-      <a class="sd-card sd-card-link" href="/remote-document-services-jordan/" data-testid="service-link-other"><span class="sd-chip gold" style="position:absolute;inset-inline-end:18px;top:18px">جديد</span><span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><h3>إنجاز المعاملات والوثائق من الأردن عن بُعد</h3><p>تصديق من السفارة الإماراتية، استلام وتسليم الوثائق من منزلك أو مكتبك، وإرسال عبر أرامكس لأي عنوان.</p><span class="sd-more">تفاصيل الخدمة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+    <div class="sd-faq">
+      <details data-testid="faq-item-1"><summary><h3>هل مكتبكم معتمد رسمياً من السفارة السعودية في عمان؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم، نحن مكتب معتمد رسمياً من السفارة السعودية في الأردن، ونعمل كمركز متخصص لإنجاز معاملات التأشيرات والتصديقات والتحقق المهني (QVP) والفحص المهني (SVP) وفق متطلبات كل معاملة، مع بقاء القرار النهائي للجهة المختصة.</p></details>
+      <details data-testid="faq-item-2"><summary><h3>ما هي الأوراق المطلوبة لتأشيرة العمل السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تختلف الأوراق المطلوبة حسب المهنة، ولكن بشكل عام تشمل: جواز سفر ساري المفعول (صلاحية 6 أشهر على الأقل)، صور شخصية حديثة، الفحص الطبي المعتمد، الشهادات الأكاديمية والخبرات العملية، وتفويض إلكتروني (إنجاز). يمكنك البحث عن مهنتك في قسم "المهن والأوراق المطلوبة" لمعرفة التفاصيل الدقيقة.</p></details>
+      <details data-testid="faq-item-3"><summary><h3>كم تستغرق عملية تصديق الشهادات من السفارة السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تختلف مدة تصديق الشهادات حسب نوع الوثيقة، والجهات الأردنية المطلوبة، واكتمال الأختام والمستندات. نراجع معك الخطوات المطلوبة ونتابع المعاملة وفق حالتها، من دون تحديد مدة ثابتة قبل فحص الملف.</p></details>
+      <details data-testid="faq-item-4"><summary><h3>هل يمكنني حجز موعد للسفارة السعودية من خلال مكتبكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نوضح لك طريقة حجز الموعد والملف المطلوب، ونساعد في مراجعة المستندات وتجهيزها وفق المعلومات المتاحة من الجهة المختصة، مع بقاء قبول الموعد والمعاملة للجهة الرسمية.</p></details>
+      <details data-testid="faq-item-5"><summary><h3>ما هي تكلفة خدماتكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>التكلفة تختلف حسب نوع الخدمة والمهنة والرسوم الحكومية المطلوبة. يمكنك استخدام «حاسبة الرسوم» للتقدير الأولي، ثم التواصل معنا لتأكيد تفاصيل الخدمة والتكلفة قبل البدء.</p></details>
+      <details data-testid="faq-item-6"><summary><h3>هل تقدمون استشارات مجانية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يمكنك التواصل معنا عبر واتساب أو الهاتف للاستفسار عن الخدمة المناسبة وتجهيز الملف قبل البدء بالمعاملة، وسيرد عليك الفريق وفق أوقات التواصل المتاحة.</p></details>
+      <details data-testid="faq-item-7"><summary><h3>هل تقدمون خدمات لجميع المهن؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم، نقدم خدمات تأشيرات العمل لأكثر من 2500 مهنة معتمدة من السفارة السعودية. يمكنك البحث عن مهنتك في قاعدة بياناتنا الشاملة والتعرف على الأوراق المطلوبة بالتفصيل.</p></details>
+      <details data-testid="faq-item-8"><summary><h3>كيف يمكنني التواصل معكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يمكنك التواصل معنا عبر: الواتساب (0789881009)، الاتصال الهاتفي المباشر (0789881009)، البريد الإلكتروني (Visa@saudia-visa.com)، أو زيارتنا في مكتبنا بعمان - الدوار الأول - جبل عمان.</p></details><!-- sdfq-home:start --><details data-sdfq><summary><h3>ما هو الاعتماد المهني السعودي؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>برنامج سعودي للتأكد من مؤهلات العامل الوافد ومهاراته حسب مهنته، ويشمل التحقق المهني (QVP) للمهن الجامعية والفحص المهني (SVP) للمهن المهارية. نساعدك في تجهيز الملف وحجز الموعد، والنتيجة للجهة الرسمية. التفاصيل في <a href="/saudi-qvp-professional-accreditation/">صفحة الاعتماد المهني</a>.</p></details><details data-sdfq><summary><h3>ما هي منصة مصادقة؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>منصة سعودية (mosadaqa.sa) لتوثيق الشهادات التعليمية لغير السعوديين، وتظهر في أوراق بعض المهن مثل المهندسين. نرفع الطلب عنك ونتابع النتيجة. انظر <a href="/saudi-university-certificate-attestation/">تصديق الشهادات الجامعية</a>.</p></details><details data-sdfq><summary><h3>ما هي منصة وافد للفحص الطبي؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>المنصة الرسمية لحجز موعد الفحص الطبي لتأشيرة العمل (جامكا سابقًا). يحدد النظام بشكل عشوائي أحد المراكز الطبية المعتمدة في عمّان أو الأردن، وتكلفة الفحص 160 دينارًا ورسوم موعد وافد 15 دينارًا. انظر <a href="/saudi-medical-exam-jordan.html">صفحة فحص وافد</a>.</p></details><details data-sdfq><summary><h3>كم سعر فيزا السعودية للأردنيين؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>رسوم المكتب لتأشيرة العمل من 150 إلى 500 دينار حسب فئة المهنة، ولتأشيرة الزيارة من 120 إلى 140 دينارًا، دون الرسوم الحكومية. احسب تقديرك من <a href="/calculator.html">حاسبة الرسوم</a>.</p></details><details data-sdfq><summary><h3>ما هي المكاتب المعتمدة لدى السفارة السعودية في الأردن؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>مكتبنا من مكاتب التأشيرات المعتمدة لدى السفارة السعودية في الأردن: مكتب تأشيرات السعودية في الأردن («السعودية فيزا») مكتب معتمد لدى السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن وتصديق الشهادات والوثائق الرسمية. عنواننا في عمّان، جبل عمّان، الدوار الأول، وللتواصل 0789881009.</p></details><details data-sdfq><summary><h3>هل يمكن تفويض مكتبكم لتأشيرة العمل؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم. مكتب تأشيرات السعودية في الأردن («السعودية فيزا») مكتب معتمد لدى السفارة السعودية لغايات التفويض وإنجاز تأشيرات العمل لجميع المهن وتصديق الشهادات والوثائق الرسمية. تُصدر الشركة أو صاحب العمل في السعودية التفويض الإلكتروني لمكتبنا عبر منصة التأشيرات، ونزوّدك ببيانات المكتب اللازمة، ثم نتابع إنجاز التأشيرة. الخطوات في <a href="/saudi-work-visa-authorization.html">صفحة تفويض تأشيرة العمل</a>.</p></details><details data-sdfq><summary><h3>كم مدة تصديق الشهادة الجامعية للسعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>عادة من 10 إلى 14 يومًا، والمدة تعتمد على رد الجامعة: منصة «مصادقة» تتواصل مع الجامعة التي أصدرت الشهادة، وبعد أن ترد الجامعة تعتمد المنصة الرد وتصدر نتيجة التحقق (شهادة المصادقة). بعدها يُستكمل تصديق السفارة السعودية في عمّان لمن تنطبق عليه شروطه.</p></details><details data-sdfq><summary><h3>هل تنجزون تأشيرات العمل السعودية للسوريين؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم، وصدرت عن طريقنا تأشيرات عمل لسوريين. المتاح حاليًا للمهن الجامعية مع خبرة لا تقل عن سنتين ولمهن المستثمرين. التفاصيل والتكلفة والمدة في <a href="/saudi-work-visa-syrians-jordan/">صفحة تأشيرة العمل للسوريين</a>.</p></details><!-- sdfq-home:end -->
     </div>
   </div>
 </section>
-
+<!-- Testimonials -->
+<section class="sd-section">
+  <div class="sd-wrap">
+    <div class="sd-head">
+      <span class="sd-eyebrow">آراء عملائنا</span>
+      <h2>ماذا يقول عملاؤنا</h2>
+    </div>
+    <div class="sd-grid sd-g3">
+      <figure class="sd-card sd-quote" data-testid="review-1"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"خدمة احترافية جداً. تأشيرة العمل انجزت بسرعة فائقة ودقة عالية. الفريق متعاون وملم بكل التفاصيل. أنصح بشدة بالتعامل معهم."</blockquote><figcaption><span><b>محمد العلي</b>تأشيرة عمل - مهندس</span><span>منذ أسبوعين</span></figcaption></figure>
+      <figure class="sd-card sd-quote" data-testid="review-2"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"أفضل مكتب لتصديق الشهادات. كانت كل الأوراق معهم محضرة بشكل صحيح ولم تواجهنا أي مشاكل مع السفارة. دقة ومهنية عالية."</blockquote><figcaption><span><b>سارة أحمد</b>تصديق شهادات</span><span>منذ 3 أسابيع</span></figcaption></figure>
+      <figure class="sd-card sd-quote" data-testid="review-3"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"تأشيرة العمل انجزت في وقت قياسي. الفريق ساعدني في كل خطوة وأجاب على جميع أسئلتي بوضوح. خدمة ممتازة."</blockquote><figcaption><span><b>خالد محمود</b>تأشيرة عمل</span><span>منذ شهر</span></figcaption></figure>
+      <figure class="sd-card sd-quote" data-testid="review-4"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"الاعتماد المهني (QVP) انجز بدقة عالية. كانوا يتابعون كل خطوة معي حتى الموافقة النهائية. أفضل خدمة في الأردن."</blockquote><figcaption><span><b>عمر السيد</b>اعتماد مهني</span><span>منذ أسبوع</span></figcaption></figure>
+      <figure class="sd-card sd-quote" data-testid="review-5"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"تجربة رائعة من البداية للنهاية. الموظفون محترفون ومتفهمون لاحتياجات العملاء. سأرشحهم لكل معارفي بدون تردد."</blockquote><figcaption><span><b>ليلى حسن</b>عميلة متكررة</span><span>منذ 5 أيام</span></figcaption></figure>
+      <figure class="sd-card sd-quote" data-testid="review-6"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"أسرع مكتب في الأردن لإنجاز التأشيرات. كانوا يردون على استفساراتي فوراً عبر الواتساب. خدمة رائعة وسريعة."</blockquote><figcaption><span><b>أحمد يوسف</b>تأشيرة عمل</span><span>منذ 10 أيام</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 <!-- Blog -->
 <section class="sd-section sd-band">
   <div class="sd-wrap">
@@ -641,52 +913,20 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="sd-section sd-band">
-  <div class="sd-wrap sd-grid sd-g2" style="gap:36px;align-items:start">
-    <div class="sd-head" style="margin:0">
-      <span class="sd-eyebrow">الأسئلة الشائعة</span>
-      <h2>لديك أسئلة؟ لدينا الإجابات</h2>
-      <p class="sd-lead">الإجابات الشاملة على أكثر الأسئلة شيوعاً حول خدماتنا</p>
-    </div>
-    <div class="sd-faq">
-      <details data-testid="faq-item-1"><summary><h3>هل مكتبكم معتمد رسمياً من السفارة السعودية في عمان؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم، نحن مكتب معتمد رسمياً من السفارة السعودية في الأردن، ونعمل كمركز متخصص لإنجاز معاملات التأشيرات والتصديقات والتحقق المهني (QVP) والفحص المهني (SVP) وفق متطلبات كل معاملة، مع بقاء القرار النهائي للجهة المختصة.</p></details>
-      <details data-testid="faq-item-2"><summary><h3>ما هي الأوراق المطلوبة لتأشيرة العمل السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تختلف الأوراق المطلوبة حسب المهنة، ولكن بشكل عام تشمل: جواز سفر ساري المفعول (صلاحية 6 أشهر على الأقل)، صور شخصية حديثة، الفحص الطبي المعتمد، الشهادات الأكاديمية والخبرات العملية، وتفويض إلكتروني (إنجاز). يمكنك البحث عن مهنتك في قسم "المهن والأوراق المطلوبة" لمعرفة التفاصيل الدقيقة.</p></details>
-      <details data-testid="faq-item-3"><summary><h3>كم تستغرق عملية تصديق الشهادات من السفارة السعودية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>تختلف مدة تصديق الشهادات حسب نوع الوثيقة، والجهات الأردنية المطلوبة، واكتمال الأختام والمستندات. نراجع معك الخطوات المطلوبة ونتابع المعاملة وفق حالتها، من دون تحديد مدة ثابتة قبل فحص الملف.</p></details>
-      <details data-testid="faq-item-4"><summary><h3>هل يمكنني حجز موعد للسفارة السعودية من خلال مكتبكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نوضح لك طريقة حجز الموعد والملف المطلوب، ونساعد في مراجعة المستندات وتجهيزها وفق المعلومات المتاحة من الجهة المختصة، مع بقاء قبول الموعد والمعاملة للجهة الرسمية.</p></details>
-      <details data-testid="faq-item-5"><summary><h3>ما هي تكلفة خدماتكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>التكلفة تختلف حسب نوع الخدمة والمهنة والرسوم الحكومية المطلوبة. يمكنك استخدام «حاسبة الرسوم» للتقدير الأولي، ثم التواصل معنا لتأكيد تفاصيل الخدمة والتكلفة قبل البدء.</p></details>
-      <details data-testid="faq-item-6"><summary><h3>هل تقدمون استشارات مجانية؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يمكنك التواصل معنا عبر واتساب أو الهاتف للاستفسار عن الخدمة المناسبة وتجهيز الملف قبل البدء بالمعاملة، وسيرد عليك الفريق وفق أوقات التواصل المتاحة.</p></details>
-      <details data-testid="faq-item-7"><summary><h3>هل تقدمون خدمات لجميع المهن؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>نعم، نقدم خدمات تأشيرات العمل لـ1102 مهنة معتمدة من السفارة السعودية. يمكنك البحث عن مهنتك في قاعدة بياناتنا الشاملة والتعرف على الأوراق المطلوبة بالتفصيل.</p></details>
-      <details data-testid="faq-item-8"><summary><h3>كيف يمكنني التواصل معكم؟</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p>يمكنك التواصل معنا عبر: الواتساب (0789881009)، الاتصال الهاتفي المباشر (0789881009)، البريد الإلكتروني (Visa@saudia-visa.com)، أو زيارتنا في مكتبنا بعمان - الدوار الأول - جبل عمان.</p></details>
-    </div>
-  </div>
-</section>
 
-<!-- Testimonials -->
-<section class="sd-section">
-  <div class="sd-wrap">
-    <div class="sd-head">
-      <span class="sd-eyebrow">آراء عملائنا</span>
-      <h2>ماذا يقول عملاؤنا</h2>
-      <div class="sd-rating"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><b class="sd-num">4.95 / 5.0</b><span>(1250+ تقييم)</span></div>
-    </div>
-    <div class="sd-grid sd-g3">
-      <figure class="sd-card sd-quote" data-testid="review-1"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"خدمة احترافية جداً. تأشيرة العمل انجزت بسرعة فائقة ودقة عالية. الفريق متعاون وملم بكل التفاصيل. أنصح بشدة بالتعامل معهم."</blockquote><figcaption><span><b>محمد العلي</b>تأشيرة عمل - مهندس</span><span>منذ أسبوعين</span></figcaption></figure>
-      <figure class="sd-card sd-quote" data-testid="review-2"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"أفضل مكتب لتصديق الشهادات. كانت كل الأوراق معهم محضرة بشكل صحيح ولم تواجهنا أي مشاكل مع السفارة. دقة ومهنية عالية."</blockquote><figcaption><span><b>سارة أحمد</b>تصديق شهادات</span><span>منذ 3 أسابيع</span></figcaption></figure>
-      <figure class="sd-card sd-quote" data-testid="review-3"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"تأشيرة العمل انجزت في وقت قياسي. الفريق ساعدني في كل خطوة وأجاب على جميع أسئلتي بوضوح. خدمة ممتازة."</blockquote><figcaption><span><b>خالد محمود</b>تأشيرة عمل</span><span>منذ شهر</span></figcaption></figure>
-      <figure class="sd-card sd-quote" data-testid="review-4"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"الاعتماد المهني (QVP) انجز بدقة عالية. كانوا يتابعون كل خطوة معي حتى الموافقة النهائية. أفضل خدمة في الأردن."</blockquote><figcaption><span><b>عمر السيد</b>اعتماد مهني</span><span>منذ أسبوع</span></figcaption></figure>
-      <figure class="sd-card sd-quote" data-testid="review-5"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"تجربة رائعة من البداية للنهاية. الموظفون محترفون ومتفهمون لاحتياجات العملاء. سأرشحهم لكل معارفي بدون تردد."</blockquote><figcaption><span><b>ليلى حسن</b>عميلة متكررة</span><span>منذ 5 أيام</span></figcaption></figure>
-      <figure class="sd-card sd-quote" data-testid="review-6"><span class="sd-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><blockquote>"أسرع مكتب في الأردن لإنجاز التأشيرات. كانوا يردون على استفساراتي فوراً عبر الواتساب. خدمة رائعة وسريعة."</blockquote><figcaption><span><b>أحمد يوسف</b>تأشيرة عمل</span><span>منذ 10 أيام</span></figcaption></figure>
-    </div>
-  </div>
-</section>
+
+
+
+
+
+
 
 <!-- Contact & map -->
 <section id="contact" class="sd-section sd-dark" style="background:linear-gradient(135deg,var(--sd-navy-900),var(--sd-navy-950))">
   <div class="sd-wrap sd-grid sd-g2" style="gap:32px;align-items:start">
     <div class="sd-stack">
       <span class="sd-eyebrow">تواصل معنا</span>
-      <h2>هل لديك استفسار؟</h2>
+      <div class="sd-v4-hrow"><h2>هل لديك استفسار؟</h2></div>
       <p class="sd-lead">فريقنا جاهز لمساعدتك في كل خطوة. تواصل معنا الآن واحصل على استشارة مجانية</p>
       <div class="sd-contact">
         <a href="tel:+962789881009" data-config="phone_href" data-testid="contact-phone"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>اتصال مباشر</b><small>تحدث مع مستشارك الخاص</small><span class="v" dir="ltr" data-config="phone_display">+962 78 988 1009</span></span></a>
@@ -715,7 +955,7 @@
   <div class="sd-wrap">
     <div class="sd-foot-grid">
       <div>
-        <h3><span>إنجاز</span> السعودية</h3>
+        <h3><span>Saudia Visa</span> – السعودية فيزا</h3>
         <p>مكتب معتمد في الأردن لإنجاز معاملات التأشيرات والتصديقات والاعتماد المهني بدقة واحترافية.</p>
         
         <div class="sd-social" data-social-icons>
@@ -735,6 +975,8 @@
           <li><a href="professions.html">المهن والأوراق</a></li>
           <li><a href="calculator.html">حاسبة الرسوم</a></li>
           <li><a href="saudi-work-visa-eligibility.html">التحقق من الأهلية</a></li>
+          <li><a href="/saudi-professional-accreditation-check/">افحص مهنتك في الاعتماد المهني</a></li>
+          <li><a href="/saudi-svp-exam-practice/">امتحان الفحص المهني SVP التجريبي</a></li>
           <li><a href="saudi-visa-inquiry-print.html">الاستعلام والطباعة</a></li>
           <li><a href="en/index.html" lang="en" dir="ltr">English Services</a></li>
           <li><a href="en/about.html" lang="en" dir="ltr">About Us</a></li>
@@ -798,12 +1040,15 @@
 </div>
 
 <script src="/script.js" defer></script>
-<script src="/core.js?v=20261029" defer></script>
+<script src="/core.js?v=20261224y" defer></script>
 <script src="/js/config-loader.js?v=20260820-ticker" defer></script>
 <script>
  /* Admin login redirect removed 2026-10-25 (owner: no admin panel used). The /admin-secure/ folder was removed 2026-11-05 (owner decision). */
 </script>
-<script src="/js/saudia-ui.js?v=20261029" defer></script>
+<script src="/js/saudia-ui.js?v=20261223m" defer></script>
+<script src="/js/sd-home-fx.js?v=20261219" defer></script>
 
+<!-- owner 2026-12-24: registers the assistant's «sd-chats» form with Netlify Forms (questions and short answers; numbers and e-mails removed) -->
+<form name="sd-chats" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="text" name="id"><input type="text" name="page"><input type="text" name="lang"><input type="text" name="questions"><input type="text" name="unanswered"><input type="text" name="not_helpful"><textarea name="chat"></textarea><input type="text" name="bot-field"></form>
 </body>
 </html>

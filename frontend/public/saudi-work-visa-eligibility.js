@@ -96,7 +96,7 @@
   function displayName(record) {
     const ar = typeof record === 'string' ? record : recordName(record);
     if (!english()) return ar;
-    return (typeof record === 'object' && record?.name_en) || window.SV_TRANSLATE?.translateString?.(ar) || ar;
+    return (typeof record === 'object' && (record?.name_en_verified || (!record?.en_review && record?.name_en))) || window.SV_TRANSLATE?.translateString?.(ar) || ar;
   }
 
   function requirementsText(record) {
@@ -799,7 +799,7 @@
         else completed.push(tr('مسمى الخبرة يطابق مسمى مهنة التأشيرة.', 'The experience title matches the visa profession title.'));
         if ((profile.experience === 1 && ['1', '2', 'more2'].includes(experienceEl.value)) || (profile.experience === 2 && ['2', 'more2'].includes(experienceEl.value))) completed.push(tr('مدة الخبرة المدخلة توافق الحد المطلوب.', 'The entered experience period meets the required minimum.'));
       }
-      if (selectedRecord.isEstimate) cautions.push(tr(`«${recordName(selectedRecord)}» غير موجودة في قائمة المهن: النتيجة تقديرية حسب فئة «${selectedRecord.estimateLabel}»، ويؤكدها المكتب.`, `“${recordName(selectedRecord)}” is not in the profession list: this is an estimate for the “${selectedRecord.estimateLabel}” category, to be confirmed by the office.`));
+      if (selectedRecord.isEstimate) cautions.push(tr(`يرجى مراجعة أوراق «${recordName(selectedRecord)}» مع المكتب للتأكد.`, `Please confirm the documents for “${recordName(selectedRecord)}” with the office.`));
       if (!profile.accreditation) completed.push(tr('لا يظهر في سجل هذه المهنة تحقق مهني (QVP) ولا فحص مهني (SVP).', 'Neither professional verification (QVP) nor a professional examination (SVP) appears in this profession’s record.'));
       else if (accreditationEl.value === 'yes') completed.push(tr(`تم تأكيد ${verificationName(profile)} حسب إجابتك.`, `${verificationName(profile)} confirmed according to your answer.`));
       if (profile.executiveDocuments && investorDocumentsEl.value === 'yes') completed.push(tr('تم تأكيد مستندات المسار الاستثماري ووجود الاسم في السجل التجاري السعودي.', 'Saudi investor documents and the applicant’s name in the commercial registration were confirmed.'));
