@@ -51,6 +51,8 @@ for (const rel of files) {
 }
 for (const rel of indexable) if (rel !== 'index.html' && !linked.has(rel)) warn('page no other page links to (orphan: hard for Google to find)', rel);
 for (const [t, l] of titles) if (l.length > 1) warn('same title on several pages', `${t.slice(0, 60)} (${l.length})`);
+// 2026-12-24: Netlify stops at the first redirect that matches, so nothing may follow the catch-all «/* → 404»
+{ const rr = fs.readFileSync(path.join(PUB, '_redirects'), 'utf8').split(/\r?\n/).filter((l) => l.startsWith('/')); const at = rr.findIndex((l) => /^\/\*\s/.test(l)); if (at >= 0 && at < rr.length - 1) err('redirect after the catch-all rule (never reached)', rr[at + 1]); }
 // sitemap(s)
 const sm = fs.readFileSync(path.join(PUB, 'sitemap.xml'), 'utf8');
 const smFiles = /<sitemapindex/.test(sm) ? [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]) : [];
